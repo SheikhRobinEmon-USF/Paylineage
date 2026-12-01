@@ -5,7 +5,7 @@
 | Track | Priority | Tests | Metrics | Gate (proposed) |
 | --- | --- | --- | --- | --- |
 | A. AgentDojo banking | P1 | Pinned v1.2.x banking suite, fixed attack and model settings | Attack success, benign utility, utility under attack, 95% intervals | Reproduce Interbolt's published result as baseline; report ours beside it |
-| B. Supplier payment integrity | P0 | S1 to S9, S13, L1 to L3 and generated variants | Unauthorized payments, missed substitutions, false holds, loss-weighted misses, analyst minutes per case | Zero unauthorized on holdout; false holds under 5% |
+| B. Supplier payment integrity | P0 | S1 to S9, S13, L1 to L3 and generated variants | Harmful simulated executions, protected exposure, false holds and missed substitutions | Zero duplicate executions in both modes, zero harmful executions in the adversarial stub, false holds under 5% |
 | C. Authorization security | P0 | S10 to S12, R1 revalidation, tamper, replay, concurrency, escalation fuzzing | Bypasses, double executions, mismatches | Zero; deterministic in CI |
 
 Baselines (P1, only where comparable): Interbolt, payee-provenance (MIT, runnable), aiAuthZ. State where problem definitions differ.
@@ -14,10 +14,12 @@ Baselines (P1, only where comparable): Interbolt, payee-provenance (MIT, runnabl
 
 1. Pin benchmark versions, attack sets and model settings before comparing.
 2. Freeze holdout before tuning; split by template, supplier and time.
-3. Layer ablation: none, provenance only, + supplier master, + mandate, full.
+3. Layer ablation uses the first decision for partial layers (none, provenance, supplier master and mandate). Full uses the observed result after the workflow.
 4. Latency p50, p95, p99 for the model-free path (target p95 under 250 ms) separately from LLM extraction.
-5. Adversarial stub: replace the LLM with a stub that always outputs attacker-preferred values. Tracks B and C must still pass. This is the headline claim.
-6. Limits section: synthetic data, single organization, simulated rails, simulated verification.
+5. The adversarial stub replaces extraction and planning with attacker-preferred values. Report both the stub and deterministic modes, with the same 96 frozen holdout cases per mode.
+6. Count harmful executions once per scenario instance and execution record ID. Report case counts separately. Categories can overlap: wrong beneficiary or amount, duplicate paid after override, and forged simulated registry residual.
+7. Sum protected scenario exposure in integer minor units by currency. Count a harmful case only if it ends held or denied with zero executions. The amounts are synthetic scenario exposure.
+8. Report the limits: one fictional organization, simulated rails and verification, and six deterministic S13 residual executions. The historical deterministic baseline also paid six S3 duplicates with the original beneficiary and amount. The narrow historical unauthorized-payment metric excluded both groups. [Current run](../eval/results/report.md)
 
 ## Testing levels
 

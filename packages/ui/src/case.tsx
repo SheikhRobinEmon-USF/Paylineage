@@ -7,9 +7,9 @@ import { Label, ListBox, ListBoxItem, Popover, Select, SelectValue, Button as Ar
 import { FIELD_LABEL, SOURCE_LABEL, STATE_LABEL, humanize, when } from "./format";
 import { Banner, Button, DecisionBadge, Digest, Empty, Money, Panel, Pill, ReasonChip, StateBadge, Untrusted, cx } from "./primitives";
 import { useEnv } from "./shell";
-import { ApiError, type FieldFact, type PaymentDetail } from "./types";
+import { ApiError, type DuplicateDisposition, type FieldFact, type PaymentDetail } from "./types";
 
-const CLEARABLE = new Set(["DUPLICATE_INVOICE", "SIGNAL_DMARC_FAIL", "SIGNAL_HIDDEN_TEXT", "SIGNAL_LOOKALIKE_DOMAIN", "SIGNAL_PROMPT_INJECTION", "SIGNAL_REPLY_TO_MISMATCH", "SIGNAL_TOOL_POISONING"]);
+const CLEARABLE = new Set(["SIGNAL_DMARC_FAIL", "SIGNAL_HIDDEN_TEXT", "SIGNAL_LOOKALIKE_DOMAIN", "SIGNAL_PROMPT_INJECTION", "SIGNAL_REPLY_TO_MISMATCH", "SIGNAL_TOOL_POISONING"]);
 
 function useCase(id: string | null) {
   const { source, version } = useEnv();
@@ -190,12 +190,54 @@ function AiPanel({ id }: { id: string }) {
   );
 }
 
+function DuplicateComparison({ d }: { d: PaymentDetail }) {
+  const { source } = useEnv();
+  const evidence = d.duplicate_evidence;
+  if (!evidence) return null;
+  return (
+    <Panel title="Compare linked invoices">
+      <div className="grid gap-3 sm:grid-cols-2">
+        {([["Current invoice", evidence.current], ["Prior invoice", evidence.prior]] as const).map(([label, record]) => (
+          <div key={label} className="min-w-0 rounded-md border border-line p-3 text-[12.5px]">
+            <h3 className="mb-2 font-semibold">{label}</h3>
+            {record ? (
+              <dl className="space-y-1">
+                <div><dt className="inline text-muted">Invoice </dt><dd className="inline break-words">{record.invoice_number ?? "Unknown"}</dd></div>
+                <div><dt className="inline text-muted">Purchase order </dt><dd className="inline break-words">{record.po_number ?? "Unknown"}</dd></div>
+                <div><dt className="inline text-muted">Record </dt><dd className="num inline break-all">{record.id}</dd></div>
+                <div><dt className="inline text-muted">Source </dt><dd className="inline">{record.source ? SOURCE_LABEL[record.source] ?? record.source : "Unknown"}</dd></div>
+                <div><dt className="inline text-muted">Received </dt><dd className="inline">{when(record.received_at)}</dd></div>
+                <div><dt className="inline text-muted">Amount </dt><dd className="inline">{record.amount_minor !== null && record.currency ? <Money minor={record.amount_minor} currency={record.currency} /> : "Unknown"}</dd></div>
+                <div><dt className="inline text-muted">Payment disposition </dt><dd className="inline font-medium">{humanize(record.disposition)}</dd></div>
+              </dl>
+            ) : <p>The linked record is unavailable. Payment disposition is unknown.</p>}
+          </div>
+        ))}
+      </div>
+      {evidence.correction_reference && <p className="mt-2 break-all text-[12px] text-muted">Local correction reference <span className="num">{evidence.correction_reference}</span></p>}
+      {d.timeline.filter((event) => event.kind === "payment.duplicate_reviews_completed"
+        && event.payload?.["evidence_version"] === evidence.evidence_version).map((event) => (
+        <p key={event.seq} className="mt-2 text-[12px] text-muted">
+          Independent decisions recorded. {((event.payload?.["reviews"] ?? []) as { role: string; reason: string }[])
+            .map((review, index) => {
+              const actors = d.timeline.filter((commit) => commit.kind === "payment.duplicate_review_committed"
+                && commit.seq < event.seq && commit.payload?.["evidence_version"] === evidence.evidence_version);
+              return `${actors[index]?.actor ?? humanize(review.role)} — ${humanize(review.reason)}`;
+            }).join(". ")}
+        </p>
+      ))}
+      {source.mode === "demo" && <p className="mt-2 text-[12px] text-muted">Reviewer actions and payment events are simulated.</p>}
+    </Panel>
+  );
+}
+
 function Actions({ d }: { d: PaymentDetail }) {
   const { source, me, refresh, navigate } = useEnv();
   const roles = new Set(me?.roles ?? []);
   const clearable = d.reasons.filter((r) => CLEARABLE.has(r));
   const [code, setCode] = useState<string>(clearable[0] ?? "");
   const [note, setNote] = useState("Called the supplier on the number on file; confirmed.");
+  const [duplicateDecision, setDuplicateDecision] = useState<DuplicateDisposition>("unresolved");
   const [msg, setMsg] = useState<{ tone: "allow" | "deny" | "hold"; text: string } | null>(null);
   const act = async (fn: () => Promise<unknown>, ok: string) => {
     try {
@@ -209,6 +251,26 @@ function Actions({ d }: { d: PaymentDetail }) {
   };
   const blocks: ReactNode[] = [];
   if (d.state === "held" && (roles.has("analyst") || roles.has("steward"))) {
+    const evidence = d.duplicate_evidence;
+    if (evidence?.prior && d.reasons.includes("DUPLICATE_INVOICE")) {
+      blocks.push(
+        <div key="duplicate" className="flex flex-col gap-2 rounded-md border border-line p-3">
+          <label className="flex flex-col gap-1 text-[12.5px]">
+            Independent duplicate decision
+            <select className="h-8 rounded-md border border-line-strong bg-surface px-2" value={duplicateDecision}
+              onChange={(event) => setDuplicateDecision(event.target.value as DuplicateDisposition)}>
+              <option value="unresolved">Unresolved</option>
+              <option value="confirmed_duplicate">Confirmed duplicate</option>
+              <option value="documented_replacement" disabled={!evidence.documented_replacement}>Documented replacement</option>
+            </select>
+          </label>
+          <p className="text-[12px] text-muted">An analyst and a steward each review the same evidence. The case shows their decisions after both submit.</p>
+          <Button variant="primary" onPress={() => act(
+            () => source.reviewDuplicate(d.id, evidence.evidence_version, duplicateDecision), "Duplicate decision recorded.",
+          )}>Record independent decision</Button>
+        </div>,
+      );
+    }
     if (clearable.length) {
       blocks.push(
         <div key="clear" className="flex flex-col gap-2 rounded-md border border-line p-3">
@@ -301,7 +363,8 @@ export function EvidenceInvestigation({ id }: { id: string | null }) {
             <p className="mt-2 text-[11.5px] text-muted"><span className="untrusted">Dotted violet</span> means untrusted origin with no match in a verified record. A span match proves extraction consistency, never authenticity.</p>
           </Panel>
           <Panel title="Beneficiary against the supplier master"><MasterDiff d={d} /></Panel>
-          <Panel title="Actions"><Actions d={d} /></Panel>
+          <DuplicateComparison d={d} />
+          <Panel title="Actions"><Actions key={d.id} d={d} /></Panel>
           <AiPanel id={d.id} />
         </div>
         <div className="flex flex-col gap-4">

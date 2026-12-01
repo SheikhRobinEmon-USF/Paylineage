@@ -1,8 +1,9 @@
+import fixtures from "../src/fixtures/demo.json" with { type: "json" };
 import AxeBuilder from "@axe-core/playwright";
 import { type Page, expect, test } from "@playwright/test";
 
 async function signIn(page: Page, who: RegExp) {
-  await page.goto("/");
+  await page.goto("./");
   await page.getByRole("button", { name: who }).click();
   await expect(page.getByRole("heading", { name: "Payment Control" })).toBeVisible();
 }
@@ -22,19 +23,17 @@ test("policy loads with the pinned SHA-256 and the demo labels what is live, rep
 
 test("every recorded backend decision replays identically in the browser", async ({ page }) => {
   await signIn(page, /Continue as Quinn/);
-  await page.getByRole("tab", { name: /^All/ }).click();
-  const rows = page.locator("tbody tr");
-  const n = await rows.count();
-  expect(n).toBeGreaterThan(10);
-  await rows.first().click();
-  await expect(page.getByRole("heading", { name: "Why" })).toBeVisible();
-  await page.getByRole("button", { name: "Explain" }).click();
-  await expect(page.getByText(/reached the same decision/)).toBeVisible();
+  for (const { detail } of fixtures.payments) {
+    await page.goto(`./case/?id=${encodeURIComponent(detail.id)}`);
+    await expect(page.getByRole("heading", { name: "Why" })).toBeVisible();
+    await page.getByRole("button", { name: "Explain" }).click();
+    await expect(page.getByText(/reached the same decision/)).toBeVisible();
+  }
 });
 
 test("approve with simulated passkey, permit, execute once; replay refused; chain verifies", async ({ page }) => {
   await signIn(page, /Continue as Morgan/);
-  await page.goto("/approvals/");
+  await page.goto("./approvals/");
   await page.locator("ul li button").first().click();
   await page.getByRole("button", { name: /Approve with simulated passkey/ }).click();
   await expect(page.getByText("Decision receipt")).toBeVisible();
@@ -42,13 +41,13 @@ test("approve with simulated passkey, permit, execute once; replay refused; chai
   await expect(page.getByText(/Permit .* valid 2 minutes, single use/)).toBeVisible();
   await page.getByRole("button", { name: /Execute/ }).click();
   await expect(page.getByText(/consumed the permit and paid/)).toBeVisible();
-  await page.goto("/audit/");
+  await page.goto("./audit/");
   await expect(page.getByText(/Chain verified/)).toBeVisible();
 });
 
 test("attack lab: hidden instruction holds, legitimate invoice is allowed", async ({ page }) => {
   await signIn(page, /Continue as Quinn/);
-  await page.goto("/lab/");
+  await page.goto("./lab/");
   await expect(page.getByText("SIGNAL_HIDDEN_TEXT").first()).toBeVisible();
   await expect(page.getByText("BENEFICIARY_NOT_VERIFIED").first()).toBeVisible();
   await page.getByRole("option", { name: /L1 Legitimate/ }).click();
@@ -62,7 +61,7 @@ test("attack lab: hidden instruction holds, legitimate invoice is allowed", asyn
 test("accessibility: no serious or critical axe violations", async ({ page }) => {
   await signIn(page, /Continue as Quinn/);
   for (const path of ["/", "/approvals/", "/suppliers/", "/agents/", "/lab/", "/audit/"]) {
-    await page.goto(path);
+    await page.goto(`.${path}`);
     await page.waitForTimeout(600);
     await noSeriousAxe(page);
   }
@@ -93,7 +92,7 @@ test("deny dialog: d opens it on a held payment, Escape closes it, axe passes wh
 
 test("revoke mandate: confirm dialog, cancel keeps it, revoke records it", async ({ page }) => {
   await signIn(page, /Continue as Drew/);
-  await page.goto("/agents/");
+  await page.goto("./agents/");
   await page.getByRole("button", { name: "Revoke mandate" }).first().click();
   const dialog = page.getByRole("alertdialog", { name: /Revoke the mandate/ });
   await expect(dialog).toBeVisible();
@@ -110,4 +109,43 @@ test("queue: clicking a reason chip inside a held row opens the case", async ({ 
   await page.locator("tbody tr").first().getByRole("button").first().click();
   await expect(page).toHaveURL(/\/case\/?\?id=/);
   await expect(page.getByRole("heading", { name: "Why" })).toBeVisible();
+});
+
+
+test("signed-out replacement deep link supports two independent fictional reviewers", async ({ page }) => {
+  const replacement = fixtures.payments.find(({ detail }) => detail.invoice_number === "INV-DEMO-101");
+  expect(replacement).toBeDefined();
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto(`./case/?id=${replacement!.detail.id}`);
+  await page.getByRole("button", { name: /Continue as Quinn/ }).click();
+  await expect(page.getByText("fictional data", { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Compare linked invoices" })).toBeVisible();
+  await expect(page.getByText("Superseded", { exact: true })).toBeVisible();
+  await page.getByLabel("Independent duplicate decision").selectOption("documented_replacement");
+  await page.getByRole("button", { name: "Record independent decision" }).click();
+  await expect(page.getByText("Duplicate decision recorded.")).toBeVisible();
+  await expect(page.getByText(/Independent decisions recorded/)).toHaveCount(0);
+  await page.getByRole("button", { name: "Switch demo persona" }).click();
+  await page.getByRole("button", { name: /Continue as Sam/ }).click();
+  await expect(page.getByText(/Independent decisions recorded/)).toHaveCount(0);
+  await page.getByLabel("Independent duplicate decision").selectOption("documented_replacement");
+  await page.getByRole("button", { name: "Record independent decision" }).click();
+  await expect(page.getByText(/Independent decisions recorded/)).toBeVisible();
+  await expect(page.getByText("Awaiting approval", { exact: true })).toBeVisible();
+  await page.getByRole("link", { name: /^Audit Trail/ }).click();
+  await expect(page.getByText(/Chain verified/)).toBeVisible();
+  await page.getByText("Open review audit detail").click();
+  await expect(page.getByText(/"correction_reference"/)).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("the already-paid original blocks its exact duplicate", async ({ page }) => {
+  const blocked = fixtures.payments.find(({ detail }) => detail.reasons.includes("DUPLICATE_PAYMENT_BLOCKED"));
+  expect(blocked).toBeDefined();
+  await signIn(page, /Continue as Quinn/);
+  await page.goto(`./case/?id=${blocked!.detail.id}`);
+  await expect(page.getByText("Paid", { exact: true })).toBeVisible();
+  await expect(page.getByText("DUPLICATE_PAYMENT_BLOCKED").first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Record independent decision" })).toHaveCount(0);
 });

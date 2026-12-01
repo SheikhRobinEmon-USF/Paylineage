@@ -245,6 +245,7 @@ def record_bank_change(
                 SupplierBankAccount.supplier_id == supplier_id,
                 SupplierBankAccount.status == AccountStatus.VERIFIED.value,
             )
+            .order_by(SupplierBankAccount.verified_at.desc().nulls_last(), SupplierBankAccount.id.desc())
             .with_for_update()
         )
         .scalars()

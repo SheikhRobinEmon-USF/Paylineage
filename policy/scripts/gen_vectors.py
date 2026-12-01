@@ -355,6 +355,14 @@ def build() -> None:
     vec("malformed_kind_payload_mismatch", b, "deny", ["INPUT_INVALID"])
     vec("malformed_input_is_array", [base()], "deny", ["INPUT_INVALID"])
     vec("malformed_input_is_null", None, "deny", ["INPUT_INVALID"])
+    b = base()
+    p(b)["duplicate_invoice"] = True
+    p(b)["duplicate_resolution"] = "blocked"
+    vec("duplicate_paid_original", b, "deny", ["DUPLICATE_PAYMENT_BLOCKED"])
+    b = base()
+    p(b)["duplicate_invoice"] = True
+    p(b)["duplicate_resolution"] = "replacement"
+    vec("duplicate_reviewed_replacement", b, "allow", [])
 
 
 RAW_VECTORS: list[tuple[str, str]] = [

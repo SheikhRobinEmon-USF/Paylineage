@@ -381,6 +381,44 @@ class PolicyDecisionRow(Base):
     __table_args__ = (CheckConstraint("decision IN ('allow', 'hold', 'deny')", name="decision_known"),)
 
 
+class InvoiceCorrection(Base):
+    """Trusted fixture or ledger evidence. Customer submissions cannot create it."""
+
+    __tablename__ = "invoice_corrections"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    prior_invoice_id: Mapped[str] = mapped_column(ForeignKey("invoices.id"), unique=True)
+    replacement_invoice_id: Mapped[str] = mapped_column(ForeignKey("invoices.id"), unique=True)
+    prior_invoice_digest: Mapped[str] = mapped_column(String(64))
+    replacement_invoice_digest: Mapped[str] = mapped_column(String(64))
+    prior_disposition: Mapped[str] = mapped_column(String(16))
+    __table_args__ = (
+        CheckConstraint("prior_invoice_id <> replacement_invoice_id", name="distinct_invoices"),
+        CheckConstraint("prior_disposition IN ('voided', 'superseded')", name="prior_disposition_known"),
+    )
+
+
+class DuplicateReview(Base):
+    __tablename__ = "duplicate_reviews"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    payment_id: Mapped[str] = mapped_column(ForeignKey("payments.id"))
+    payment_version: Mapped[int] = mapped_column(Integer)
+    prior_invoice_id: Mapped[str] = mapped_column(ForeignKey("invoices.id"))
+    evidence_version: Mapped[str] = mapped_column(String(64))
+    reviewer_id: Mapped[str] = mapped_column(ForeignKey("users.id"))
+    reviewer_role: Mapped[str] = mapped_column(String(16))
+    disposition: Mapped[str] = mapped_column(String(24))
+    created_at: Mapped[datetime] = mapped_column(TS)
+    __table_args__ = (
+        UniqueConstraint("payment_id", "payment_version", "evidence_version", "reviewer_id"),
+        UniqueConstraint("payment_id", "payment_version", "evidence_version", "reviewer_role"),
+        CheckConstraint("reviewer_role IN ('analyst', 'steward')", name="reviewer_role_known"),
+        CheckConstraint(
+            "disposition IN ('confirmed_duplicate', 'documented_replacement', 'unresolved')",
+            name="disposition_known",
+        ),
+    )
+
+
 class HoldClearance(Base):
     __tablename__ = "hold_clearances"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)

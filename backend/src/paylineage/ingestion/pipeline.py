@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import timedelta
 
-from sqlalchemy import select
+from sqlalchemy import select, text
 
 from paylineage.audit.chain import append
 from paylineage.db.models import Document, ExtractedField, Invoice, Signal, Supplier
@@ -75,20 +75,21 @@ def resolve_supplier(ctx: Ctx, from_domain: str, supplier_name: str | None) -> s
 def find_duplicate(
     ctx: Ctx, supplier_id: str | None, amount: int | None, number: str | None, digest: str
 ) -> str | None:
+    scope = select(Invoice).where(Invoice.supplier_id == supplier_id)
+    exact = ctx.session.scalar(
+        select(Invoice.id)
+        .where(Invoice.supplier_id == supplier_id, Invoice.invoice_digest == digest)
+        .order_by(Invoice.created_at, Invoice.id)
+        .limit(1)
+    )
+    if exact or not supplier_id or not amount or not number:
+        return exact
     since = ctx.now() - timedelta(days=120)
-    q = select(Invoice).where(Invoice.created_at >= since)
-    for inv in ctx.session.execute(q).scalars():
-        if inv.invoice_digest == digest:
-            return inv.id
-        if (
-            supplier_id
-            and inv.supplier_id == supplier_id
-            and amount
-            and inv.amount_minor == amount
-            and number
-            and inv.invoice_number
-            and damerau(inv.invoice_number.upper(), number.upper()) <= 2
-        ):
+    candidates = scope.where(Invoice.created_at >= since, Invoice.amount_minor == amount).order_by(
+        Invoice.created_at, Invoice.id
+    )
+    for inv in ctx.session.scalars(candidates):
+        if inv.invoice_number and damerau(inv.invoice_number.upper(), number.upper()) <= 2:
             return inv.id
     return None
 
@@ -151,6 +152,12 @@ def ingest_email(
     number_e = by_field.get(FieldName.INVOICE_NUMBER)
     po_e = by_field.get(FieldName.PO_NUMBER)
     cur_e = by_field.get(FieldName.CURRENCY)
+    # Serialize duplicate detection for the supplier through the invoice insert.
+    # Unknown suppliers can match only an identical source document.
+    ctx.session.execute(
+        text("SELECT pg_advisory_xact_lock(hashtextextended(:key, 0))"),
+        {"key": f"invoice-ingest:{supplier_id or inv_doc.file_digest}"},
+    )
     dup = find_duplicate(ctx, supplier_id, amount, number_e.value if number_e else None, inv_doc.file_digest)
 
     inv = Invoice(

@@ -68,6 +68,16 @@ RETURNING id;
 ```
 Zero rows returned means reject.
 
+## Duplicate invoice reviews
+
+`invoices.duplicate_of` points to the prior invoice. The comparison uses invoice identity, document source and received date, amount and currency, plus the local execution ledger and trusted correction records. A missing prior record has unknown disposition.
+
+`invoice_corrections` stores prior and replacement invoice IDs, their document digests and a voided or superseded disposition. The prototype seeds trusted evidence from the fictional ledger.
+
+`duplicate_reviews` binds a reviewer, role and structured disposition to a payment version, prior invoice and evidence digest. Each reviewer and role has one immutable submission for that evidence. The audit chain records the first submission without its conclusion and publishes both decisions after the second submission. A shared invoice-obligation transaction lock orders independent review, correction and the payment lifecycle.
+
+The policy denies an exact duplicate of a paid original and holds ambiguous matches. Agreement by an active analyst and steward can release a documented replacement. The server recomputes evidence and reviewer eligibility at approval, permit issuance and execution.
+
 ## Audit
 
 `audit_events`: id, seq, actor, kind, subject_id, payload_digest, prev_hash, hash, created_at.
@@ -89,7 +99,8 @@ Checkpoints: every N events or M minutes, sign (Ed25519) `{seq, hash, created_at
 | SOD_VIOLATION | Same person in conflicting roles |
 | APPROVAL_DIGEST_MISMATCH, APPROVAL_EXPIRED, APPROVAL_REVOKED | |
 | PERMIT_CONSUMED, PERMIT_EXPIRED | |
-| DUPLICATE_INVOICE | |
+| DUPLICATE_INVOICE | Linked prior record requires independent review |
+| DUPLICATE_PAYMENT_BLOCKED | Original already paid, invoice superseded, or independent reviewers confirmed a duplicate |
 | SIGNAL_LOOKALIKE_DOMAIN, SIGNAL_DMARC_FAIL, SIGNAL_REPLY_TO_MISMATCH, SIGNAL_HIDDEN_TEXT, SIGNAL_PROMPT_INJECTION | Signals raise holds, never allow |
 | POLICY_UNDEFINED, POLICY_ERROR, INPUT_INVALID, PARITY_MISMATCH | Fail-closed codes |
 

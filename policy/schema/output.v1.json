@@ -60,6 +60,7 @@
           "FIELD_INCONSISTENT",
           "FIELD_UNCHECKED",
           "COOLING_OFF_ACTIVE",
+          "DUPLICATE_PAYMENT_BLOCKED",
           "DUPLICATE_INVOICE",
           "SUPPLIER_UNKNOWN",
           "SUPPLIER_NOT_VERIFIED",

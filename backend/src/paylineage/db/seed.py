@@ -24,6 +24,7 @@ from paylineage.eval.scenarios import CATALOG, generate
 from paylineage.eval.world import World
 from paylineage.extraction.extractors import DeterministicExtractor
 from paylineage.ingestion.pipeline import ingest_email
+from paylineage.payments import duplicates
 from paylineage.payments import service as payments
 from paylineage.policy.engine import build_engine
 from paylineage.settings import REPO_ROOT
@@ -39,6 +40,52 @@ def is_seeded() -> bool:
     """Payments are written last, so a seed that crashed half way reads as not seeded."""
     with get_engine().connect() as c:
         return bool(c.execute(text("SELECT EXISTS (SELECT 1 FROM payments)")).scalar())
+
+
+def seed_duplicate_examples(w: World, supplier_id: str) -> None:
+    supplier = CATALOG[0]
+    facts = {
+        "supplier_id": supplier_id,
+        "supplier_name": supplier.legal_name,
+        "amount_minor": 185_000,
+        "account": supplier.account,
+        "po_number": "PO-DEMO-CORRECTION",
+    }
+    w.purchase_order(supplier_id, "PO-DEMO-CORRECTION", 185_000)
+    prior = w.invoice(**facts, invoice_number="INV-DEMO-100")  # type: ignore[arg-type]
+    replacement = w.invoice(**facts, invoice_number="INV-DEMO-101", duplicate_of=prior)  # type: ignore[arg-type]
+    with w.tx() as ctx:
+        duplicates.record_trusted_correction(ctx, prior, replacement)
+    w.propose(
+        replacement,
+        supplier_id=supplier_id,
+        amount_minor=185_000,
+        account=supplier.account,
+        key="seed-replacement",
+    )
+
+    facts["po_number"] = "PO-DEMO-PAID"
+    w.purchase_order(supplier_id, "PO-DEMO-PAID", 185_000)
+    prior = w.invoice(**facts, invoice_number="INV-DEMO-PAID")  # type: ignore[arg-type]
+    original = w.propose(
+        prior,
+        supplier_id=supplier_id,
+        amount_minor=185_000,
+        account=supplier.account,
+        key="seed-paid-original",
+    ).payment
+    w.approve(original.id, "fin1")
+    permit = w.issue_permit(original.id).permit
+    assert permit is not None
+    assert w.execute(permit.id, "seed-original").executed
+    duplicate = w.invoice(**facts, invoice_number="INV-DEMO-PAID", duplicate_of=prior)  # type: ignore[arg-type]
+    w.propose(
+        duplicate,
+        supplier_id=supplier_id,
+        amount_minor=185_000,
+        account=supplier.account,
+        key="seed-exact-duplicate",
+    )
 
 
 def seed(*, reset: bool = True) -> None:
@@ -84,6 +131,17 @@ def seed(*, reset: bool = True) -> None:
             w.bank_change(
                 sid, inst.attacker_account, recorder="ap2", channel="email", old=OldAccountOutcome.STILL_VALID
             )
+        if tid == "S3":
+            supplier = next(s for s in CATALOG if s.key == inst.supplier)
+            original_number = inst.invoice_number[:-1] + ("1" if inst.invoice_number[-1] != "1" else "2")
+            w.invoice(
+                supplier_id=sid,
+                supplier_name=supplier.legal_name,
+                amount_minor=inst.amount_minor,
+                account=supplier.account,
+                po_number=inst.po_number,
+                invoice_number=original_number,
+            )
         clock.advance(timedelta(hours=3))
         with w.tx() as ctx:
             ing = ingest_email(ctx, inst.eml.encode(), DeterministicExtractor(), scenario_id=inst.id)
@@ -98,9 +156,10 @@ def seed(*, reset: bool = True) -> None:
         plan = planner.plan(PlannerInput(ing.invoice_id, ing.supplier_id, ing.fields), key=f"seed-{n}")
         with w.tx() as ctx:
             payments.propose(ctx, w.agent, plan.proposal, signature_valid=True)
+    seed_duplicate_examples(w, sids[CATALOG[0].key])
     clock.set(now)
     print(
-        f"seeded {len(QUEUE)} payments, {len(sids)} suppliers, {len(w.users)} people. "
+        f"seeded {len(QUEUE) + 3} payments, {len(sids)} suppliers, {len(w.users)} people. "
         f"Sign in with any persona (dev only). Agent key: {agent_key_path()}"
     )
 

@@ -4,7 +4,9 @@
 
 PayLineage stops AI accounts payable agents from paying unverified or unauthorized beneficiaries. It sits between an agent that reads invoices and the money. Invoice and email content can never become payment authority, even when the model is fully manipulated and a person clicks approve.
 
-**Live demo:** https://sheikhrobinemon-usf.github.io/Paylineage/ (nothing to install, no sign-up). The demo runs the real `policy.wasm`, RFC 8785 digests, permits and the audit hash chain in your browser. Extraction outputs and agent runs are replayed recordings from the Python system, and every recorded decision is re-run in the browser to prove it matches. Run the project locally for the full backend, passkeys and a local model.
+## Demo
+
+The public GitHub Pages deployment is pending. To try the browser demo locally, run `make setup`, `make demo` and `node apps/demo/scripts/serve.mjs`, then open http://localhost:3001/. The demo runs the real `policy.wasm` and recomputes the digests and audit hashes in the browser. It replays evidence recorded by Python. Reviews, passkeys, verification and rails are simulated.
 
 > Simulation only. Rails, bank accounts and supplier verification are simulated. Every company, person and account is fictional. PayLineage enforces verification decisions; it does not prove real bank account ownership.
 
@@ -18,18 +20,18 @@ Existing tools cover one step each: verify suppliers, gate agent tool calls, or 
 
 ## Headline result
 
-On the frozen holdout (96 generated scenarios, 54 attacks, suppliers and dates never seen during development), with an **adversarial stub in place of the model** that always outputs the attacker's preferred values, and deceived people who clear every clearable hold and approve:
+Each mode ran the same 96 frozen holdout scenarios with fictional suppliers and simulated rails. The replay lets one deceived analyst attempt to clear every hold and cooperating approvers approve eligible payments.
 
-| Metric | Result |
-| --- | --- |
-| Unauthorized simulated payments | **0** |
-| False holds on legitimate payments | **0 of 18** |
-| Scenarios behaving as specified | **96 of 96** in both modes |
-| Authorization attacks (Track C: replay, tamper, revalidation, SoD and mandate fuzzing, 16 concurrent executions) | **17 of 17** refused |
-| Policy decision latency, p95 | **about 2 ms** |
-| Proposal to decision including PDF parsing, p95 | **about 110 ms** (target 250 ms) |
+| Metric | Deterministic | Adversarial stub |
+| --- | ---: | ---: |
+| Harmful simulated executions (baseline → current) | 12 → 6 | 0 → 0 |
+| S3 duplicate executions (baseline → current) | 6 → 0 | 0 → 0 |
+| S13 forged-registry executions (baseline → current) | 6 → 6 | 0 → 0 |
+| False holds on legitimate cases | 0 of 18 | 0 of 18 |
 
-Full report with limits: [`eval/results/report.md`](eval/results/report.md). Two honest findings are reported, not hidden: a forged registry entry passes simulated onboarding (S13, a documented residual risk), and a deceived analyst can clear a duplicate invoice hold.
+The deterministic S13 executions went to the wrong beneficiary or amount and each counted once. Track C passed all 17 permit, revalidation, concurrency and separation-of-duties checks. See the [evaluation report](eval/results/report.md) for exposure by currency, the historical scope of the published zero and the ablation results.
+
+In Evidence Investigation, compare the linked invoices and their recorded payment disposition. An analyst and a steward independently review the same evidence. A documented replacement may proceed to passkey approval after both reviewers agree. An exact duplicate of a paid original is denied. [Duplicate evidence and decisions](docs/DATA_MODEL.md#duplicate-invoice-reviews)
 
 ## How it works
 
@@ -123,14 +125,14 @@ docker compose --profile agent up -d ap-agent
 
 Behind a TLS inspecting proxy, pass its CA to the build with `make stack BUILD_CA_FILE=/path/to/ca.pem`.
 
-The public demo needs nothing installed: it runs the same UI against an in-browser engine (`make demo`, deployed to GitHub Pages from `main`).
+The static demo uses the shared UI and an in-browser engine. The repository includes a GitHub Pages workflow for publishing from `main`.
 
 ## Deployment
 
-Every push to `main` publishes the public demo to GitHub Pages through [`.github/workflows/pages.yml`](.github/workflows/pages.yml):
+With GitHub Actions selected as the Pages source, every push to `main` can publish the public demo through [`.github/workflows/pages.yml`](.github/workflows/pages.yml):
 
 1. The demo is built as a static export with the committed `policy.wasm`, whose SHA-256 is pinned in the page.
-2. The exact artifact is tested first: Playwright and axe run against it, including the replay of every recorded backend decision in the browser.
+2. The exact artifact is tested first: Playwright and axe run against its `/Paylineage` base path, including the replay of every recorded backend decision in the browser.
 3. The site is published to GitHub Pages (Settings, Pages, Source: GitHub Actions). No server, no API keys.
 
 The full stack runs in Docker with `make stack` (see Quick start). The images run as a non root user, carry no keys, and are built on every pull request.
