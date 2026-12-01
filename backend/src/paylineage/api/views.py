@@ -26,6 +26,7 @@ from paylineage.db.models import (
     User,
 )
 from paylineage.domain.reason_codes import meanings
+from paylineage.payments.duplicates import evidence as duplicate_evidence
 from paylineage.payments.record import canonical_record, compute_digest
 
 
@@ -127,6 +128,7 @@ def payment_detail(s: Session, p: Payment) -> dict[str, Any]:
     return {
         **payment_summary(s, p),
         "record": canonical_record(p),
+        "duplicate_evidence": duplicate_evidence(s, p, inv),
         "digest": compute_digest(p),
         "policy_sha256": p.policy_sha256,
         "reason_details": [{"code": r, "meaning": m.get(r, r)} for r in snap.get("reasons", [])],

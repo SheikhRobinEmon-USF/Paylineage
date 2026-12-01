@@ -139,7 +139,7 @@ export function ModeBanner() {
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const { Link, pathname, me, policy, queue, source } = useEnv();
+  const { Link, pathname, me, policy, queue, source, setMe } = useEnv();
   const [theme, toggleTheme] = useTheme();
   const counts: Record<string, number> = {
     "/": queue?.items.filter((i) => i.state === "held").length ?? 0,
@@ -215,6 +215,13 @@ export function AppShell({ children }: { children: ReactNode }) {
             </nav>
           </header>
           <ModeBanner />
+          {source.mode === "demo" && me && (
+            <div className="flex justify-end px-4 pt-2 lg:px-6">
+              <button type="button" className="text-[12px] text-brand underline" onClick={() => {
+                void source.signOut().then(() => setMe(null));
+              }}>Switch demo persona</button>
+            </div>
+          )}
           {policyDown && (
             <div role="alert" className="border-b border-deny/30 bg-deny-soft px-4 py-2 text-[13px] font-medium text-deny">
               Policy unavailable. Every decision is deny until a verified policy.wasm loads. Nothing can be approved or paid.

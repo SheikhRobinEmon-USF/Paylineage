@@ -147,6 +147,11 @@ class ClearIn(Strict):
     note: str = Field(min_length=3, max_length=1000)
 
 
+class DuplicateReviewIn(Strict):
+    evidence_version: str = Field(pattern=r"^[a-f0-9]{64}$")
+    disposition: Literal["confirmed_duplicate", "documented_replacement", "unresolved"]
+
+
 class ReasonIn(Strict):
     reason: str = Field(min_length=3, max_length=500)
 
@@ -647,6 +652,15 @@ def create_app(executor: ExecutorClient | None = None) -> FastAPI:
         except DomainError as exc:
             raise _fail(exc) from exc
 
+    @r.post("/payments/{pid}/duplicate-review")
+    def review_duplicate(
+        pid: str, body: DuplicateReviewIn, m: Me = Depends(current_user), ctx: Ctx = Depends(get_ctx)
+    ) -> dict[str, Any]:
+        p = _act(
+            lambda: payments.review_duplicate(ctx, pid, m.actor, body.evidence_version, body.disposition)
+        )
+        return {"state": p.state}
+
     @r.post("/payments/{pid}/clear-hold")
     def clear(
         pid: str, body: ClearIn, m: Me = Depends(current_user), ctx: Ctx = Depends(get_ctx)
@@ -987,6 +1001,7 @@ def create_app(executor: ExecutorClient | None = None) -> FastAPI:
                     "actor": views.user_name(ctx.session, e.actor) or e.actor,
                     "at": e.created_at.isoformat(),
                     "hash": e.hash[:12],
+                    **({"payload": e.payload} if e.kind == "payment.duplicate_reviews_completed" else {}),
                 }
                 for e in events[-500:]
             ],

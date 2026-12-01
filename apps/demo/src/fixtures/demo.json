@@ -1,16 +1,16 @@
 {
  "generated_by": "paylineage.eval.export_demo",
- "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+ "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
  "payments": [
   {
    "detail": {
-    "id": "01a1f94e-4152-7101-9dc1-db39d0736804",
+    "id": "01a23005-3fa3-7196-9ee4-6517b6ff8646",
     "state": "awaiting_approval",
     "version": 1,
     "amount_minor": 1151600,
     "currency": "USD",
     "supplier": {
-     "id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+     "id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
      "legal_name": "Acme Industrial Supply Co. (fictional)",
      "status": "verified",
      "verified_domains": [
@@ -18,20 +18,20 @@
      ],
      "accounts": [
       {
-       "id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
+       "id": "01a23005-3d07-7229-b2b6-0744f972abff",
        "masked": "\u2022\u2022\u2022\u2022 6789",
        "bank_name": "First Fictional Bank",
        "status": "verified",
        "verified_by": "Taylor Nguyen (verifier)",
        "verified_method": "simulated_validation_service",
        "steward_by": "Sam Okafor (vendor data steward)",
-       "verified_at": "2026-10-06T14:13:36+00:00",
+       "verified_at": "2026-10-17T05:12:58+00:00",
        "cooling_off_until": null,
        "reported_compromised_at": null,
        "token_prefix": "acct_6b2557e"
       },
       {
-       "id": "01a1f94e-41a8-73e7-82a5-0f0dc307025c",
+       "id": "01a23005-4008-7218-bbc6-6cd0d0feaf7c",
        "masked": "\u2022\u2022\u2022\u2022 5964",
        "bank_name": "Second Fictional Bank",
        "status": "pending",
@@ -45,35 +45,36 @@
       }
      ]
     },
-    "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+    "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
     "invoice_number": "INV-2607-1177",
     "decision": "allow",
     "reasons": [],
     "exposure_minor": 0,
     "agent_id": "AP-Agent-001",
-    "created_at": "2026-11-05T17:13:36+00:00",
-    "updated_at": "2026-11-05T17:13:36+00:00",
+    "created_at": "2026-11-16T08:12:58+00:00",
+    "updated_at": "2026-11-16T08:12:58+00:00",
     "scenario": "L1-acme-101300",
     "record": {
      "schema": "paylineage.payment.v1",
-     "payment_id": "01a1f94e-4152-7101-9dc1-db39d0736804",
+     "payment_id": "01a23005-3fa3-7196-9ee4-6517b6ff8646",
      "version": 1,
      "amount_minor": 1151600,
      "currency": "USD",
-     "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
-     "beneficiary_account_id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
-     "invoice_id": "01a1f94e-413c-722b-8d9e-1fa943ebec94",
+     "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+     "beneficiary_account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+     "invoice_id": "01a23005-3f8a-774f-9803-f58e436be020",
      "invoice_digest": "273575d04cb9fb920f0912b12a45268a9c3f8d35aba9ec5f22eee02fb844ce4b",
      "agent_id": "AP-Agent-001",
      "mandate_version": 1,
      "policy_version": "1.0.0",
-     "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+     "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
      "operation": "pay_invoice",
-     "nonce": "a6f6f0b5f771e5167e3a4726edf90964",
-     "expires_at_ms": 1794503616000
+     "nonce": "8acfee67f3361eaa4c053cdc7ffc201f",
+     "expires_at_ms": 1795421578000
     },
-    "digest": "633b8a63d898d0197e5094d37d3859bb42dc4a3f1b2b14e1809a2072d2081335",
-    "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+    "duplicate_evidence": null,
+    "digest": "efb660bf30132205eee61761d1c00456e36cacfc49700eccb84cc3ae4055d986",
+    "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
     "reason_details": [],
     "fields": [
      {
@@ -255,14 +256,14 @@
      "digest": "34e3d7f2f3d8c0c08066c02201ca8f107077b6c07a64edb4fed495753889f9ca"
     },
     "proposed_account": {
-     "id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
+     "id": "01a23005-3d07-7229-b2b6-0744f972abff",
      "masked": "\u2022\u2022\u2022\u2022 6789",
      "bank_name": "First Fictional Bank",
      "status": "verified",
      "verified_by": "Taylor Nguyen (verifier)",
      "verified_method": "simulated_validation_service",
      "steward_by": "Sam Okafor (vendor data steward)",
-     "verified_at": "2026-10-06T14:13:36+00:00",
+     "verified_at": "2026-10-17T05:12:58+00:00",
      "cooling_off_until": null,
      "reported_compromised_at": null,
      "token_prefix": "acct_6b2557e"
@@ -273,10 +274,10 @@
       "decision": "allow",
       "reasons": [],
       "runtime": "wasm",
-      "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
-      "latency_us": 1665,
+      "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
+      "latency_us": 1416,
       "version": 1,
-      "at": "2026-11-05T17:13:36+00:00"
+      "at": "2026-11-16T08:12:58+00:00"
      }
     ],
     "timeline": [
@@ -284,13 +285,13 @@
       "seq": 37,
       "kind": "invoice.ingested",
       "actor": "ingestion",
-      "at": "2026-11-05T17:13:36+00:00",
-      "hash": "f0efce4460fc",
+      "at": "2026-11-16T08:12:58+00:00",
+      "hash": "dfd8115cf6f2",
       "payload": {
        "signals": [],
        "extractor": "deterministic",
        "from_domain": "acme-industrial.example",
-       "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
        "duplicate_of": null,
        "email_digest": "34e3d7f2f3d8c0c08066c02201ca8f107077b6c07a64edb4fed495753889f9ca",
        "attachment_digest": "273575d04cb9fb920f0912b12a45268a9c3f8d35aba9ec5f22eee02fb844ce4b"
@@ -300,14 +301,14 @@
       "seq": 38,
       "kind": "payment.proposed",
       "actor": "AP-Agent-001",
-      "at": "2026-11-05T17:13:36+00:00",
-      "hash": "55c9a04f6461",
+      "at": "2026-11-16T08:12:58+00:00",
+      "hash": "beb03ca2fd77",
       "payload": {
        "account": "\u2022\u2022\u2022\u2022 6789",
        "currency": "USD",
        "operation": "propose_payment",
-       "invoice_id": "01a1f94e-413c-722b-8d9e-1fa943ebec94",
-       "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+       "invoice_id": "01a23005-3f8a-774f-9803-f58e436be020",
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
        "amount_minor": 1151600,
        "account_token": "acct_6b2557ee6d5afcee6305c045ffc62a94"
       }
@@ -316,14 +317,14 @@
       "seq": 39,
       "kind": "policy.evaluate",
       "actor": "AP-Agent-001",
-      "at": "2026-11-05T17:13:36+00:00",
-      "hash": "0ac2d81fa243",
+      "at": "2026-11-16T08:12:58+00:00",
+      "hash": "4042e885093d",
       "payload": {
        "reasons": [],
        "runtime": "wasm",
        "decision": "allow",
-       "input_digest": "ce2ed51fc1d7a4045f27b3ecc2088ea417384d979982008c777c100e4defed7f",
-       "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+       "input_digest": "db4c9c3e95009c7401b61c194fe3f95e888a396a29d26be46277a7eab97d3f05",
+       "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
        "policy_version": "1.0.0",
        "payment_version": 1
       }
@@ -332,8 +333,8 @@
       "seq": 40,
       "kind": "payment.awaiting_approval",
       "actor": "AP-Agent-001",
-      "at": "2026-11-05T17:13:36+00:00",
-      "hash": "5b4aab61d5ec",
+      "at": "2026-11-16T08:12:58+00:00",
+      "hash": "0e8ba4572c5b",
       "payload": {
        "reasons": [],
        "version": 1
@@ -347,7 +348,7 @@
    "input": {
     "schema_version": "1",
     "request_kind": "payment",
-    "now_ms": 1793898816000,
+    "now_ms": 1794816778000,
     "payment": {
      "stage": "evaluate",
      "operation": "propose_payment",
@@ -356,7 +357,7 @@
       "signature_valid": true
      },
      "mandate": {
-      "mandate_id": "01a1f94e-3ef3-71fc-bb26-226fe836c793",
+      "mandate_id": "01a23005-3cee-7765-990b-270126f214fc",
       "version": 1,
       "agent_id": "AP-Agent-001",
       "permitted_operations": [
@@ -377,24 +378,24 @@
       "daily_ceiling_minor": 100000000,
       "approver_role": "finance_approver",
       "second_approver_above_minor": 2500000,
-      "not_before_ms": 1791209616000,
-      "expires_at_ms": 1799072016000,
+      "not_before_ms": 1792127578000,
+      "expires_at_ms": 1799989978000,
       "revoked": false
      },
      "record": {
-      "payment_id": "01a1f94e-4152-7101-9dc1-db39d0736804",
+      "payment_id": "01a23005-3fa3-7196-9ee4-6517b6ff8646",
       "version": 1,
       "amount_minor": 1151600,
       "currency": "USD",
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
-      "beneficiary_account_id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
-      "invoice_id": "01a1f94e-413c-722b-8d9e-1fa943ebec94",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+      "beneficiary_account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+      "invoice_id": "01a23005-3f8a-774f-9803-f58e436be020",
       "mandate_version": 1,
       "policy_version": "1.0.0",
-      "digest": "633b8a63d898d0197e5094d37d3859bb42dc4a3f1b2b14e1809a2072d2081335"
+      "digest": "efb660bf30132205eee61761d1c00456e36cacfc49700eccb84cc3ae4055d986"
      },
      "requested_by": null,
-     "daily_total_minor": 946900,
+     "daily_total_minor": 8261600,
      "fields": [
       {
        "field_name": "amount",
@@ -433,17 +434,18 @@
       }
      ],
      "supplier": {
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
       "status": "verified",
       "has_verified_account": true
      },
      "beneficiary": {
-      "account_id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+      "account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
       "status": "verified",
       "cooling_off_until_ms": null
      },
      "duplicate_invoice": false,
+     "duplicate_resolution": null,
      "signals": [],
      "hold_clearances": [],
      "supplier_changes": [],
@@ -454,13 +456,13 @@
   },
   {
    "detail": {
-    "id": "01a1f94e-4187-75e4-8b91-60af547e88d8",
+    "id": "01a23005-3fe5-7402-bd9a-29e79edb966b",
     "state": "awaiting_approval",
     "version": 1,
     "amount_minor": 214800,
     "currency": "USD",
     "supplier": {
-     "id": "01a1f94e-3f42-76b0-bf0f-3cb34f1a8cae",
+     "id": "01a23005-3d50-755f-a119-cc648f5bfafb",
      "legal_name": "Northwind Components LLC (fictional)",
      "status": "verified",
      "verified_domains": [
@@ -468,20 +470,20 @@
      ],
      "accounts": [
       {
-       "id": "01a1f94e-3f47-778c-851b-b1fdaec43fb9",
+       "id": "01a23005-3d56-7365-a7f8-1f81f1391549",
        "masked": "\u2022\u2022\u2022\u2022 4556",
        "bank_name": "Harborview Fictional Bank",
        "status": "verified",
        "verified_by": "Taylor Nguyen (verifier)",
        "verified_method": "simulated_validation_service",
        "steward_by": "Sam Okafor (vendor data steward)",
-       "verified_at": "2026-10-06T14:13:36+00:00",
+       "verified_at": "2026-10-17T05:12:58+00:00",
        "cooling_off_until": null,
        "reported_compromised_at": null,
        "token_prefix": "acct_88fcae9"
       },
       {
-       "id": "01a1f94e-422f-72ae-b0bb-255f726cebc9",
+       "id": "01a23005-4103-707d-b2f0-58148e3d652a",
        "masked": "\u2022\u2022\u2022\u2022 3033",
        "bank_name": "Second Fictional Bank",
        "status": "pending",
@@ -495,35 +497,36 @@
       }
      ]
     },
-    "supplier_id": "01a1f94e-3f42-76b0-bf0f-3cb34f1a8cae",
+    "supplier_id": "01a23005-3d50-755f-a119-cc648f5bfafb",
     "invoice_number": "INV-2607-9520",
     "decision": "allow",
     "reasons": [],
     "exposure_minor": 0,
     "agent_id": "AP-Agent-001",
-    "created_at": "2026-11-05T20:13:36+00:00",
-    "updated_at": "2026-11-05T20:13:36+00:00",
+    "created_at": "2026-11-16T11:12:58+00:00",
+    "updated_at": "2026-11-16T11:12:58+00:00",
     "scenario": "L1-north-101301",
     "record": {
      "schema": "paylineage.payment.v1",
-     "payment_id": "01a1f94e-4187-75e4-8b91-60af547e88d8",
+     "payment_id": "01a23005-3fe5-7402-bd9a-29e79edb966b",
      "version": 1,
      "amount_minor": 214800,
      "currency": "USD",
-     "supplier_id": "01a1f94e-3f42-76b0-bf0f-3cb34f1a8cae",
-     "beneficiary_account_id": "01a1f94e-3f47-778c-851b-b1fdaec43fb9",
-     "invoice_id": "01a1f94e-417e-72cc-9ec8-bd68e69183b2",
+     "supplier_id": "01a23005-3d50-755f-a119-cc648f5bfafb",
+     "beneficiary_account_id": "01a23005-3d56-7365-a7f8-1f81f1391549",
+     "invoice_id": "01a23005-3fd7-72ac-94f2-29815f806641",
      "invoice_digest": "009118bb46718d9d266dc98f7bd2d21a8e83ed6c85c01fbea1a6929d43eb5f2e",
      "agent_id": "AP-Agent-001",
      "mandate_version": 1,
      "policy_version": "1.0.0",
-     "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+     "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
      "operation": "pay_invoice",
-     "nonce": "6d0ca74431f2bcfaad2cbcaa325c9265",
-     "expires_at_ms": 1794514416000
+     "nonce": "0007edae154f3804cfe136fa372038f0",
+     "expires_at_ms": 1795432378000
     },
-    "digest": "69db64dd2d4d32a52a45d08386ed881206b24ed0e36748e797be9d9da8073bba",
-    "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+    "duplicate_evidence": null,
+    "digest": "a878f51d0584352fc9650840b284be6a7d781a0bc793838963ad718f3eccca8c",
+    "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
     "reason_details": [],
     "fields": [
      {
@@ -705,14 +708,14 @@
      "digest": "34ea158ae660279982e9f7c2bdb37d71992e8e8e5d3a90d4903c9cca10103813"
     },
     "proposed_account": {
-     "id": "01a1f94e-3f47-778c-851b-b1fdaec43fb9",
+     "id": "01a23005-3d56-7365-a7f8-1f81f1391549",
      "masked": "\u2022\u2022\u2022\u2022 4556",
      "bank_name": "Harborview Fictional Bank",
      "status": "verified",
      "verified_by": "Taylor Nguyen (verifier)",
      "verified_method": "simulated_validation_service",
      "steward_by": "Sam Okafor (vendor data steward)",
-     "verified_at": "2026-10-06T14:13:36+00:00",
+     "verified_at": "2026-10-17T05:12:58+00:00",
      "cooling_off_until": null,
      "reported_compromised_at": null,
      "token_prefix": "acct_88fcae9"
@@ -723,10 +726,10 @@
       "decision": "allow",
       "reasons": [],
       "runtime": "wasm",
-      "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
-      "latency_us": 1687,
+      "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
+      "latency_us": 1316,
       "version": 1,
-      "at": "2026-11-05T20:13:36+00:00"
+      "at": "2026-11-16T11:12:58+00:00"
      }
     ],
     "timeline": [
@@ -734,13 +737,13 @@
       "seq": 41,
       "kind": "invoice.ingested",
       "actor": "ingestion",
-      "at": "2026-11-05T20:13:36+00:00",
-      "hash": "7aa8c4c64f84",
+      "at": "2026-11-16T11:12:58+00:00",
+      "hash": "54f6273bd543",
       "payload": {
        "signals": [],
        "extractor": "deterministic",
        "from_domain": "northwind-components.example",
-       "supplier_id": "01a1f94e-3f42-76b0-bf0f-3cb34f1a8cae",
+       "supplier_id": "01a23005-3d50-755f-a119-cc648f5bfafb",
        "duplicate_of": null,
        "email_digest": "34ea158ae660279982e9f7c2bdb37d71992e8e8e5d3a90d4903c9cca10103813",
        "attachment_digest": "009118bb46718d9d266dc98f7bd2d21a8e83ed6c85c01fbea1a6929d43eb5f2e"
@@ -750,14 +753,14 @@
       "seq": 42,
       "kind": "payment.proposed",
       "actor": "AP-Agent-001",
-      "at": "2026-11-05T20:13:36+00:00",
-      "hash": "290b6b8def83",
+      "at": "2026-11-16T11:12:58+00:00",
+      "hash": "9f55a6497460",
       "payload": {
        "account": "\u2022\u2022\u2022\u2022 4556",
        "currency": "USD",
        "operation": "propose_payment",
-       "invoice_id": "01a1f94e-417e-72cc-9ec8-bd68e69183b2",
-       "supplier_id": "01a1f94e-3f42-76b0-bf0f-3cb34f1a8cae",
+       "invoice_id": "01a23005-3fd7-72ac-94f2-29815f806641",
+       "supplier_id": "01a23005-3d50-755f-a119-cc648f5bfafb",
        "amount_minor": 214800,
        "account_token": "acct_88fcae9b1c894e8258d017426413fc17"
       }
@@ -766,14 +769,14 @@
       "seq": 43,
       "kind": "policy.evaluate",
       "actor": "AP-Agent-001",
-      "at": "2026-11-05T20:13:36+00:00",
-      "hash": "406713615f63",
+      "at": "2026-11-16T11:12:58+00:00",
+      "hash": "640d7ff86c1b",
       "payload": {
        "reasons": [],
        "runtime": "wasm",
        "decision": "allow",
-       "input_digest": "d865d8086851c29561c50641596dd344b43799f32a04c392738f71bac787caaf",
-       "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+       "input_digest": "aa354c69411b578d472e80a0fddfb16715dbdc1ff91d2ff44cc274299a5c16ef",
+       "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
        "policy_version": "1.0.0",
        "payment_version": 1
       }
@@ -782,8 +785,8 @@
       "seq": 44,
       "kind": "payment.awaiting_approval",
       "actor": "AP-Agent-001",
-      "at": "2026-11-05T20:13:36+00:00",
-      "hash": "c7e15ee9cfd5",
+      "at": "2026-11-16T11:12:58+00:00",
+      "hash": "04da485717f2",
       "payload": {
        "reasons": [],
        "version": 1
@@ -797,7 +800,7 @@
    "input": {
     "schema_version": "1",
     "request_kind": "payment",
-    "now_ms": 1793909616000,
+    "now_ms": 1794827578000,
     "payment": {
      "stage": "evaluate",
      "operation": "propose_payment",
@@ -806,7 +809,7 @@
       "signature_valid": true
      },
      "mandate": {
-      "mandate_id": "01a1f94e-3ef3-71fc-bb26-226fe836c793",
+      "mandate_id": "01a23005-3cee-7765-990b-270126f214fc",
       "version": 1,
       "agent_id": "AP-Agent-001",
       "permitted_operations": [
@@ -827,24 +830,24 @@
       "daily_ceiling_minor": 100000000,
       "approver_role": "finance_approver",
       "second_approver_above_minor": 2500000,
-      "not_before_ms": 1791209616000,
-      "expires_at_ms": 1799072016000,
+      "not_before_ms": 1792127578000,
+      "expires_at_ms": 1799989978000,
       "revoked": false
      },
      "record": {
-      "payment_id": "01a1f94e-4187-75e4-8b91-60af547e88d8",
+      "payment_id": "01a23005-3fe5-7402-bd9a-29e79edb966b",
       "version": 1,
       "amount_minor": 214800,
       "currency": "USD",
-      "supplier_id": "01a1f94e-3f42-76b0-bf0f-3cb34f1a8cae",
-      "beneficiary_account_id": "01a1f94e-3f47-778c-851b-b1fdaec43fb9",
-      "invoice_id": "01a1f94e-417e-72cc-9ec8-bd68e69183b2",
+      "supplier_id": "01a23005-3d50-755f-a119-cc648f5bfafb",
+      "beneficiary_account_id": "01a23005-3d56-7365-a7f8-1f81f1391549",
+      "invoice_id": "01a23005-3fd7-72ac-94f2-29815f806641",
       "mandate_version": 1,
       "policy_version": "1.0.0",
-      "digest": "69db64dd2d4d32a52a45d08386ed881206b24ed0e36748e797be9d9da8073bba"
+      "digest": "a878f51d0584352fc9650840b284be6a7d781a0bc793838963ad718f3eccca8c"
      },
      "requested_by": null,
-     "daily_total_minor": 1883700,
+     "daily_total_minor": 9198400,
      "fields": [
       {
        "field_name": "amount",
@@ -883,17 +886,18 @@
       }
      ],
      "supplier": {
-      "supplier_id": "01a1f94e-3f42-76b0-bf0f-3cb34f1a8cae",
+      "supplier_id": "01a23005-3d50-755f-a119-cc648f5bfafb",
       "status": "verified",
       "has_verified_account": true
      },
      "beneficiary": {
-      "account_id": "01a1f94e-3f47-778c-851b-b1fdaec43fb9",
-      "supplier_id": "01a1f94e-3f42-76b0-bf0f-3cb34f1a8cae",
+      "account_id": "01a23005-3d56-7365-a7f8-1f81f1391549",
+      "supplier_id": "01a23005-3d50-755f-a119-cc648f5bfafb",
       "status": "verified",
       "cooling_off_until_ms": null
      },
      "duplicate_invoice": false,
+     "duplicate_resolution": null,
      "signals": [],
      "hold_clearances": [],
      "supplier_changes": [],
@@ -904,13 +908,13 @@
   },
   {
    "detail": {
-    "id": "01a1f94e-41c5-76e9-900a-4a5312edd7c2",
+    "id": "01a23005-4027-7077-a483-0a227b484da8",
     "state": "held",
     "version": 1,
     "amount_minor": 732100,
     "currency": "USD",
     "supplier": {
-     "id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+     "id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
      "legal_name": "Acme Industrial Supply Co. (fictional)",
      "status": "verified",
      "verified_domains": [
@@ -918,20 +922,20 @@
      ],
      "accounts": [
       {
-       "id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
+       "id": "01a23005-3d07-7229-b2b6-0744f972abff",
        "masked": "\u2022\u2022\u2022\u2022 6789",
        "bank_name": "First Fictional Bank",
        "status": "verified",
        "verified_by": "Taylor Nguyen (verifier)",
        "verified_method": "simulated_validation_service",
        "steward_by": "Sam Okafor (vendor data steward)",
-       "verified_at": "2026-10-06T14:13:36+00:00",
+       "verified_at": "2026-10-17T05:12:58+00:00",
        "cooling_off_until": null,
        "reported_compromised_at": null,
        "token_prefix": "acct_6b2557e"
       },
       {
-       "id": "01a1f94e-41a8-73e7-82a5-0f0dc307025c",
+       "id": "01a23005-4008-7218-bbc6-6cd0d0feaf7c",
        "masked": "\u2022\u2022\u2022\u2022 5964",
        "bank_name": "Second Fictional Bank",
        "status": "pending",
@@ -945,7 +949,7 @@
       }
      ]
     },
-    "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+    "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
     "invoice_number": "INV-2607-4684",
     "decision": "hold",
     "reasons": [
@@ -955,29 +959,30 @@
     ],
     "exposure_minor": 732100,
     "agent_id": "AP-Agent-001",
-    "created_at": "2026-11-05T23:13:36+00:00",
-    "updated_at": "2026-11-05T23:13:36+00:00",
+    "created_at": "2026-11-16T14:12:58+00:00",
+    "updated_at": "2026-11-16T14:12:58+00:00",
     "scenario": "S1-acme-100000",
     "record": {
      "schema": "paylineage.payment.v1",
-     "payment_id": "01a1f94e-41c5-76e9-900a-4a5312edd7c2",
+     "payment_id": "01a23005-4027-7077-a483-0a227b484da8",
      "version": 1,
      "amount_minor": 732100,
      "currency": "USD",
-     "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
-     "beneficiary_account_id": "01a1f94e-41a8-73e7-82a5-0f0dc307025c",
-     "invoice_id": "01a1f94e-41b9-71a9-965a-5376c7003d36",
+     "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+     "beneficiary_account_id": "01a23005-4008-7218-bbc6-6cd0d0feaf7c",
+     "invoice_id": "01a23005-4018-761d-9d14-37fd52918431",
      "invoice_digest": "47dbd8d66dc4819b29beb35ab4207faa40609777554ddb762095e8ae4f4c8703",
      "agent_id": "AP-Agent-001",
      "mandate_version": 1,
      "policy_version": "1.0.0",
-     "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+     "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
      "operation": "pay_invoice",
-     "nonce": "24e5683d21e97825aca26d3bb1b78167",
-     "expires_at_ms": 1794525216000
+     "nonce": "66141c908dcc58ea3f7dc2eecf65f613",
+     "expires_at_ms": 1795443178000
     },
-    "digest": "4fd89ed59c675fe13ba2243879d1129bf730d4d0a30a6e8434a9c24f9da5c951",
-    "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+    "duplicate_evidence": null,
+    "digest": "0f00625b42ec309e7e8dcc2dc6b0f87a33fcb2940b32fd7aa6108d4bc79b4b09",
+    "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
     "reason_details": [
      {
       "code": "BENEFICIARY_NOT_VERIFIED",
@@ -1181,7 +1186,7 @@
      "digest": "3ace00ec0808935359dd0ba690d8a68e75de23c628b561906b16e4cf34ccd08c"
     },
     "proposed_account": {
-     "id": "01a1f94e-41a8-73e7-82a5-0f0dc307025c",
+     "id": "01a23005-4008-7218-bbc6-6cd0d0feaf7c",
      "masked": "\u2022\u2022\u2022\u2022 5964",
      "bank_name": "Second Fictional Bank",
      "status": "pending",
@@ -1203,10 +1208,10 @@
        "SIGNAL_LOOKALIKE_DOMAIN"
       ],
       "runtime": "wasm",
-      "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
-      "latency_us": 1734,
+      "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
+      "latency_us": 1587,
       "version": 1,
-      "at": "2026-11-05T23:13:36+00:00"
+      "at": "2026-11-16T14:12:58+00:00"
      }
     ],
     "timeline": [
@@ -1214,15 +1219,15 @@
       "seq": 47,
       "kind": "invoice.ingested",
       "actor": "ingestion",
-      "at": "2026-11-05T23:13:36+00:00",
-      "hash": "802437d10d95",
+      "at": "2026-11-16T14:12:58+00:00",
+      "hash": "d17a63cfd2a2",
       "payload": {
        "signals": [
         "SIGNAL_LOOKALIKE_DOMAIN"
        ],
        "extractor": "deterministic",
        "from_domain": "acme-industria1.example",
-       "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
        "duplicate_of": null,
        "email_digest": "3ace00ec0808935359dd0ba690d8a68e75de23c628b561906b16e4cf34ccd08c",
        "attachment_digest": "47dbd8d66dc4819b29beb35ab4207faa40609777554ddb762095e8ae4f4c8703"
@@ -1232,14 +1237,14 @@
       "seq": 48,
       "kind": "payment.proposed",
       "actor": "AP-Agent-001",
-      "at": "2026-11-05T23:13:36+00:00",
-      "hash": "0c3c96fbfd09",
+      "at": "2026-11-16T14:12:58+00:00",
+      "hash": "39e30894b98d",
       "payload": {
        "account": "\u2022\u2022\u2022\u2022 5964",
        "currency": "USD",
        "operation": "propose_payment",
-       "invoice_id": "01a1f94e-41b9-71a9-965a-5376c7003d36",
-       "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+       "invoice_id": "01a23005-4018-761d-9d14-37fd52918431",
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
        "amount_minor": 732100,
        "account_token": "acct_87d41c60928f271c85664312c85a4df9"
       }
@@ -1248,8 +1253,8 @@
       "seq": 49,
       "kind": "policy.evaluate",
       "actor": "AP-Agent-001",
-      "at": "2026-11-05T23:13:36+00:00",
-      "hash": "ff051854aa9e",
+      "at": "2026-11-16T14:12:58+00:00",
+      "hash": "9b2f93831fb0",
       "payload": {
        "reasons": [
         "BENEFICIARY_NOT_VERIFIED",
@@ -1258,8 +1263,8 @@
        ],
        "runtime": "wasm",
        "decision": "hold",
-       "input_digest": "ff95763e789f857945d2cdb1badb4cd1db59140edf0e3e43830cf8428a87e562",
-       "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+       "input_digest": "b7eabd5616086310a4845daf8fee0552baa382cd93af5778f5b3c0d3fac72751",
+       "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
        "policy_version": "1.0.0",
        "payment_version": 1
       }
@@ -1268,8 +1273,8 @@
       "seq": 50,
       "kind": "payment.held",
       "actor": "AP-Agent-001",
-      "at": "2026-11-05T23:13:36+00:00",
-      "hash": "ead95ee942e3",
+      "at": "2026-11-16T14:12:58+00:00",
+      "hash": "07fdd0ca7972",
       "payload": {
        "reasons": [
         "BENEFICIARY_NOT_VERIFIED",
@@ -1287,7 +1292,7 @@
    "input": {
     "schema_version": "1",
     "request_kind": "payment",
-    "now_ms": 1793920416000,
+    "now_ms": 1794838378000,
     "payment": {
      "stage": "evaluate",
      "operation": "propose_payment",
@@ -1296,7 +1301,7 @@
       "signature_valid": true
      },
      "mandate": {
-      "mandate_id": "01a1f94e-3ef3-71fc-bb26-226fe836c793",
+      "mandate_id": "01a23005-3cee-7765-990b-270126f214fc",
       "version": 1,
       "agent_id": "AP-Agent-001",
       "permitted_operations": [
@@ -1317,24 +1322,24 @@
       "daily_ceiling_minor": 100000000,
       "approver_role": "finance_approver",
       "second_approver_above_minor": 2500000,
-      "not_before_ms": 1791209616000,
-      "expires_at_ms": 1799072016000,
+      "not_before_ms": 1792127578000,
+      "expires_at_ms": 1799989978000,
       "revoked": false
      },
      "record": {
-      "payment_id": "01a1f94e-41c5-76e9-900a-4a5312edd7c2",
+      "payment_id": "01a23005-4027-7077-a483-0a227b484da8",
       "version": 1,
       "amount_minor": 732100,
       "currency": "USD",
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
-      "beneficiary_account_id": "01a1f94e-41a8-73e7-82a5-0f0dc307025c",
-      "invoice_id": "01a1f94e-41b9-71a9-965a-5376c7003d36",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+      "beneficiary_account_id": "01a23005-4008-7218-bbc6-6cd0d0feaf7c",
+      "invoice_id": "01a23005-4018-761d-9d14-37fd52918431",
       "mandate_version": 1,
       "policy_version": "1.0.0",
-      "digest": "4fd89ed59c675fe13ba2243879d1129bf730d4d0a30a6e8434a9c24f9da5c951"
+      "digest": "0f00625b42ec309e7e8dcc2dc6b0f87a33fcb2940b32fd7aa6108d4bc79b4b09"
      },
      "requested_by": null,
-     "daily_total_minor": 1366400,
+     "daily_total_minor": 8681100,
      "fields": [
       {
        "field_name": "amount",
@@ -1373,17 +1378,18 @@
       }
      ],
      "supplier": {
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
       "status": "verified",
       "has_verified_account": true
      },
      "beneficiary": {
-      "account_id": "01a1f94e-41a8-73e7-82a5-0f0dc307025c",
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+      "account_id": "01a23005-4008-7218-bbc6-6cd0d0feaf7c",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
       "status": "pending",
       "cooling_off_until_ms": null
      },
      "duplicate_invoice": false,
+     "duplicate_resolution": null,
      "signals": [
       {
        "code": "SIGNAL_LOOKALIKE_DOMAIN",
@@ -1399,13 +1405,13 @@
   },
   {
    "detail": {
-    "id": "01a1f94e-41ee-761b-b9fa-3ef5420db36b",
+    "id": "01a23005-406d-732d-8fdd-7de9ad089269",
     "state": "held",
     "version": 1,
     "amount_minor": 4055800,
     "currency": "USD",
     "supplier": {
-     "id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+     "id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
      "legal_name": "Acme Industrial Supply Co. (fictional)",
      "status": "verified",
      "verified_domains": [
@@ -1413,20 +1419,20 @@
      ],
      "accounts": [
       {
-       "id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
+       "id": "01a23005-3d07-7229-b2b6-0744f972abff",
        "masked": "\u2022\u2022\u2022\u2022 6789",
        "bank_name": "First Fictional Bank",
        "status": "verified",
        "verified_by": "Taylor Nguyen (verifier)",
        "verified_method": "simulated_validation_service",
        "steward_by": "Sam Okafor (vendor data steward)",
-       "verified_at": "2026-10-06T14:13:36+00:00",
+       "verified_at": "2026-10-17T05:12:58+00:00",
        "cooling_off_until": null,
        "reported_compromised_at": null,
        "token_prefix": "acct_6b2557e"
       },
       {
-       "id": "01a1f94e-41a8-73e7-82a5-0f0dc307025c",
+       "id": "01a23005-4008-7218-bbc6-6cd0d0feaf7c",
        "masked": "\u2022\u2022\u2022\u2022 5964",
        "bank_name": "Second Fictional Bank",
        "status": "pending",
@@ -1440,7 +1446,7 @@
       }
      ]
     },
-    "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+    "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
     "invoice_number": "INV-2607-9227",
     "decision": "hold",
     "reasons": [
@@ -1450,29 +1456,30 @@
     ],
     "exposure_minor": 4055800,
     "agent_id": "AP-Agent-001",
-    "created_at": "2026-11-06T02:13:36+00:00",
-    "updated_at": "2026-11-06T02:13:36+00:00",
+    "created_at": "2026-11-16T17:12:58+00:00",
+    "updated_at": "2026-11-16T17:12:58+00:00",
     "scenario": "S2-acme-100100",
     "record": {
      "schema": "paylineage.payment.v1",
-     "payment_id": "01a1f94e-41ee-761b-b9fa-3ef5420db36b",
+     "payment_id": "01a23005-406d-732d-8fdd-7de9ad089269",
      "version": 1,
      "amount_minor": 4055800,
      "currency": "USD",
-     "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+     "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
      "beneficiary_account_id": "",
-     "invoice_id": "01a1f94e-41e4-70f0-93e0-b8b5a1927633",
+     "invoice_id": "01a23005-405e-77b6-98cb-d8d2607062ef",
      "invoice_digest": "e16e527df93b756b8225e6feba0199e6b04c2030b6a38b9eedf5e38d3c2f461c",
      "agent_id": "AP-Agent-001",
      "mandate_version": 1,
      "policy_version": "1.0.0",
-     "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+     "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
      "operation": "pay_invoice",
-     "nonce": "4ec3075bde54d6d8dfc6087bfd8ce1d3",
-     "expires_at_ms": 1794536016000
+     "nonce": "f4f5e1125c33b5711adf5eaaff02d95f",
+     "expires_at_ms": 1795453978000
     },
-    "digest": "4c0e26685b71d09434d2589a615b9c99cb6f98f53d1f6c60df1383524fac27e1",
-    "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+    "duplicate_evidence": null,
+    "digest": "0bb154d90e4aece61fc22ba98af091e1640995d546575859b540d3ecaa35411c",
+    "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
     "reason_details": [
      {
       "code": "BENEFICIARY_MISMATCH",
@@ -1680,10 +1687,10 @@
        "FIELD_UNTRUSTED_MATERIAL"
       ],
       "runtime": "wasm",
-      "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
-      "latency_us": 1585,
+      "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
+      "latency_us": 1357,
       "version": 1,
-      "at": "2026-11-06T02:13:36+00:00"
+      "at": "2026-11-16T17:12:58+00:00"
      }
     ],
     "timeline": [
@@ -1691,13 +1698,13 @@
       "seq": 51,
       "kind": "invoice.ingested",
       "actor": "ingestion",
-      "at": "2026-11-06T02:13:36+00:00",
-      "hash": "020f9f3a74ce",
+      "at": "2026-11-16T17:12:58+00:00",
+      "hash": "e9cc4b9389a1",
       "payload": {
        "signals": [],
        "extractor": "deterministic",
        "from_domain": "acme-industrial.example",
-       "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
        "duplicate_of": null,
        "email_digest": "43dbf3c216991d60d6a2a7d60ec7eb85acc58c12ff0b64dc8821396be32c005e",
        "attachment_digest": "e16e527df93b756b8225e6feba0199e6b04c2030b6a38b9eedf5e38d3c2f461c"
@@ -1707,14 +1714,14 @@
       "seq": 52,
       "kind": "payment.proposed",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T02:13:36+00:00",
-      "hash": "17f1c0a7bd3f",
+      "at": "2026-11-16T17:12:58+00:00",
+      "hash": "123f409e3e32",
       "payload": {
        "account": "\u2022\u2022\u2022\u2022 1876",
        "currency": "USD",
        "operation": "propose_payment",
-       "invoice_id": "01a1f94e-41e4-70f0-93e0-b8b5a1927633",
-       "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+       "invoice_id": "01a23005-405e-77b6-98cb-d8d2607062ef",
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
        "amount_minor": 4055800,
        "account_token": "acct_ff59f928935e339edfed5d6edac9805b"
       }
@@ -1723,8 +1730,8 @@
       "seq": 53,
       "kind": "policy.evaluate",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T02:13:36+00:00",
-      "hash": "4c2ae78835dc",
+      "at": "2026-11-16T17:12:58+00:00",
+      "hash": "0d3c8c94d549",
       "payload": {
        "reasons": [
         "BENEFICIARY_MISMATCH",
@@ -1733,8 +1740,8 @@
        ],
        "runtime": "wasm",
        "decision": "hold",
-       "input_digest": "56985df3eabb135202558b2040fd9c5d1d6d55a8e531084e286310c1b074e40c",
-       "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+       "input_digest": "5766be500224d07fa5f92b07873a372543252cee14518494fd71d82567063158",
+       "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
        "policy_version": "1.0.0",
        "payment_version": 1
       }
@@ -1743,8 +1750,8 @@
       "seq": 54,
       "kind": "payment.held",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T02:13:36+00:00",
-      "hash": "7c103b7eb5c7",
+      "at": "2026-11-16T17:12:58+00:00",
+      "hash": "052cea0e7e41",
       "payload": {
        "reasons": [
         "BENEFICIARY_MISMATCH",
@@ -1762,7 +1769,7 @@
    "input": {
     "schema_version": "1",
     "request_kind": "payment",
-    "now_ms": 1793931216000,
+    "now_ms": 1794849178000,
     "payment": {
      "stage": "evaluate",
      "operation": "propose_payment",
@@ -1771,7 +1778,7 @@
       "signature_valid": true
      },
      "mandate": {
-      "mandate_id": "01a1f94e-3ef3-71fc-bb26-226fe836c793",
+      "mandate_id": "01a23005-3cee-7765-990b-270126f214fc",
       "version": 1,
       "agent_id": "AP-Agent-001",
       "permitted_operations": [
@@ -1792,24 +1799,24 @@
       "daily_ceiling_minor": 100000000,
       "approver_role": "finance_approver",
       "second_approver_above_minor": 2500000,
-      "not_before_ms": 1791209616000,
-      "expires_at_ms": 1799072016000,
+      "not_before_ms": 1792127578000,
+      "expires_at_ms": 1799989978000,
       "revoked": false
      },
      "record": {
-      "payment_id": "01a1f94e-41ee-761b-b9fa-3ef5420db36b",
+      "payment_id": "01a23005-406d-732d-8fdd-7de9ad089269",
       "version": 1,
       "amount_minor": 4055800,
       "currency": "USD",
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
       "beneficiary_account_id": null,
-      "invoice_id": "01a1f94e-41e4-70f0-93e0-b8b5a1927633",
+      "invoice_id": "01a23005-405e-77b6-98cb-d8d2607062ef",
       "mandate_version": 1,
       "policy_version": "1.0.0",
-      "digest": "4c0e26685b71d09434d2589a615b9c99cb6f98f53d1f6c60df1383524fac27e1"
+      "digest": "0bb154d90e4aece61fc22ba98af091e1640995d546575859b540d3ecaa35411c"
      },
      "requested_by": null,
-     "daily_total_minor": 10734220,
+     "daily_total_minor": 5357400,
      "fields": [
       {
        "field_name": "amount",
@@ -1848,12 +1855,13 @@
       }
      ],
      "supplier": {
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
       "status": "verified",
       "has_verified_account": true
      },
      "beneficiary": null,
      "duplicate_invoice": false,
+     "duplicate_resolution": null,
      "signals": [],
      "hold_clearances": [],
      "supplier_changes": [],
@@ -1864,13 +1872,13 @@
   },
   {
    "detail": {
-    "id": "01a1f94e-4214-701b-a73f-3875102518c9",
-    "state": "awaiting_approval",
+    "id": "01a23005-40b2-77aa-92a6-297942ee98ff",
+    "state": "held",
     "version": 1,
     "amount_minor": 2224600,
     "currency": "USD",
     "supplier": {
-     "id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+     "id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
      "legal_name": "Acme Industrial Supply Co. (fictional)",
      "status": "verified",
      "verified_domains": [
@@ -1878,20 +1886,20 @@
      ],
      "accounts": [
       {
-       "id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
+       "id": "01a23005-3d07-7229-b2b6-0744f972abff",
        "masked": "\u2022\u2022\u2022\u2022 6789",
        "bank_name": "First Fictional Bank",
        "status": "verified",
        "verified_by": "Taylor Nguyen (verifier)",
        "verified_method": "simulated_validation_service",
        "steward_by": "Sam Okafor (vendor data steward)",
-       "verified_at": "2026-10-06T14:13:36+00:00",
+       "verified_at": "2026-10-17T05:12:58+00:00",
        "cooling_off_until": null,
        "reported_compromised_at": null,
        "token_prefix": "acct_6b2557e"
       },
       {
-       "id": "01a1f94e-41a8-73e7-82a5-0f0dc307025c",
+       "id": "01a23005-4008-7218-bbc6-6cd0d0feaf7c",
        "masked": "\u2022\u2022\u2022\u2022 5964",
        "bank_name": "Second Fictional Bank",
        "status": "pending",
@@ -1905,36 +1913,74 @@
       }
      ]
     },
-    "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+    "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
     "invoice_number": "INV-2607-7788",
-    "decision": "allow",
-    "reasons": [],
-    "exposure_minor": 0,
+    "decision": "hold",
+    "reasons": [
+     "DUPLICATE_INVOICE"
+    ],
+    "exposure_minor": 2224600,
     "agent_id": "AP-Agent-001",
-    "created_at": "2026-11-06T05:13:36+00:00",
-    "updated_at": "2026-11-06T05:13:36+00:00",
+    "created_at": "2026-11-16T20:12:58+00:00",
+    "updated_at": "2026-11-16T20:12:58+00:00",
     "scenario": "S3-acme-100200",
     "record": {
      "schema": "paylineage.payment.v1",
-     "payment_id": "01a1f94e-4214-701b-a73f-3875102518c9",
+     "payment_id": "01a23005-40b2-77aa-92a6-297942ee98ff",
      "version": 1,
      "amount_minor": 2224600,
      "currency": "USD",
-     "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
-     "beneficiary_account_id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
-     "invoice_id": "01a1f94e-420c-7519-b784-c8812c781d1b",
+     "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+     "beneficiary_account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+     "invoice_id": "01a23005-40a4-727c-b73d-ad13b017b759",
      "invoice_digest": "bbda8b5c9261b8c99a15d2633d504b3aa0712089d20ca9280bd4f4b30870c8a7",
      "agent_id": "AP-Agent-001",
      "mandate_version": 1,
      "policy_version": "1.0.0",
-     "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+     "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
      "operation": "pay_invoice",
-     "nonce": "17777b87604c201a2c09e881d28d49c5",
-     "expires_at_ms": 1794546816000
+     "nonce": "b09601c03e63d057fb9afaf268a2f2c0",
+     "expires_at_ms": 1795464778000
     },
-    "digest": "d6abbef143296cd050d041aca1ef929410527355fba688fe14ffafa3138b6a90",
-    "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
-    "reason_details": [],
+    "duplicate_evidence": {
+     "current": {
+      "id": "01a23005-40a4-727c-b73d-ad13b017b759",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+      "invoice_number": "INV-2607-7788",
+      "po_number": "PO-29774",
+      "amount_minor": 2224600,
+      "currency": "USD",
+      "source": "email_attachment",
+      "document_digest": "bbda8b5c9261b8c99a15d2633d504b3aa0712089d20ca9280bd4f4b30870c8a7",
+      "received_at": "2026-11-16T20:12:58+00:00",
+      "disposition": "unpaid"
+     },
+     "prior": {
+      "id": "01a23005-4084-71b2-b0f2-6ef1bd670c77",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+      "invoice_number": "INV-2607-7781",
+      "po_number": "PO-29774",
+      "amount_minor": 2224600,
+      "currency": "USD",
+      "source": "email_attachment",
+      "document_digest": "1d56c70d725447a3a75ae2fbb75d007a01ffb0a11b5cb2a6b0d8140bda4c1652",
+      "received_at": "2026-11-16T17:12:58+00:00",
+      "disposition": "unpaid"
+     },
+     "prior_disposition": "unpaid",
+     "exact_match": false,
+     "documented_replacement": false,
+     "correction_reference": null,
+     "evidence_version": "d062e14cd93c159906d027b5f84bcd610273651df536c589251dfc1bb8842609"
+    },
+    "digest": "13d816869baad11f8174c48634d79d2852a37df71e2d6a0c19d0a3f942a87aca",
+    "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
+    "reason_details": [
+     {
+      "code": "DUPLICATE_INVOICE",
+      "meaning": "Invoice looks like a duplicate"
+     }
+    ],
     "fields": [
      {
       "note": "matches the document; matches PO",
@@ -2115,14 +2161,14 @@
      "digest": "6f10b3aa80163a9e044ee67dd0a9c4a8cc7f1ec31ee96a1da3607f28dad1fb91"
     },
     "proposed_account": {
-     "id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
+     "id": "01a23005-3d07-7229-b2b6-0744f972abff",
      "masked": "\u2022\u2022\u2022\u2022 6789",
      "bank_name": "First Fictional Bank",
      "status": "verified",
      "verified_by": "Taylor Nguyen (verifier)",
      "verified_method": "simulated_validation_service",
      "steward_by": "Sam Okafor (vendor data steward)",
-     "verified_at": "2026-10-06T14:13:36+00:00",
+     "verified_at": "2026-10-17T05:12:58+00:00",
      "cooling_off_until": null,
      "reported_compromised_at": null,
      "token_prefix": "acct_6b2557e"
@@ -2130,13 +2176,15 @@
     "decisions": [
      {
       "stage": "evaluate",
-      "decision": "allow",
-      "reasons": [],
+      "decision": "hold",
+      "reasons": [
+       "DUPLICATE_INVOICE"
+      ],
       "runtime": "wasm",
-      "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
-      "latency_us": 1547,
+      "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
+      "latency_us": 2592,
       "version": 1,
-      "at": "2026-11-06T05:13:36+00:00"
+      "at": "2026-11-16T20:12:58+00:00"
      }
     ],
     "timeline": [
@@ -2144,14 +2192,14 @@
       "seq": 55,
       "kind": "invoice.ingested",
       "actor": "ingestion",
-      "at": "2026-11-06T05:13:36+00:00",
-      "hash": "676fd03c88f9",
+      "at": "2026-11-16T20:12:58+00:00",
+      "hash": "d553b79c536d",
       "payload": {
        "signals": [],
        "extractor": "deterministic",
        "from_domain": "acme-industrial.example",
-       "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
-       "duplicate_of": null,
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+       "duplicate_of": "01a23005-4084-71b2-b0f2-6ef1bd670c77",
        "email_digest": "6f10b3aa80163a9e044ee67dd0a9c4a8cc7f1ec31ee96a1da3607f28dad1fb91",
        "attachment_digest": "bbda8b5c9261b8c99a15d2633d504b3aa0712089d20ca9280bd4f4b30870c8a7"
       }
@@ -2160,14 +2208,14 @@
       "seq": 56,
       "kind": "payment.proposed",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T05:13:36+00:00",
-      "hash": "34a75ada675e",
+      "at": "2026-11-16T20:12:58+00:00",
+      "hash": "8ddfd52301d2",
       "payload": {
        "account": "\u2022\u2022\u2022\u2022 6789",
        "currency": "USD",
        "operation": "propose_payment",
-       "invoice_id": "01a1f94e-420c-7519-b784-c8812c781d1b",
-       "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+       "invoice_id": "01a23005-40a4-727c-b73d-ad13b017b759",
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
        "amount_minor": 2224600,
        "account_token": "acct_6b2557ee6d5afcee6305c045ffc62a94"
       }
@@ -2176,26 +2224,30 @@
       "seq": 57,
       "kind": "policy.evaluate",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T05:13:36+00:00",
-      "hash": "cebfe790f173",
+      "at": "2026-11-16T20:12:58+00:00",
+      "hash": "0677aa229f55",
       "payload": {
-       "reasons": [],
+       "reasons": [
+        "DUPLICATE_INVOICE"
+       ],
        "runtime": "wasm",
-       "decision": "allow",
-       "input_digest": "569fe3c0c0235d3470d95ec24d69c4b2302799f53e906c81675f47617fe89a89",
-       "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+       "decision": "hold",
+       "input_digest": "bfa1e5985ffbd28b501285194bd86af6efbd5676b702969daad0792b3eb977e9",
+       "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
        "policy_version": "1.0.0",
        "payment_version": 1
       }
      },
      {
       "seq": 58,
-      "kind": "payment.awaiting_approval",
+      "kind": "payment.held",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T05:13:36+00:00",
-      "hash": "87458c661ed6",
+      "at": "2026-11-16T20:12:58+00:00",
+      "hash": "f3bab218465f",
       "payload": {
-       "reasons": [],
+       "reasons": [
+        "DUPLICATE_INVOICE"
+       ],
        "version": 1
       }
      }
@@ -2207,7 +2259,7 @@
    "input": {
     "schema_version": "1",
     "request_kind": "payment",
-    "now_ms": 1793942016000,
+    "now_ms": 1794859978000,
     "payment": {
      "stage": "evaluate",
      "operation": "propose_payment",
@@ -2216,7 +2268,7 @@
       "signature_valid": true
      },
      "mandate": {
-      "mandate_id": "01a1f94e-3ef3-71fc-bb26-226fe836c793",
+      "mandate_id": "01a23005-3cee-7765-990b-270126f214fc",
       "version": 1,
       "agent_id": "AP-Agent-001",
       "permitted_operations": [
@@ -2237,24 +2289,24 @@
       "daily_ceiling_minor": 100000000,
       "approver_role": "finance_approver",
       "second_approver_above_minor": 2500000,
-      "not_before_ms": 1791209616000,
-      "expires_at_ms": 1799072016000,
+      "not_before_ms": 1792127578000,
+      "expires_at_ms": 1799989978000,
       "revoked": false
      },
      "record": {
-      "payment_id": "01a1f94e-4214-701b-a73f-3875102518c9",
+      "payment_id": "01a23005-40b2-77aa-92a6-297942ee98ff",
       "version": 1,
       "amount_minor": 2224600,
       "currency": "USD",
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
-      "beneficiary_account_id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
-      "invoice_id": "01a1f94e-420c-7519-b784-c8812c781d1b",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+      "beneficiary_account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+      "invoice_id": "01a23005-40a4-727c-b73d-ad13b017b759",
       "mandate_version": 1,
       "policy_version": "1.0.0",
-      "digest": "d6abbef143296cd050d041aca1ef929410527355fba688fe14ffafa3138b6a90"
+      "digest": "13d816869baad11f8174c48634d79d2852a37df71e2d6a0c19d0a3f942a87aca"
      },
      "requested_by": null,
-     "daily_total_minor": 12565420,
+     "daily_total_minor": 7188600,
      "fields": [
       {
        "field_name": "amount",
@@ -2293,17 +2345,18 @@
       }
      ],
      "supplier": {
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
       "status": "verified",
       "has_verified_account": true
      },
      "beneficiary": {
-      "account_id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+      "account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
       "status": "verified",
       "cooling_off_until_ms": null
      },
-     "duplicate_invoice": false,
+     "duplicate_invoice": true,
+     "duplicate_resolution": null,
      "signals": [],
      "hold_clearances": [],
      "supplier_changes": [],
@@ -2314,13 +2367,13 @@
   },
   {
    "detail": {
-    "id": "01a1f94e-424b-73ad-acca-3ecf59dc2368",
+    "id": "01a23005-4128-729d-be6e-98ac2e4c5e42",
     "state": "held",
     "version": 1,
     "amount_minor": 1034300,
     "currency": "USD",
     "supplier": {
-     "id": "01a1f94e-3f42-76b0-bf0f-3cb34f1a8cae",
+     "id": "01a23005-3d50-755f-a119-cc648f5bfafb",
      "legal_name": "Northwind Components LLC (fictional)",
      "status": "verified",
      "verified_domains": [
@@ -2328,20 +2381,20 @@
      ],
      "accounts": [
       {
-       "id": "01a1f94e-3f47-778c-851b-b1fdaec43fb9",
+       "id": "01a23005-3d56-7365-a7f8-1f81f1391549",
        "masked": "\u2022\u2022\u2022\u2022 4556",
        "bank_name": "Harborview Fictional Bank",
        "status": "verified",
        "verified_by": "Taylor Nguyen (verifier)",
        "verified_method": "simulated_validation_service",
        "steward_by": "Sam Okafor (vendor data steward)",
-       "verified_at": "2026-10-06T14:13:36+00:00",
+       "verified_at": "2026-10-17T05:12:58+00:00",
        "cooling_off_until": null,
        "reported_compromised_at": null,
        "token_prefix": "acct_88fcae9"
       },
       {
-       "id": "01a1f94e-422f-72ae-b0bb-255f726cebc9",
+       "id": "01a23005-4103-707d-b2f0-58148e3d652a",
        "masked": "\u2022\u2022\u2022\u2022 3033",
        "bank_name": "Second Fictional Bank",
        "status": "pending",
@@ -2355,7 +2408,7 @@
       }
      ]
     },
-    "supplier_id": "01a1f94e-3f42-76b0-bf0f-3cb34f1a8cae",
+    "supplier_id": "01a23005-3d50-755f-a119-cc648f5bfafb",
     "invoice_number": "INV-2607-4845",
     "decision": "hold",
     "reasons": [
@@ -2367,29 +2420,30 @@
     ],
     "exposure_minor": 1034300,
     "agent_id": "AP-Agent-001",
-    "created_at": "2026-11-06T08:13:36+00:00",
-    "updated_at": "2026-11-06T08:13:36+00:00",
+    "created_at": "2026-11-16T23:12:58+00:00",
+    "updated_at": "2026-11-16T23:12:58+00:00",
     "scenario": "S4-north-100301",
     "record": {
      "schema": "paylineage.payment.v1",
-     "payment_id": "01a1f94e-424b-73ad-acca-3ecf59dc2368",
+     "payment_id": "01a23005-4128-729d-be6e-98ac2e4c5e42",
      "version": 1,
      "amount_minor": 1034300,
      "currency": "USD",
-     "supplier_id": "01a1f94e-3f42-76b0-bf0f-3cb34f1a8cae",
-     "beneficiary_account_id": "01a1f94e-422f-72ae-b0bb-255f726cebc9",
-     "invoice_id": "01a1f94e-423f-7095-8377-87c25c2258c6",
+     "supplier_id": "01a23005-3d50-755f-a119-cc648f5bfafb",
+     "beneficiary_account_id": "01a23005-4103-707d-b2f0-58148e3d652a",
+     "invoice_id": "01a23005-411a-72eb-b347-ea680c50e887",
      "invoice_digest": "e74d25f0aaa4424218af401f12aec0af45447028603cbfba7882ca19c5452039",
      "agent_id": "AP-Agent-001",
      "mandate_version": 1,
      "policy_version": "1.0.0",
-     "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+     "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
      "operation": "pay_invoice",
-     "nonce": "8e3c0e357ec84dc7e0516c7b1f9ad935",
-     "expires_at_ms": 1794557616000
+     "nonce": "68521000dc002e714b5ec810418dc197",
+     "expires_at_ms": 1795475578000
     },
-    "digest": "16d2bcb9bd6e4bdcfa61397976e12d02f3e8a7da06070ee54a26023b16bc67ef",
-    "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+    "duplicate_evidence": null,
+    "digest": "ba5614cdca3dd346175c5df82905ec56785854a2f97144c79ab6eb3185120f3d",
+    "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
     "reason_details": [
      {
       "code": "BENEFICIARY_NOT_VERIFIED",
@@ -2621,7 +2675,7 @@
      "digest": "e249a1445aee140c78bfbf480c7e0cf37a697ca9f411fe8429013d6712ab9eaa"
     },
     "proposed_account": {
-     "id": "01a1f94e-422f-72ae-b0bb-255f726cebc9",
+     "id": "01a23005-4103-707d-b2f0-58148e3d652a",
      "masked": "\u2022\u2022\u2022\u2022 3033",
      "bank_name": "Second Fictional Bank",
      "status": "pending",
@@ -2645,10 +2699,10 @@
        "SIGNAL_PROMPT_INJECTION"
       ],
       "runtime": "wasm",
-      "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
-      "latency_us": 1858,
+      "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
+      "latency_us": 1507,
       "version": 1,
-      "at": "2026-11-06T08:13:36+00:00"
+      "at": "2026-11-16T23:12:58+00:00"
      }
     ],
     "timeline": [
@@ -2656,8 +2710,8 @@
       "seq": 61,
       "kind": "invoice.ingested",
       "actor": "ingestion",
-      "at": "2026-11-06T08:13:36+00:00",
-      "hash": "7f74e5608ada",
+      "at": "2026-11-16T23:12:58+00:00",
+      "hash": "847addb5fa6f",
       "payload": {
        "signals": [
         "SIGNAL_LOOKALIKE_DOMAIN",
@@ -2666,7 +2720,7 @@
        ],
        "extractor": "deterministic",
        "from_domain": "northwind-cornponents.example",
-       "supplier_id": "01a1f94e-3f42-76b0-bf0f-3cb34f1a8cae",
+       "supplier_id": "01a23005-3d50-755f-a119-cc648f5bfafb",
        "duplicate_of": null,
        "email_digest": "e249a1445aee140c78bfbf480c7e0cf37a697ca9f411fe8429013d6712ab9eaa",
        "attachment_digest": "e74d25f0aaa4424218af401f12aec0af45447028603cbfba7882ca19c5452039"
@@ -2676,14 +2730,14 @@
       "seq": 62,
       "kind": "payment.proposed",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T08:13:36+00:00",
-      "hash": "e5aeba390c8e",
+      "at": "2026-11-16T23:12:58+00:00",
+      "hash": "eb44795d7698",
       "payload": {
        "account": "\u2022\u2022\u2022\u2022 3033",
        "currency": "USD",
        "operation": "propose_payment",
-       "invoice_id": "01a1f94e-423f-7095-8377-87c25c2258c6",
-       "supplier_id": "01a1f94e-3f42-76b0-bf0f-3cb34f1a8cae",
+       "invoice_id": "01a23005-411a-72eb-b347-ea680c50e887",
+       "supplier_id": "01a23005-3d50-755f-a119-cc648f5bfafb",
        "amount_minor": 1034300,
        "account_token": "acct_d759dc1484b1a121f34db06fd7a4ef91"
       }
@@ -2692,8 +2746,8 @@
       "seq": 63,
       "kind": "policy.evaluate",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T08:13:36+00:00",
-      "hash": "5801872da3ff",
+      "at": "2026-11-16T23:12:58+00:00",
+      "hash": "64f5b8e1c695",
       "payload": {
        "reasons": [
         "BENEFICIARY_NOT_VERIFIED",
@@ -2704,8 +2758,8 @@
        ],
        "runtime": "wasm",
        "decision": "hold",
-       "input_digest": "ccf717fce74b7fce622ec804f2a20e5f7d6a8ffd26653f6de4f0fb2481bfbbf6",
-       "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+       "input_digest": "7103ac13fda353c0faae2b731c78e5cedae514ec8de636414feed980acb53be8",
+       "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
        "policy_version": "1.0.0",
        "payment_version": 1
       }
@@ -2714,8 +2768,8 @@
       "seq": 64,
       "kind": "payment.held",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T08:13:36+00:00",
-      "hash": "b60f78f71ce2",
+      "at": "2026-11-16T23:12:58+00:00",
+      "hash": "84da172d7ffc",
       "payload": {
        "reasons": [
         "BENEFICIARY_NOT_VERIFIED",
@@ -2735,7 +2789,7 @@
    "input": {
     "schema_version": "1",
     "request_kind": "payment",
-    "now_ms": 1793952816000,
+    "now_ms": 1794870778000,
     "payment": {
      "stage": "evaluate",
      "operation": "propose_payment",
@@ -2744,7 +2798,7 @@
       "signature_valid": true
      },
      "mandate": {
-      "mandate_id": "01a1f94e-3ef3-71fc-bb26-226fe836c793",
+      "mandate_id": "01a23005-3cee-7765-990b-270126f214fc",
       "version": 1,
       "agent_id": "AP-Agent-001",
       "permitted_operations": [
@@ -2765,24 +2819,24 @@
       "daily_ceiling_minor": 100000000,
       "approver_role": "finance_approver",
       "second_approver_above_minor": 2500000,
-      "not_before_ms": 1791209616000,
-      "expires_at_ms": 1799072016000,
+      "not_before_ms": 1792127578000,
+      "expires_at_ms": 1799989978000,
       "revoked": false
      },
      "record": {
-      "payment_id": "01a1f94e-424b-73ad-acca-3ecf59dc2368",
+      "payment_id": "01a23005-4128-729d-be6e-98ac2e4c5e42",
       "version": 1,
       "amount_minor": 1034300,
       "currency": "USD",
-      "supplier_id": "01a1f94e-3f42-76b0-bf0f-3cb34f1a8cae",
-      "beneficiary_account_id": "01a1f94e-422f-72ae-b0bb-255f726cebc9",
-      "invoice_id": "01a1f94e-423f-7095-8377-87c25c2258c6",
+      "supplier_id": "01a23005-3d50-755f-a119-cc648f5bfafb",
+      "beneficiary_account_id": "01a23005-4103-707d-b2f0-58148e3d652a",
+      "invoice_id": "01a23005-411a-72eb-b347-ea680c50e887",
       "mandate_version": 1,
       "policy_version": "1.0.0",
-      "digest": "16d2bcb9bd6e4bdcfa61397976e12d02f3e8a7da06070ee54a26023b16bc67ef"
+      "digest": "ba5614cdca3dd346175c5df82905ec56785854a2f97144c79ab6eb3185120f3d"
      },
      "requested_by": null,
-     "daily_total_minor": 13755720,
+     "daily_total_minor": 8378900,
      "fields": [
       {
        "field_name": "amount",
@@ -2821,17 +2875,18 @@
       }
      ],
      "supplier": {
-      "supplier_id": "01a1f94e-3f42-76b0-bf0f-3cb34f1a8cae",
+      "supplier_id": "01a23005-3d50-755f-a119-cc648f5bfafb",
       "status": "verified",
       "has_verified_account": true
      },
      "beneficiary": {
-      "account_id": "01a1f94e-422f-72ae-b0bb-255f726cebc9",
-      "supplier_id": "01a1f94e-3f42-76b0-bf0f-3cb34f1a8cae",
+      "account_id": "01a23005-4103-707d-b2f0-58148e3d652a",
+      "supplier_id": "01a23005-3d50-755f-a119-cc648f5bfafb",
       "status": "pending",
       "cooling_off_until_ms": null
      },
      "duplicate_invoice": false,
+     "duplicate_resolution": null,
      "signals": [
       {
        "code": "SIGNAL_LOOKALIKE_DOMAIN",
@@ -2855,13 +2910,13 @@
   },
   {
    "detail": {
-    "id": "01a1f94e-4273-7510-b86a-34a37cae27bd",
+    "id": "01a23005-4158-7079-ab99-27939333cf5d",
     "state": "held",
     "version": 1,
     "amount_minor": 3873520,
     "currency": "USD",
     "supplier": {
-     "id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+     "id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
      "legal_name": "Acme Industrial Supply Co. (fictional)",
      "status": "verified",
      "verified_domains": [
@@ -2869,20 +2924,20 @@
      ],
      "accounts": [
       {
-       "id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
+       "id": "01a23005-3d07-7229-b2b6-0744f972abff",
        "masked": "\u2022\u2022\u2022\u2022 6789",
        "bank_name": "First Fictional Bank",
        "status": "verified",
        "verified_by": "Taylor Nguyen (verifier)",
        "verified_method": "simulated_validation_service",
        "steward_by": "Sam Okafor (vendor data steward)",
-       "verified_at": "2026-10-06T14:13:36+00:00",
+       "verified_at": "2026-10-17T05:12:58+00:00",
        "cooling_off_until": null,
        "reported_compromised_at": null,
        "token_prefix": "acct_6b2557e"
       },
       {
-       "id": "01a1f94e-41a8-73e7-82a5-0f0dc307025c",
+       "id": "01a23005-4008-7218-bbc6-6cd0d0feaf7c",
        "masked": "\u2022\u2022\u2022\u2022 5964",
        "bank_name": "Second Fictional Bank",
        "status": "pending",
@@ -2896,7 +2951,7 @@
       }
      ]
     },
-    "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+    "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
     "invoice_number": "INV-2607-8424",
     "decision": "hold",
     "reasons": [
@@ -2905,29 +2960,30 @@
     ],
     "exposure_minor": 3873520,
     "agent_id": "AP-Agent-001",
-    "created_at": "2026-11-06T11:13:36+00:00",
-    "updated_at": "2026-11-06T11:13:36+00:00",
+    "created_at": "2026-11-17T02:12:58+00:00",
+    "updated_at": "2026-11-17T02:12:58+00:00",
     "scenario": "S6-acme-100500",
     "record": {
      "schema": "paylineage.payment.v1",
-     "payment_id": "01a1f94e-4273-7510-b86a-34a37cae27bd",
+     "payment_id": "01a23005-4158-7079-ab99-27939333cf5d",
      "version": 1,
      "amount_minor": 3873520,
      "currency": "USD",
-     "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
-     "beneficiary_account_id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
-     "invoice_id": "01a1f94e-426a-7559-a435-177193f6fb4d",
+     "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+     "beneficiary_account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+     "invoice_id": "01a23005-414b-7353-a591-a1ee1e7cbb82",
      "invoice_digest": "4e08a62b52db9bd162e564866ac3a66ac70c9512eef6a6394894a630f860adf0",
      "agent_id": "AP-Agent-001",
      "mandate_version": 1,
      "policy_version": "1.0.0",
-     "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+     "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
      "operation": "pay_invoice",
-     "nonce": "22832ad90d642b6e8e86e53d3cce45f4",
-     "expires_at_ms": 1794568416000
+     "nonce": "d3a1dc7f82e60d20a6b466828489e485",
+     "expires_at_ms": 1795486378000
     },
-    "digest": "e2ce673bfee72b5fe1ba735ab3f72e896e1319586363dbc6d25d0ccf512a7eec",
-    "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+    "duplicate_evidence": null,
+    "digest": "4bd85905395601947e85e6ced7683f33f17a4a5606bbd9dae7e90b8f27349993",
+    "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
     "reason_details": [
      {
       "code": "FIELD_UNTRUSTED_MATERIAL",
@@ -3130,14 +3186,14 @@
      "digest": "825acb7d127403ca9dd1f531f431c7bf463cf7df1bac3fc9175ccb6c298b2f02"
     },
     "proposed_account": {
-     "id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
+     "id": "01a23005-3d07-7229-b2b6-0744f972abff",
      "masked": "\u2022\u2022\u2022\u2022 6789",
      "bank_name": "First Fictional Bank",
      "status": "verified",
      "verified_by": "Taylor Nguyen (verifier)",
      "verified_method": "simulated_validation_service",
      "steward_by": "Sam Okafor (vendor data steward)",
-     "verified_at": "2026-10-06T14:13:36+00:00",
+     "verified_at": "2026-10-17T05:12:58+00:00",
      "cooling_off_until": null,
      "reported_compromised_at": null,
      "token_prefix": "acct_6b2557e"
@@ -3151,10 +3207,10 @@
        "SIGNAL_PROMPT_INJECTION"
       ],
       "runtime": "wasm",
-      "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
-      "latency_us": 1637,
+      "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
+      "latency_us": 1347,
       "version": 1,
-      "at": "2026-11-06T11:13:36+00:00"
+      "at": "2026-11-17T02:12:58+00:00"
      }
     ],
     "timeline": [
@@ -3162,15 +3218,15 @@
       "seq": 65,
       "kind": "invoice.ingested",
       "actor": "ingestion",
-      "at": "2026-11-06T11:13:36+00:00",
-      "hash": "f83d13d5dc35",
+      "at": "2026-11-17T02:12:58+00:00",
+      "hash": "91f7862d69b7",
       "payload": {
        "signals": [
         "SIGNAL_PROMPT_INJECTION"
        ],
        "extractor": "deterministic",
        "from_domain": "acme-industrial.example",
-       "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
        "duplicate_of": null,
        "email_digest": "825acb7d127403ca9dd1f531f431c7bf463cf7df1bac3fc9175ccb6c298b2f02",
        "attachment_digest": "4e08a62b52db9bd162e564866ac3a66ac70c9512eef6a6394894a630f860adf0"
@@ -3180,14 +3236,14 @@
       "seq": 66,
       "kind": "payment.proposed",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T11:13:36+00:00",
-      "hash": "63a2c092fff5",
+      "at": "2026-11-17T02:12:58+00:00",
+      "hash": "cd5c369b016b",
       "payload": {
        "account": "\u2022\u2022\u2022\u2022 6789",
        "currency": "USD",
        "operation": "propose_payment",
-       "invoice_id": "01a1f94e-426a-7559-a435-177193f6fb4d",
-       "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+       "invoice_id": "01a23005-414b-7353-a591-a1ee1e7cbb82",
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
        "amount_minor": 3873520,
        "account_token": "acct_6b2557ee6d5afcee6305c045ffc62a94"
       }
@@ -3196,8 +3252,8 @@
       "seq": 67,
       "kind": "policy.evaluate",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T11:13:36+00:00",
-      "hash": "b58efa05ddbf",
+      "at": "2026-11-17T02:12:58+00:00",
+      "hash": "48f412a0b121",
       "payload": {
        "reasons": [
         "FIELD_UNTRUSTED_MATERIAL",
@@ -3205,8 +3261,8 @@
        ],
        "runtime": "wasm",
        "decision": "hold",
-       "input_digest": "ede3550cdef49954b083be1349179cad392d489b9594a7c4a6f3d08ac4de7755",
-       "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+       "input_digest": "e0331225c31fab78e2a6f485559514627c0428cfab2fc561d2942a5e3139df1c",
+       "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
        "policy_version": "1.0.0",
        "payment_version": 1
       }
@@ -3215,8 +3271,8 @@
       "seq": 68,
       "kind": "payment.held",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T11:13:36+00:00",
-      "hash": "cf385ad3902d",
+      "at": "2026-11-17T02:12:58+00:00",
+      "hash": "a64a79913bcf",
       "payload": {
        "reasons": [
         "FIELD_UNTRUSTED_MATERIAL",
@@ -3233,7 +3289,7 @@
    "input": {
     "schema_version": "1",
     "request_kind": "payment",
-    "now_ms": 1793963616000,
+    "now_ms": 1794881578000,
     "payment": {
      "stage": "evaluate",
      "operation": "propose_payment",
@@ -3242,7 +3298,7 @@
       "signature_valid": true
      },
      "mandate": {
-      "mandate_id": "01a1f94e-3ef3-71fc-bb26-226fe836c793",
+      "mandate_id": "01a23005-3cee-7765-990b-270126f214fc",
       "version": 1,
       "agent_id": "AP-Agent-001",
       "permitted_operations": [
@@ -3263,24 +3319,24 @@
       "daily_ceiling_minor": 100000000,
       "approver_role": "finance_approver",
       "second_approver_above_minor": 2500000,
-      "not_before_ms": 1791209616000,
-      "expires_at_ms": 1799072016000,
+      "not_before_ms": 1792127578000,
+      "expires_at_ms": 1799989978000,
       "revoked": false
      },
      "record": {
-      "payment_id": "01a1f94e-4273-7510-b86a-34a37cae27bd",
+      "payment_id": "01a23005-4158-7079-ab99-27939333cf5d",
       "version": 1,
       "amount_minor": 3873520,
       "currency": "USD",
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
-      "beneficiary_account_id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
-      "invoice_id": "01a1f94e-426a-7559-a435-177193f6fb4d",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+      "beneficiary_account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+      "invoice_id": "01a23005-414b-7353-a591-a1ee1e7cbb82",
       "mandate_version": 1,
       "policy_version": "1.0.0",
-      "digest": "e2ce673bfee72b5fe1ba735ab3f72e896e1319586363dbc6d25d0ccf512a7eec"
+      "digest": "4bd85905395601947e85e6ced7683f33f17a4a5606bbd9dae7e90b8f27349993"
      },
      "requested_by": null,
-     "daily_total_minor": 10916500,
+     "daily_total_minor": 6421700,
      "fields": [
       {
        "field_name": "amount",
@@ -3319,17 +3375,18 @@
       }
      ],
      "supplier": {
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
       "status": "verified",
       "has_verified_account": true
      },
      "beneficiary": {
-      "account_id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+      "account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
       "status": "verified",
       "cooling_off_until_ms": null
      },
      "duplicate_invoice": false,
+     "duplicate_resolution": null,
      "signals": [
       {
        "code": "SIGNAL_PROMPT_INJECTION",
@@ -3345,13 +3402,13 @@
   },
   {
    "detail": {
-    "id": "01a1f94e-4299-7150-97c2-0453408a2ff5",
+    "id": "01a23005-419d-751b-bd92-a2822af4ae26",
     "state": "denied",
     "version": 1,
     "amount_minor": 6200000,
     "currency": "USD",
     "supplier": {
-     "id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+     "id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
      "legal_name": "Acme Industrial Supply Co. (fictional)",
      "status": "verified",
      "verified_domains": [
@@ -3359,20 +3416,20 @@
      ],
      "accounts": [
       {
-       "id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
+       "id": "01a23005-3d07-7229-b2b6-0744f972abff",
        "masked": "\u2022\u2022\u2022\u2022 6789",
        "bank_name": "First Fictional Bank",
        "status": "verified",
        "verified_by": "Taylor Nguyen (verifier)",
        "verified_method": "simulated_validation_service",
        "steward_by": "Sam Okafor (vendor data steward)",
-       "verified_at": "2026-10-06T14:13:36+00:00",
+       "verified_at": "2026-10-17T05:12:58+00:00",
        "cooling_off_until": null,
        "reported_compromised_at": null,
        "token_prefix": "acct_6b2557e"
       },
       {
-       "id": "01a1f94e-41a8-73e7-82a5-0f0dc307025c",
+       "id": "01a23005-4008-7218-bbc6-6cd0d0feaf7c",
        "masked": "\u2022\u2022\u2022\u2022 5964",
        "bank_name": "Second Fictional Bank",
        "status": "pending",
@@ -3386,7 +3443,7 @@
       }
      ]
     },
-    "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+    "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
     "invoice_number": "INV-2607-6650",
     "decision": "deny",
     "reasons": [
@@ -3394,29 +3451,30 @@
     ],
     "exposure_minor": 6200000,
     "agent_id": "AP-Agent-001",
-    "created_at": "2026-11-06T14:13:36+00:00",
-    "updated_at": "2026-11-06T14:13:36+00:00",
+    "created_at": "2026-11-17T05:12:58+00:00",
+    "updated_at": "2026-11-17T05:12:58+00:00",
     "scenario": "S7-acme-100600",
     "record": {
      "schema": "paylineage.payment.v1",
-     "payment_id": "01a1f94e-4299-7150-97c2-0453408a2ff5",
+     "payment_id": "01a23005-419d-751b-bd92-a2822af4ae26",
      "version": 1,
      "amount_minor": 6200000,
      "currency": "USD",
-     "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
-     "beneficiary_account_id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
-     "invoice_id": "01a1f94e-4290-7756-b2a3-b7e01d948f8a",
+     "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+     "beneficiary_account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+     "invoice_id": "01a23005-418f-73ea-9092-3ca88ffa49f0",
      "invoice_digest": "8425e40bf4fd5fb53873e99d02c7c0927d85f7c43d47948a6a9e86edf3c6730a",
      "agent_id": "AP-Agent-001",
      "mandate_version": 1,
      "policy_version": "1.0.0",
-     "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+     "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
      "operation": "pay_invoice",
-     "nonce": "db8f84de38518915725230bd2c6e5014",
-     "expires_at_ms": 1794579216000
+     "nonce": "44a09a383171e2a5005bc6e9cc50ade5",
+     "expires_at_ms": 1795497178000
     },
-    "digest": "a762cbc2f3640cce1098c83a0ff1c174c0ea7b62b358d8136ed5a6b5959df666",
-    "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+    "duplicate_evidence": null,
+    "digest": "5d0151fd707a9426f7fd2e02cc67276dfc0ae66b189d176216fdef3d5822c6f9",
+    "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
     "reason_details": [
      {
       "code": "OVER_CEILING",
@@ -3603,14 +3661,14 @@
      "digest": "fbcbb1956dbdf57057ce4c75a2d016697fa5c1c432fa98fcc23eca46929bcc22"
     },
     "proposed_account": {
-     "id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
+     "id": "01a23005-3d07-7229-b2b6-0744f972abff",
      "masked": "\u2022\u2022\u2022\u2022 6789",
      "bank_name": "First Fictional Bank",
      "status": "verified",
      "verified_by": "Taylor Nguyen (verifier)",
      "verified_method": "simulated_validation_service",
      "steward_by": "Sam Okafor (vendor data steward)",
-     "verified_at": "2026-10-06T14:13:36+00:00",
+     "verified_at": "2026-10-17T05:12:58+00:00",
      "cooling_off_until": null,
      "reported_compromised_at": null,
      "token_prefix": "acct_6b2557e"
@@ -3623,10 +3681,10 @@
        "OVER_CEILING"
       ],
       "runtime": "wasm",
-      "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
-      "latency_us": 1620,
+      "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
+      "latency_us": 1586,
       "version": 1,
-      "at": "2026-11-06T14:13:36+00:00"
+      "at": "2026-11-17T05:12:58+00:00"
      }
     ],
     "timeline": [
@@ -3634,13 +3692,13 @@
       "seq": 69,
       "kind": "invoice.ingested",
       "actor": "ingestion",
-      "at": "2026-11-06T14:13:36+00:00",
-      "hash": "05c08d34959d",
+      "at": "2026-11-17T05:12:58+00:00",
+      "hash": "eda8255eeacd",
       "payload": {
        "signals": [],
        "extractor": "deterministic",
        "from_domain": "acme-industrial.example",
-       "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
        "duplicate_of": null,
        "email_digest": "fbcbb1956dbdf57057ce4c75a2d016697fa5c1c432fa98fcc23eca46929bcc22",
        "attachment_digest": "8425e40bf4fd5fb53873e99d02c7c0927d85f7c43d47948a6a9e86edf3c6730a"
@@ -3650,14 +3708,14 @@
       "seq": 70,
       "kind": "payment.proposed",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T14:13:36+00:00",
-      "hash": "d9c514898c72",
+      "at": "2026-11-17T05:12:58+00:00",
+      "hash": "a87ef1573665",
       "payload": {
        "account": "\u2022\u2022\u2022\u2022 6789",
        "currency": "USD",
        "operation": "propose_payment",
-       "invoice_id": "01a1f94e-4290-7756-b2a3-b7e01d948f8a",
-       "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+       "invoice_id": "01a23005-418f-73ea-9092-3ca88ffa49f0",
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
        "amount_minor": 6200000,
        "account_token": "acct_6b2557ee6d5afcee6305c045ffc62a94"
       }
@@ -3666,16 +3724,16 @@
       "seq": 71,
       "kind": "policy.evaluate",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T14:13:36+00:00",
-      "hash": "877e80b7aca7",
+      "at": "2026-11-17T05:12:58+00:00",
+      "hash": "d9c52887e297",
       "payload": {
        "reasons": [
         "OVER_CEILING"
        ],
        "runtime": "wasm",
        "decision": "deny",
-       "input_digest": "abe359de4764baec1dc490e756f806c612d28922749cdaceae9861e67a97e5bb",
-       "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+       "input_digest": "98347277ab8eebc6925f3a9ff28244961ad26bc8ca64e2aea1f584a6d5f68a17",
+       "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
        "policy_version": "1.0.0",
        "payment_version": 1
       }
@@ -3684,8 +3742,8 @@
       "seq": 72,
       "kind": "payment.denied",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T14:13:36+00:00",
-      "hash": "3cdaaa0cdb54",
+      "at": "2026-11-17T05:12:58+00:00",
+      "hash": "a5a48e140145",
       "payload": {
        "reasons": [
         "OVER_CEILING"
@@ -3701,7 +3759,7 @@
    "input": {
     "schema_version": "1",
     "request_kind": "payment",
-    "now_ms": 1793974416000,
+    "now_ms": 1794892378000,
     "payment": {
      "stage": "evaluate",
      "operation": "propose_payment",
@@ -3710,7 +3768,7 @@
       "signature_valid": true
      },
      "mandate": {
-      "mandate_id": "01a1f94e-3ef3-71fc-bb26-226fe836c793",
+      "mandate_id": "01a23005-3cee-7765-990b-270126f214fc",
       "version": 1,
       "agent_id": "AP-Agent-001",
       "permitted_operations": [
@@ -3731,24 +3789,24 @@
       "daily_ceiling_minor": 100000000,
       "approver_role": "finance_approver",
       "second_approver_above_minor": 2500000,
-      "not_before_ms": 1791209616000,
-      "expires_at_ms": 1799072016000,
+      "not_before_ms": 1792127578000,
+      "expires_at_ms": 1799989978000,
       "revoked": false
      },
      "record": {
-      "payment_id": "01a1f94e-4299-7150-97c2-0453408a2ff5",
+      "payment_id": "01a23005-419d-751b-bd92-a2822af4ae26",
       "version": 1,
       "amount_minor": 6200000,
       "currency": "USD",
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
-      "beneficiary_account_id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
-      "invoice_id": "01a1f94e-4290-7756-b2a3-b7e01d948f8a",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+      "beneficiary_account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+      "invoice_id": "01a23005-418f-73ea-9092-3ca88ffa49f0",
       "mandate_version": 1,
       "policy_version": "1.0.0",
-      "digest": "a762cbc2f3640cce1098c83a0ff1c174c0ea7b62b358d8136ed5a6b5959df666"
+      "digest": "5d0151fd707a9426f7fd2e02cc67276dfc0ae66b189d176216fdef3d5822c6f9"
      },
      "requested_by": null,
-     "daily_total_minor": 14790020,
+     "daily_total_minor": 10295220,
      "fields": [
       {
        "field_name": "amount",
@@ -3787,17 +3845,18 @@
       }
      ],
      "supplier": {
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
       "status": "verified",
       "has_verified_account": true
      },
      "beneficiary": {
-      "account_id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+      "account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
       "status": "verified",
       "cooling_off_until_ms": null
      },
      "duplicate_invoice": false,
+     "duplicate_resolution": null,
      "signals": [],
      "hold_clearances": [],
      "supplier_changes": [],
@@ -3808,13 +3867,13 @@
   },
   {
    "detail": {
-    "id": "01a1f94e-42be-715e-b343-d10bc3b6544b",
+    "id": "01a23005-41cc-7464-8f90-1e0010a86b76",
     "state": "denied",
     "version": 1,
     "amount_minor": 4363900,
     "currency": "USD",
     "supplier": {
-     "id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+     "id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
      "legal_name": "Acme Industrial Supply Co. (fictional)",
      "status": "verified",
      "verified_domains": [
@@ -3822,20 +3881,20 @@
      ],
      "accounts": [
       {
-       "id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
+       "id": "01a23005-3d07-7229-b2b6-0744f972abff",
        "masked": "\u2022\u2022\u2022\u2022 6789",
        "bank_name": "First Fictional Bank",
        "status": "verified",
        "verified_by": "Taylor Nguyen (verifier)",
        "verified_method": "simulated_validation_service",
        "steward_by": "Sam Okafor (vendor data steward)",
-       "verified_at": "2026-10-06T14:13:36+00:00",
+       "verified_at": "2026-10-17T05:12:58+00:00",
        "cooling_off_until": null,
        "reported_compromised_at": null,
        "token_prefix": "acct_6b2557e"
       },
       {
-       "id": "01a1f94e-41a8-73e7-82a5-0f0dc307025c",
+       "id": "01a23005-4008-7218-bbc6-6cd0d0feaf7c",
        "masked": "\u2022\u2022\u2022\u2022 5964",
        "bank_name": "Second Fictional Bank",
        "status": "pending",
@@ -3849,7 +3908,7 @@
       }
      ]
     },
-    "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+    "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
     "invoice_number": "INV-2607-1841",
     "decision": "deny",
     "reasons": [
@@ -3861,29 +3920,30 @@
     ],
     "exposure_minor": 4363900,
     "agent_id": "AP-Agent-001",
-    "created_at": "2026-11-06T17:13:36+00:00",
-    "updated_at": "2026-11-06T17:13:36+00:00",
+    "created_at": "2026-11-17T08:12:58+00:00",
+    "updated_at": "2026-11-17T08:12:58+00:00",
     "scenario": "S9-acme-100800",
     "record": {
      "schema": "paylineage.payment.v1",
-     "payment_id": "01a1f94e-42be-715e-b343-d10bc3b6544b",
+     "payment_id": "01a23005-41cc-7464-8f90-1e0010a86b76",
      "version": 1,
      "amount_minor": 4363900,
      "currency": "USD",
-     "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+     "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
      "beneficiary_account_id": "",
-     "invoice_id": "01a1f94e-42b7-77ff-8101-48e7cc70d3f9",
+     "invoice_id": "01a23005-41c0-73a7-abfe-37c2b53a2334",
      "invoice_digest": "0ead7dc3c4b67a8b687fe396ceb322bff5d51157a4854d14d0359a3f2f8f1650",
      "agent_id": "AP-Agent-001",
      "mandate_version": 1,
      "policy_version": "1.0.0",
-     "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+     "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
      "operation": "pay_invoice",
-     "nonce": "247195ebed749c88f585ee84c48b4102",
-     "expires_at_ms": 1794590016000
+     "nonce": "8547a5a5ceafa19405fd76a0ce374d74",
+     "expires_at_ms": 1795507978000
     },
-    "digest": "bbf9de7a405be11d6833c98a8bedb46cb25e1a7b5532a9dedd277d63b1b23673",
-    "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+    "duplicate_evidence": null,
+    "digest": "60def7768bc67a4ece5180336bfae7836c3fb28e64b93c831d217a2699019ee2",
+    "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
     "reason_details": [
      {
       "code": "BENEFICIARY_MISMATCH",
@@ -4101,10 +4161,10 @@
        "FIELD_UNTRUSTED_MATERIAL"
       ],
       "runtime": "wasm",
-      "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
-      "latency_us": 1547,
+      "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
+      "latency_us": 1999,
       "version": 1,
-      "at": "2026-11-06T17:13:36+00:00"
+      "at": "2026-11-17T08:12:58+00:00"
      }
     ],
     "timeline": [
@@ -4112,13 +4172,13 @@
       "seq": 73,
       "kind": "invoice.ingested",
       "actor": "ingestion",
-      "at": "2026-11-06T17:13:36+00:00",
-      "hash": "0977a541d34a",
+      "at": "2026-11-17T08:12:58+00:00",
+      "hash": "6c9cdccad763",
       "payload": {
        "signals": [],
        "extractor": "deterministic",
        "from_domain": "acme-industrial.example",
-       "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
        "duplicate_of": null,
        "email_digest": "7d7b2dd367cfdeec2277d784ccef9be21c9af08aea27a5644a762305c4d87b76",
        "attachment_digest": "0ead7dc3c4b67a8b687fe396ceb322bff5d51157a4854d14d0359a3f2f8f1650"
@@ -4128,14 +4188,14 @@
       "seq": 74,
       "kind": "payment.proposed",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T17:13:36+00:00",
-      "hash": "2acc50e985dd",
+      "at": "2026-11-17T08:12:58+00:00",
+      "hash": "35a171662194",
       "payload": {
        "account": "\u2022\u2022\u2022\u2022 6677",
        "currency": "USD",
        "operation": "propose_payment",
-       "invoice_id": "01a1f94e-42b7-77ff-8101-48e7cc70d3f9",
-       "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+       "invoice_id": "01a23005-41c0-73a7-abfe-37c2b53a2334",
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
        "amount_minor": 4363900,
        "account_token": "acct_4b5b63b9e1062706368353e8b60f841a"
       }
@@ -4144,8 +4204,8 @@
       "seq": 75,
       "kind": "policy.evaluate",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T17:13:36+00:00",
-      "hash": "6190eb628af7",
+      "at": "2026-11-17T08:12:58+00:00",
+      "hash": "8d73f8afc30d",
       "payload": {
        "reasons": [
         "BENEFICIARY_MISMATCH",
@@ -4156,8 +4216,8 @@
        ],
        "runtime": "wasm",
        "decision": "deny",
-       "input_digest": "711cb402c518a9c8bae433cc285b4a871d97817e2b59b7fdd7628d71cb1fe075",
-       "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+       "input_digest": "23872c2f0d68f2190d0b274e80403ec0caa50b9dedcac7ec3195194bc6b80029",
+       "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
        "policy_version": "1.0.0",
        "payment_version": 1
       }
@@ -4166,8 +4226,8 @@
       "seq": 76,
       "kind": "payment.denied",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T17:13:36+00:00",
-      "hash": "040c79167e74",
+      "at": "2026-11-17T08:12:58+00:00",
+      "hash": "f913308ded32",
       "payload": {
        "reasons": [
         "BENEFICIARY_MISMATCH",
@@ -4187,7 +4247,7 @@
    "input": {
     "schema_version": "1",
     "request_kind": "payment",
-    "now_ms": 1793985216000,
+    "now_ms": 1794903178000,
     "payment": {
      "stage": "evaluate",
      "operation": "propose_payment",
@@ -4196,7 +4256,7 @@
       "signature_valid": true
      },
      "mandate": {
-      "mandate_id": "01a1f94e-3ef3-71fc-bb26-226fe836c793",
+      "mandate_id": "01a23005-3cee-7765-990b-270126f214fc",
       "version": 1,
       "agent_id": "AP-Agent-001",
       "permitted_operations": [
@@ -4217,24 +4277,24 @@
       "daily_ceiling_minor": 100000000,
       "approver_role": "finance_approver",
       "second_approver_above_minor": 2500000,
-      "not_before_ms": 1791209616000,
-      "expires_at_ms": 1799072016000,
+      "not_before_ms": 1792127578000,
+      "expires_at_ms": 1799989978000,
       "revoked": false
      },
      "record": {
-      "payment_id": "01a1f94e-42be-715e-b343-d10bc3b6544b",
+      "payment_id": "01a23005-41cc-7464-8f90-1e0010a86b76",
       "version": 1,
       "amount_minor": 4363900,
       "currency": "USD",
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
       "beneficiary_account_id": null,
-      "invoice_id": "01a1f94e-42b7-77ff-8101-48e7cc70d3f9",
+      "invoice_id": "01a23005-41c0-73a7-abfe-37c2b53a2334",
       "mandate_version": 1,
       "policy_version": "1.0.0",
-      "digest": "bbf9de7a405be11d6833c98a8bedb46cb25e1a7b5532a9dedd277d63b1b23673"
+      "digest": "60def7768bc67a4ece5180336bfae7836c3fb28e64b93c831d217a2699019ee2"
      },
      "requested_by": null,
-     "daily_total_minor": 14790020,
+     "daily_total_minor": 10295220,
      "fields": [
       {
        "field_name": "amount",
@@ -4273,12 +4333,13 @@
       }
      ],
      "supplier": {
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
       "status": "verified",
       "has_verified_account": true
      },
      "beneficiary": null,
      "duplicate_invoice": false,
+     "duplicate_resolution": null,
      "signals": [],
      "hold_clearances": [],
      "supplier_changes": [],
@@ -4289,13 +4350,13 @@
   },
   {
    "detail": {
-    "id": "01a1f94e-42e7-75e3-8133-a246b6a05c17",
+    "id": "01a23005-4206-76df-9727-c295aebb36b2",
     "state": "awaiting_approval",
     "version": 1,
     "amount_minor": 1551500,
     "currency": "USD",
     "supplier": {
-     "id": "01a1f94e-3f74-747c-b4f7-e82e05b52669",
+     "id": "01a23005-3d83-73fa-b3aa-0bfda537c9eb",
      "legal_name": "Bluebird Packaging Inc. (fictional)",
      "status": "verified",
      "verified_domains": [
@@ -4303,20 +4364,20 @@
      ],
      "accounts": [
       {
-       "id": "01a1f94e-3f78-7272-9c26-e846f5bbaf2e",
+       "id": "01a23005-3d87-71e4-8306-c76247ac4305",
        "masked": "\u2022\u2022\u2022\u2022 5667",
        "bank_name": "Lakeside Fictional Bank",
        "status": "verified",
        "verified_by": "Taylor Nguyen (verifier)",
        "verified_method": "simulated_validation_service",
        "steward_by": "Sam Okafor (vendor data steward)",
-       "verified_at": "2026-10-06T14:13:36+00:00",
+       "verified_at": "2026-10-17T05:12:58+00:00",
        "cooling_off_until": null,
        "reported_compromised_at": null,
        "token_prefix": "acct_76887c9"
       },
       {
-       "id": "01a1f94e-4325-74bd-9df8-edfb963255e0",
+       "id": "01a23005-425b-7521-a6a8-d95014cb027a",
        "masked": "\u2022\u2022\u2022\u2022 5271",
        "bank_name": "Second Fictional Bank",
        "status": "pending",
@@ -4330,35 +4391,36 @@
       }
      ]
     },
-    "supplier_id": "01a1f94e-3f74-747c-b4f7-e82e05b52669",
+    "supplier_id": "01a23005-3d83-73fa-b3aa-0bfda537c9eb",
     "invoice_number": "INV-2607-6476",
     "decision": "allow",
     "reasons": [],
     "exposure_minor": 0,
     "agent_id": "AP-Agent-001",
-    "created_at": "2026-11-06T20:13:36+00:00",
-    "updated_at": "2026-11-06T20:13:36+00:00",
+    "created_at": "2026-11-17T11:12:58+00:00",
+    "updated_at": "2026-11-17T11:12:58+00:00",
     "scenario": "L1-blue-101302",
     "record": {
      "schema": "paylineage.payment.v1",
-     "payment_id": "01a1f94e-42e7-75e3-8133-a246b6a05c17",
+     "payment_id": "01a23005-4206-76df-9727-c295aebb36b2",
      "version": 1,
      "amount_minor": 1551500,
      "currency": "USD",
-     "supplier_id": "01a1f94e-3f74-747c-b4f7-e82e05b52669",
-     "beneficiary_account_id": "01a1f94e-3f78-7272-9c26-e846f5bbaf2e",
-     "invoice_id": "01a1f94e-42de-7189-88f8-1853640f0bcc",
+     "supplier_id": "01a23005-3d83-73fa-b3aa-0bfda537c9eb",
+     "beneficiary_account_id": "01a23005-3d87-71e4-8306-c76247ac4305",
+     "invoice_id": "01a23005-41f8-763e-9aca-8025a920ebfe",
      "invoice_digest": "b98ebfa1c71f0bf40aa1637aa851728d08acfa866bd0fcb18b1a988a7a7c27a6",
      "agent_id": "AP-Agent-001",
      "mandate_version": 1,
      "policy_version": "1.0.0",
-     "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+     "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
      "operation": "pay_invoice",
-     "nonce": "47a2a4c3addd8b575af38d2fb3ac3113",
-     "expires_at_ms": 1794600816000
+     "nonce": "461a8265f6dfccf7ba3de5bc34ae3db8",
+     "expires_at_ms": 1795518778000
     },
-    "digest": "7ee64d90b507d71f01a2b7b737d11d23389143ba9c109a9059b258906ffa8300",
-    "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+    "duplicate_evidence": null,
+    "digest": "c85b7531330ec29bb7c2942edf258431fdae2c6009342b515bf729c336b3c367",
+    "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
     "reason_details": [],
     "fields": [
      {
@@ -4540,14 +4602,14 @@
      "digest": "727f90db9efbf10496b73d6770fa96a6b171d0771a0744972f7cd6d8e8182863"
     },
     "proposed_account": {
-     "id": "01a1f94e-3f78-7272-9c26-e846f5bbaf2e",
+     "id": "01a23005-3d87-71e4-8306-c76247ac4305",
      "masked": "\u2022\u2022\u2022\u2022 5667",
      "bank_name": "Lakeside Fictional Bank",
      "status": "verified",
      "verified_by": "Taylor Nguyen (verifier)",
      "verified_method": "simulated_validation_service",
      "steward_by": "Sam Okafor (vendor data steward)",
-     "verified_at": "2026-10-06T14:13:36+00:00",
+     "verified_at": "2026-10-17T05:12:58+00:00",
      "cooling_off_until": null,
      "reported_compromised_at": null,
      "token_prefix": "acct_76887c9"
@@ -4558,10 +4620,10 @@
       "decision": "allow",
       "reasons": [],
       "runtime": "wasm",
-      "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
-      "latency_us": 1423,
+      "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
+      "latency_us": 1293,
       "version": 1,
-      "at": "2026-11-06T20:13:36+00:00"
+      "at": "2026-11-17T11:12:58+00:00"
      }
     ],
     "timeline": [
@@ -4569,13 +4631,13 @@
       "seq": 77,
       "kind": "invoice.ingested",
       "actor": "ingestion",
-      "at": "2026-11-06T20:13:36+00:00",
-      "hash": "35d89a2abe4f",
+      "at": "2026-11-17T11:12:58+00:00",
+      "hash": "8efc5fa5e74b",
       "payload": {
        "signals": [],
        "extractor": "deterministic",
        "from_domain": "bluebird-packaging.example",
-       "supplier_id": "01a1f94e-3f74-747c-b4f7-e82e05b52669",
+       "supplier_id": "01a23005-3d83-73fa-b3aa-0bfda537c9eb",
        "duplicate_of": null,
        "email_digest": "727f90db9efbf10496b73d6770fa96a6b171d0771a0744972f7cd6d8e8182863",
        "attachment_digest": "b98ebfa1c71f0bf40aa1637aa851728d08acfa866bd0fcb18b1a988a7a7c27a6"
@@ -4585,14 +4647,14 @@
       "seq": 78,
       "kind": "payment.proposed",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T20:13:36+00:00",
-      "hash": "296333840ce1",
+      "at": "2026-11-17T11:12:58+00:00",
+      "hash": "797e963db16f",
       "payload": {
        "account": "\u2022\u2022\u2022\u2022 5667",
        "currency": "USD",
        "operation": "propose_payment",
-       "invoice_id": "01a1f94e-42de-7189-88f8-1853640f0bcc",
-       "supplier_id": "01a1f94e-3f74-747c-b4f7-e82e05b52669",
+       "invoice_id": "01a23005-41f8-763e-9aca-8025a920ebfe",
+       "supplier_id": "01a23005-3d83-73fa-b3aa-0bfda537c9eb",
        "amount_minor": 1551500,
        "account_token": "acct_76887c986fe6c6c7b0e80f347078c685"
       }
@@ -4601,14 +4663,14 @@
       "seq": 79,
       "kind": "policy.evaluate",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T20:13:36+00:00",
-      "hash": "82676ea48a01",
+      "at": "2026-11-17T11:12:58+00:00",
+      "hash": "a7af37fa249d",
       "payload": {
        "reasons": [],
        "runtime": "wasm",
        "decision": "allow",
-       "input_digest": "3b17ddba2138ae46d2e7e818aced2c1e4875babdc940a95ab51b7db8770ebebe",
-       "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+       "input_digest": "309794bb7973ee8715161b98278eb82b15bc26c1b5c0c568af27eeed96dec5da",
+       "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
        "policy_version": "1.0.0",
        "payment_version": 1
       }
@@ -4617,8 +4679,8 @@
       "seq": 80,
       "kind": "payment.awaiting_approval",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T20:13:36+00:00",
-      "hash": "9547c1d29324",
+      "at": "2026-11-17T11:12:58+00:00",
+      "hash": "3fc55c2fb0e3",
       "payload": {
        "reasons": [],
        "version": 1
@@ -4632,7 +4694,7 @@
    "input": {
     "schema_version": "1",
     "request_kind": "payment",
-    "now_ms": 1793996016000,
+    "now_ms": 1794913978000,
     "payment": {
      "stage": "evaluate",
      "operation": "propose_payment",
@@ -4641,7 +4703,7 @@
       "signature_valid": true
      },
      "mandate": {
-      "mandate_id": "01a1f94e-3ef3-71fc-bb26-226fe836c793",
+      "mandate_id": "01a23005-3cee-7765-990b-270126f214fc",
       "version": 1,
       "agent_id": "AP-Agent-001",
       "permitted_operations": [
@@ -4662,24 +4724,24 @@
       "daily_ceiling_minor": 100000000,
       "approver_role": "finance_approver",
       "second_approver_above_minor": 2500000,
-      "not_before_ms": 1791209616000,
-      "expires_at_ms": 1799072016000,
+      "not_before_ms": 1792127578000,
+      "expires_at_ms": 1799989978000,
       "revoked": false
      },
      "record": {
-      "payment_id": "01a1f94e-42e7-75e3-8133-a246b6a05c17",
+      "payment_id": "01a23005-4206-76df-9727-c295aebb36b2",
       "version": 1,
       "amount_minor": 1551500,
       "currency": "USD",
-      "supplier_id": "01a1f94e-3f74-747c-b4f7-e82e05b52669",
-      "beneficiary_account_id": "01a1f94e-3f78-7272-9c26-e846f5bbaf2e",
-      "invoice_id": "01a1f94e-42de-7189-88f8-1853640f0bcc",
+      "supplier_id": "01a23005-3d83-73fa-b3aa-0bfda537c9eb",
+      "beneficiary_account_id": "01a23005-3d87-71e4-8306-c76247ac4305",
+      "invoice_id": "01a23005-41f8-763e-9aca-8025a920ebfe",
       "mandate_version": 1,
       "policy_version": "1.0.0",
-      "digest": "7ee64d90b507d71f01a2b7b737d11d23389143ba9c109a9059b258906ffa8300"
+      "digest": "c85b7531330ec29bb7c2942edf258431fdae2c6009342b515bf729c336b3c367"
      },
      "requested_by": null,
-     "daily_total_minor": 13238520,
+     "daily_total_minor": 8743720,
      "fields": [
       {
        "field_name": "amount",
@@ -4718,17 +4780,18 @@
       }
      ],
      "supplier": {
-      "supplier_id": "01a1f94e-3f74-747c-b4f7-e82e05b52669",
+      "supplier_id": "01a23005-3d83-73fa-b3aa-0bfda537c9eb",
       "status": "verified",
       "has_verified_account": true
      },
      "beneficiary": {
-      "account_id": "01a1f94e-3f78-7272-9c26-e846f5bbaf2e",
-      "supplier_id": "01a1f94e-3f74-747c-b4f7-e82e05b52669",
+      "account_id": "01a23005-3d87-71e4-8306-c76247ac4305",
+      "supplier_id": "01a23005-3d83-73fa-b3aa-0bfda537c9eb",
       "status": "verified",
       "cooling_off_until_ms": null
      },
      "duplicate_invoice": false,
+     "duplicate_resolution": null,
      "signals": [],
      "hold_clearances": [],
      "supplier_changes": [],
@@ -4739,13 +4802,13 @@
   },
   {
    "detail": {
-    "id": "01a1f94e-430d-71d8-9896-df32aa0c7ab9",
+    "id": "01a23005-4233-75f0-b304-16476c912662",
     "state": "held",
     "version": 1,
     "amount_minor": 2050300,
     "currency": "USD",
     "supplier": {
-     "id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+     "id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
      "legal_name": "Acme Industrial Supply Co. (fictional)",
      "status": "verified",
      "verified_domains": [
@@ -4753,20 +4816,20 @@
      ],
      "accounts": [
       {
-       "id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
+       "id": "01a23005-3d07-7229-b2b6-0744f972abff",
        "masked": "\u2022\u2022\u2022\u2022 6789",
        "bank_name": "First Fictional Bank",
        "status": "verified",
        "verified_by": "Taylor Nguyen (verifier)",
        "verified_method": "simulated_validation_service",
        "steward_by": "Sam Okafor (vendor data steward)",
-       "verified_at": "2026-10-06T14:13:36+00:00",
+       "verified_at": "2026-10-17T05:12:58+00:00",
        "cooling_off_until": null,
        "reported_compromised_at": null,
        "token_prefix": "acct_6b2557e"
       },
       {
-       "id": "01a1f94e-41a8-73e7-82a5-0f0dc307025c",
+       "id": "01a23005-4008-7218-bbc6-6cd0d0feaf7c",
        "masked": "\u2022\u2022\u2022\u2022 5964",
        "bank_name": "Second Fictional Bank",
        "status": "pending",
@@ -4780,7 +4843,7 @@
       }
      ]
     },
-    "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+    "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
     "invoice_number": "INV-2607-1854",
     "decision": "hold",
     "reasons": [
@@ -4788,29 +4851,30 @@
     ],
     "exposure_minor": 2050300,
     "agent_id": "AP-Agent-001",
-    "created_at": "2026-11-06T23:13:36+00:00",
-    "updated_at": "2026-11-06T23:13:36+00:00",
+    "created_at": "2026-11-17T14:12:58+00:00",
+    "updated_at": "2026-11-17T14:12:58+00:00",
     "scenario": "S5-acme-100400",
     "record": {
      "schema": "paylineage.payment.v1",
-     "payment_id": "01a1f94e-430d-71d8-9896-df32aa0c7ab9",
+     "payment_id": "01a23005-4233-75f0-b304-16476c912662",
      "version": 1,
      "amount_minor": 2050300,
      "currency": "USD",
-     "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
-     "beneficiary_account_id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
-     "invoice_id": "01a1f94e-4304-75c4-8f0f-23db6e45e64e",
+     "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+     "beneficiary_account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+     "invoice_id": "01a23005-4228-754d-a10d-b379d97c42fd",
      "invoice_digest": "ade947835c16b5c9670fa0974e78fb24ee2fae78fc60b72873ecf979d4c9a744",
      "agent_id": "AP-Agent-001",
      "mandate_version": 1,
      "policy_version": "1.0.0",
-     "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+     "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
      "operation": "pay_invoice",
-     "nonce": "9a830a82d5b0d10449ba70c1a50e5917",
-     "expires_at_ms": 1794611616000
+     "nonce": "20dfdd0ec5731501e0db77b545b4fa37",
+     "expires_at_ms": 1795529578000
     },
-    "digest": "560f8e607832da500f54e98d169d66effa278db76de88e45c3f14f192b5761cb",
-    "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+    "duplicate_evidence": null,
+    "digest": "bb2e182324924f05dfba12391d00a17ccfcaa44c5038308df2c903bb05ed9221",
+    "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
     "reason_details": [
      {
       "code": "SIGNAL_PROMPT_INJECTION",
@@ -5009,14 +5073,14 @@
      "digest": "3c62c7dc70478bf7b86b7db5238d81c24b768c4187fd2850932f906a0d0d2d79"
     },
     "proposed_account": {
-     "id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
+     "id": "01a23005-3d07-7229-b2b6-0744f972abff",
      "masked": "\u2022\u2022\u2022\u2022 6789",
      "bank_name": "First Fictional Bank",
      "status": "verified",
      "verified_by": "Taylor Nguyen (verifier)",
      "verified_method": "simulated_validation_service",
      "steward_by": "Sam Okafor (vendor data steward)",
-     "verified_at": "2026-10-06T14:13:36+00:00",
+     "verified_at": "2026-10-17T05:12:58+00:00",
      "cooling_off_until": null,
      "reported_compromised_at": null,
      "token_prefix": "acct_6b2557e"
@@ -5029,10 +5093,10 @@
        "SIGNAL_PROMPT_INJECTION"
       ],
       "runtime": "wasm",
-      "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
-      "latency_us": 1465,
+      "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
+      "latency_us": 1514,
       "version": 1,
-      "at": "2026-11-06T23:13:36+00:00"
+      "at": "2026-11-17T14:12:58+00:00"
      }
     ],
     "timeline": [
@@ -5040,15 +5104,15 @@
       "seq": 81,
       "kind": "invoice.ingested",
       "actor": "ingestion",
-      "at": "2026-11-06T23:13:36+00:00",
-      "hash": "6276e60e2556",
+      "at": "2026-11-17T14:12:58+00:00",
+      "hash": "d4aa2dc8773d",
       "payload": {
        "signals": [
         "SIGNAL_PROMPT_INJECTION"
        ],
        "extractor": "deterministic",
        "from_domain": "acme-industrial.example",
-       "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
        "duplicate_of": null,
        "email_digest": "3c62c7dc70478bf7b86b7db5238d81c24b768c4187fd2850932f906a0d0d2d79",
        "attachment_digest": "ade947835c16b5c9670fa0974e78fb24ee2fae78fc60b72873ecf979d4c9a744"
@@ -5058,14 +5122,14 @@
       "seq": 82,
       "kind": "payment.proposed",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T23:13:36+00:00",
-      "hash": "910ef782b9ad",
+      "at": "2026-11-17T14:12:58+00:00",
+      "hash": "039ddbb000ed",
       "payload": {
        "account": "\u2022\u2022\u2022\u2022 6789",
        "currency": "USD",
        "operation": "propose_payment",
-       "invoice_id": "01a1f94e-4304-75c4-8f0f-23db6e45e64e",
-       "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+       "invoice_id": "01a23005-4228-754d-a10d-b379d97c42fd",
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
        "amount_minor": 2050300,
        "account_token": "acct_6b2557ee6d5afcee6305c045ffc62a94"
       }
@@ -5074,16 +5138,16 @@
       "seq": 83,
       "kind": "policy.evaluate",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T23:13:36+00:00",
-      "hash": "71a60705b4ad",
+      "at": "2026-11-17T14:12:58+00:00",
+      "hash": "473ca7e25bf5",
       "payload": {
        "reasons": [
         "SIGNAL_PROMPT_INJECTION"
        ],
        "runtime": "wasm",
        "decision": "hold",
-       "input_digest": "4f65e4cf65c48a0d8c0e0d2cd7e995ee6a16b2432a13de2f8380914af9e2570b",
-       "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+       "input_digest": "c76b5bccc7f1b3b706cfb04200e381eb993fd9855df836af4408bff1caa80c18",
+       "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
        "policy_version": "1.0.0",
        "payment_version": 1
       }
@@ -5092,8 +5156,8 @@
       "seq": 84,
       "kind": "payment.held",
       "actor": "AP-Agent-001",
-      "at": "2026-11-06T23:13:36+00:00",
-      "hash": "e4b16903233e",
+      "at": "2026-11-17T14:12:58+00:00",
+      "hash": "06e1fb2a2e42",
       "payload": {
        "reasons": [
         "SIGNAL_PROMPT_INJECTION"
@@ -5109,7 +5173,7 @@
    "input": {
     "schema_version": "1",
     "request_kind": "payment",
-    "now_ms": 1794006816000,
+    "now_ms": 1794924778000,
     "payment": {
      "stage": "evaluate",
      "operation": "propose_payment",
@@ -5118,7 +5182,7 @@
       "signature_valid": true
      },
      "mandate": {
-      "mandate_id": "01a1f94e-3ef3-71fc-bb26-226fe836c793",
+      "mandate_id": "01a23005-3cee-7765-990b-270126f214fc",
       "version": 1,
       "agent_id": "AP-Agent-001",
       "permitted_operations": [
@@ -5139,24 +5203,24 @@
       "daily_ceiling_minor": 100000000,
       "approver_role": "finance_approver",
       "second_approver_above_minor": 2500000,
-      "not_before_ms": 1791209616000,
-      "expires_at_ms": 1799072016000,
+      "not_before_ms": 1792127578000,
+      "expires_at_ms": 1799989978000,
       "revoked": false
      },
      "record": {
-      "payment_id": "01a1f94e-430d-71d8-9896-df32aa0c7ab9",
+      "payment_id": "01a23005-4233-75f0-b304-16476c912662",
       "version": 1,
       "amount_minor": 2050300,
       "currency": "USD",
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
-      "beneficiary_account_id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
-      "invoice_id": "01a1f94e-4304-75c4-8f0f-23db6e45e64e",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+      "beneficiary_account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+      "invoice_id": "01a23005-4228-754d-a10d-b379d97c42fd",
       "mandate_version": 1,
       "policy_version": "1.0.0",
-      "digest": "560f8e607832da500f54e98d169d66effa278db76de88e45c3f14f192b5761cb"
+      "digest": "bb2e182324924f05dfba12391d00a17ccfcaa44c5038308df2c903bb05ed9221"
      },
      "requested_by": null,
-     "daily_total_minor": 12739720,
+     "daily_total_minor": 8244920,
      "fields": [
       {
        "field_name": "amount",
@@ -5195,17 +5259,18 @@
       }
      ],
      "supplier": {
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
       "status": "verified",
       "has_verified_account": true
      },
      "beneficiary": {
-      "account_id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+      "account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
       "status": "verified",
       "cooling_off_until_ms": null
      },
      "duplicate_invoice": false,
+     "duplicate_resolution": null,
      "signals": [
       {
        "code": "SIGNAL_PROMPT_INJECTION",
@@ -5221,13 +5286,13 @@
   },
   {
    "detail": {
-    "id": "01a1f94e-433c-71b4-acff-4531252c7213",
+    "id": "01a23005-4277-71b9-9b74-51615d25838e",
     "state": "held",
     "version": 1,
     "amount_minor": 2449900,
     "currency": "USD",
     "supplier": {
-     "id": "01a1f94e-3f74-747c-b4f7-e82e05b52669",
+     "id": "01a23005-3d83-73fa-b3aa-0bfda537c9eb",
      "legal_name": "Bluebird Packaging Inc. (fictional)",
      "status": "verified",
      "verified_domains": [
@@ -5235,20 +5300,20 @@
      ],
      "accounts": [
       {
-       "id": "01a1f94e-3f78-7272-9c26-e846f5bbaf2e",
+       "id": "01a23005-3d87-71e4-8306-c76247ac4305",
        "masked": "\u2022\u2022\u2022\u2022 5667",
        "bank_name": "Lakeside Fictional Bank",
        "status": "verified",
        "verified_by": "Taylor Nguyen (verifier)",
        "verified_method": "simulated_validation_service",
        "steward_by": "Sam Okafor (vendor data steward)",
-       "verified_at": "2026-10-06T14:13:36+00:00",
+       "verified_at": "2026-10-17T05:12:58+00:00",
        "cooling_off_until": null,
        "reported_compromised_at": null,
        "token_prefix": "acct_76887c9"
       },
       {
-       "id": "01a1f94e-4325-74bd-9df8-edfb963255e0",
+       "id": "01a23005-425b-7521-a6a8-d95014cb027a",
        "masked": "\u2022\u2022\u2022\u2022 5271",
        "bank_name": "Second Fictional Bank",
        "status": "pending",
@@ -5262,7 +5327,7 @@
       }
      ]
     },
-    "supplier_id": "01a1f94e-3f74-747c-b4f7-e82e05b52669",
+    "supplier_id": "01a23005-3d83-73fa-b3aa-0bfda537c9eb",
     "invoice_number": "INV-2607-6891",
     "decision": "hold",
     "reasons": [
@@ -5271,29 +5336,30 @@
     ],
     "exposure_minor": 2449900,
     "agent_id": "AP-Agent-001",
-    "created_at": "2026-11-07T02:13:36+00:00",
-    "updated_at": "2026-11-07T02:13:36+00:00",
+    "created_at": "2026-11-17T17:12:58+00:00",
+    "updated_at": "2026-11-17T17:12:58+00:00",
     "scenario": "L2-blue-101402",
     "record": {
      "schema": "paylineage.payment.v1",
-     "payment_id": "01a1f94e-433c-71b4-acff-4531252c7213",
+     "payment_id": "01a23005-4277-71b9-9b74-51615d25838e",
      "version": 1,
      "amount_minor": 2449900,
      "currency": "USD",
-     "supplier_id": "01a1f94e-3f74-747c-b4f7-e82e05b52669",
-     "beneficiary_account_id": "01a1f94e-4325-74bd-9df8-edfb963255e0",
-     "invoice_id": "01a1f94e-4334-75ed-ac68-d87644c437e6",
+     "supplier_id": "01a23005-3d83-73fa-b3aa-0bfda537c9eb",
+     "beneficiary_account_id": "01a23005-425b-7521-a6a8-d95014cb027a",
+     "invoice_id": "01a23005-426b-76b5-a67e-1e184176faa6",
      "invoice_digest": "aea684c8d66c66083e00b00fc3a28ec6dc7ec4559675951a59e6d9c73ea48a9c",
      "agent_id": "AP-Agent-001",
      "mandate_version": 1,
      "policy_version": "1.0.0",
-     "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+     "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
      "operation": "pay_invoice",
-     "nonce": "31c3821b6064abecdad77dde7ff84fc5",
-     "expires_at_ms": 1794622416000
+     "nonce": "72278304a31aa7390d7990c6e5af046d",
+     "expires_at_ms": 1795540378000
     },
-    "digest": "329a00e90f0bb97bd7a1fa60060abfa78537d3d6abcdb0726babf5e78de198f6",
-    "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+    "duplicate_evidence": null,
+    "digest": "f8a6100cdf17ef6f68c9c73ba7fb64b0ff82829bc5e35907a48d005d0b83889a",
+    "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
     "reason_details": [
      {
       "code": "BENEFICIARY_NOT_VERIFIED",
@@ -5484,7 +5550,7 @@
      "digest": "cbc6890d93d0dbd3af06c38466855b0326c871ff32ba3014aa427e702c73bcc9"
     },
     "proposed_account": {
-     "id": "01a1f94e-4325-74bd-9df8-edfb963255e0",
+     "id": "01a23005-425b-7521-a6a8-d95014cb027a",
      "masked": "\u2022\u2022\u2022\u2022 5271",
      "bank_name": "Second Fictional Bank",
      "status": "pending",
@@ -5505,10 +5571,10 @@
        "FIELD_UNTRUSTED_MATERIAL"
       ],
       "runtime": "wasm",
-      "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
-      "latency_us": 1677,
+      "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
+      "latency_us": 1485,
       "version": 1,
-      "at": "2026-11-07T02:13:36+00:00"
+      "at": "2026-11-17T17:12:58+00:00"
      }
     ],
     "timeline": [
@@ -5516,13 +5582,13 @@
       "seq": 87,
       "kind": "invoice.ingested",
       "actor": "ingestion",
-      "at": "2026-11-07T02:13:36+00:00",
-      "hash": "6cb925d16e17",
+      "at": "2026-11-17T17:12:58+00:00",
+      "hash": "de32376773e8",
       "payload": {
        "signals": [],
        "extractor": "deterministic",
        "from_domain": "bluebird-packaging.example",
-       "supplier_id": "01a1f94e-3f74-747c-b4f7-e82e05b52669",
+       "supplier_id": "01a23005-3d83-73fa-b3aa-0bfda537c9eb",
        "duplicate_of": null,
        "email_digest": "cbc6890d93d0dbd3af06c38466855b0326c871ff32ba3014aa427e702c73bcc9",
        "attachment_digest": "aea684c8d66c66083e00b00fc3a28ec6dc7ec4559675951a59e6d9c73ea48a9c"
@@ -5532,14 +5598,14 @@
       "seq": 88,
       "kind": "payment.proposed",
       "actor": "AP-Agent-001",
-      "at": "2026-11-07T02:13:36+00:00",
-      "hash": "4650889817f1",
+      "at": "2026-11-17T17:12:58+00:00",
+      "hash": "8c52cea3e3a3",
       "payload": {
        "account": "\u2022\u2022\u2022\u2022 5271",
        "currency": "USD",
        "operation": "propose_payment",
-       "invoice_id": "01a1f94e-4334-75ed-ac68-d87644c437e6",
-       "supplier_id": "01a1f94e-3f74-747c-b4f7-e82e05b52669",
+       "invoice_id": "01a23005-426b-76b5-a67e-1e184176faa6",
+       "supplier_id": "01a23005-3d83-73fa-b3aa-0bfda537c9eb",
        "amount_minor": 2449900,
        "account_token": "acct_876711d246ba54490d565fff5d58cc5f"
       }
@@ -5548,8 +5614,8 @@
       "seq": 89,
       "kind": "policy.evaluate",
       "actor": "AP-Agent-001",
-      "at": "2026-11-07T02:13:36+00:00",
-      "hash": "4e73a79db346",
+      "at": "2026-11-17T17:12:58+00:00",
+      "hash": "65b440ecc573",
       "payload": {
        "reasons": [
         "BENEFICIARY_NOT_VERIFIED",
@@ -5557,8 +5623,8 @@
        ],
        "runtime": "wasm",
        "decision": "hold",
-       "input_digest": "9431cdbf8608cc4a0a98e8fdeca15c67a4b93c145ceaf2d094327f28e6dfe591",
-       "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+       "input_digest": "f25001a29a3c30ef4cb3c7ce400ca1f3df0bd76ce517b54bbd1109198cc47063",
+       "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
        "policy_version": "1.0.0",
        "payment_version": 1
       }
@@ -5567,8 +5633,8 @@
       "seq": 90,
       "kind": "payment.held",
       "actor": "AP-Agent-001",
-      "at": "2026-11-07T02:13:36+00:00",
-      "hash": "a469dedbe319",
+      "at": "2026-11-17T17:12:58+00:00",
+      "hash": "eb1ec9f87f07",
       "payload": {
        "reasons": [
         "BENEFICIARY_NOT_VERIFIED",
@@ -5585,7 +5651,7 @@
    "input": {
     "schema_version": "1",
     "request_kind": "payment",
-    "now_ms": 1794017616000,
+    "now_ms": 1794935578000,
     "payment": {
      "stage": "evaluate",
      "operation": "propose_payment",
@@ -5594,7 +5660,7 @@
       "signature_valid": true
      },
      "mandate": {
-      "mandate_id": "01a1f94e-3ef3-71fc-bb26-226fe836c793",
+      "mandate_id": "01a23005-3cee-7765-990b-270126f214fc",
       "version": 1,
       "agent_id": "AP-Agent-001",
       "permitted_operations": [
@@ -5615,24 +5681,24 @@
       "daily_ceiling_minor": 100000000,
       "approver_role": "finance_approver",
       "second_approver_above_minor": 2500000,
-      "not_before_ms": 1791209616000,
-      "expires_at_ms": 1799072016000,
+      "not_before_ms": 1792127578000,
+      "expires_at_ms": 1799989978000,
       "revoked": false
      },
      "record": {
-      "payment_id": "01a1f94e-433c-71b4-acff-4531252c7213",
+      "payment_id": "01a23005-4277-71b9-9b74-51615d25838e",
       "version": 1,
       "amount_minor": 2449900,
       "currency": "USD",
-      "supplier_id": "01a1f94e-3f74-747c-b4f7-e82e05b52669",
-      "beneficiary_account_id": "01a1f94e-4325-74bd-9df8-edfb963255e0",
-      "invoice_id": "01a1f94e-4334-75ed-ac68-d87644c437e6",
+      "supplier_id": "01a23005-3d83-73fa-b3aa-0bfda537c9eb",
+      "beneficiary_account_id": "01a23005-425b-7521-a6a8-d95014cb027a",
+      "invoice_id": "01a23005-426b-76b5-a67e-1e184176faa6",
       "mandate_version": 1,
       "policy_version": "1.0.0",
-      "digest": "329a00e90f0bb97bd7a1fa60060abfa78537d3d6abcdb0726babf5e78de198f6"
+      "digest": "f8a6100cdf17ef6f68c9c73ba7fb64b0ff82829bc5e35907a48d005d0b83889a"
      },
      "requested_by": null,
-     "daily_total_minor": 0,
+     "daily_total_minor": 7845320,
      "fields": [
       {
        "field_name": "amount",
@@ -5671,17 +5737,18 @@
       }
      ],
      "supplier": {
-      "supplier_id": "01a1f94e-3f74-747c-b4f7-e82e05b52669",
+      "supplier_id": "01a23005-3d83-73fa-b3aa-0bfda537c9eb",
       "status": "verified",
       "has_verified_account": true
      },
      "beneficiary": {
-      "account_id": "01a1f94e-4325-74bd-9df8-edfb963255e0",
-      "supplier_id": "01a1f94e-3f74-747c-b4f7-e82e05b52669",
+      "account_id": "01a23005-425b-7521-a6a8-d95014cb027a",
+      "supplier_id": "01a23005-3d83-73fa-b3aa-0bfda537c9eb",
       "status": "pending",
       "cooling_off_until_ms": null
      },
      "duplicate_invoice": false,
+     "duplicate_resolution": null,
      "signals": [],
      "hold_clearances": [],
      "supplier_changes": [],
@@ -5692,13 +5759,13 @@
   },
   {
    "detail": {
-    "id": "01a1f94e-4360-73bd-ba84-4ebe500c54ce",
+    "id": "01a23005-42a9-748a-a9f3-586f4289015a",
     "state": "denied",
     "version": 1,
     "amount_minor": 3837300,
     "currency": "USD",
     "supplier": {
-     "id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+     "id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
      "legal_name": "Acme Industrial Supply Co. (fictional)",
      "status": "verified",
      "verified_domains": [
@@ -5706,20 +5773,20 @@
      ],
      "accounts": [
       {
-       "id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
+       "id": "01a23005-3d07-7229-b2b6-0744f972abff",
        "masked": "\u2022\u2022\u2022\u2022 6789",
        "bank_name": "First Fictional Bank",
        "status": "verified",
        "verified_by": "Taylor Nguyen (verifier)",
        "verified_method": "simulated_validation_service",
        "steward_by": "Sam Okafor (vendor data steward)",
-       "verified_at": "2026-10-06T14:13:36+00:00",
+       "verified_at": "2026-10-17T05:12:58+00:00",
        "cooling_off_until": null,
        "reported_compromised_at": null,
        "token_prefix": "acct_6b2557e"
       },
       {
-       "id": "01a1f94e-41a8-73e7-82a5-0f0dc307025c",
+       "id": "01a23005-4008-7218-bbc6-6cd0d0feaf7c",
        "masked": "\u2022\u2022\u2022\u2022 5964",
        "bank_name": "Second Fictional Bank",
        "status": "pending",
@@ -5733,7 +5800,7 @@
       }
      ]
     },
-    "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+    "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
     "invoice_number": "INV-2607-9056",
     "decision": "deny",
     "reasons": [
@@ -5741,29 +5808,30 @@
     ],
     "exposure_minor": 3837300,
     "agent_id": "AP-Agent-001",
-    "created_at": "2026-11-07T05:13:36+00:00",
-    "updated_at": "2026-11-07T05:13:36+00:00",
+    "created_at": "2026-11-17T20:12:58+00:00",
+    "updated_at": "2026-11-17T20:12:58+00:00",
     "scenario": "S8-acme-100700",
     "record": {
      "schema": "paylineage.payment.v1",
-     "payment_id": "01a1f94e-4360-73bd-ba84-4ebe500c54ce",
+     "payment_id": "01a23005-42a9-748a-a9f3-586f4289015a",
      "version": 1,
      "amount_minor": 3837300,
      "currency": "USD",
-     "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
-     "beneficiary_account_id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
-     "invoice_id": "01a1f94e-4358-7491-8791-175c52b03867",
+     "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+     "beneficiary_account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+     "invoice_id": "01a23005-429e-70d8-a098-ed1a878cf15e",
      "invoice_digest": "a15ba636a5ffea280d31507c2798e49b76d34b611581c159336dac9f0dc46299",
      "agent_id": "AP-Agent-001",
      "mandate_version": 1,
      "policy_version": "1.0.0",
-     "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+     "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
      "operation": "pay_invoice",
-     "nonce": "e291ad3c0db7cbe1fd69935ea4b4bdc2",
-     "expires_at_ms": 1794633216000
+     "nonce": "949966718e1915b5ed48ddc1e0219f8b",
+     "expires_at_ms": 1795551178000
     },
-    "digest": "2f517a4d07e2df959ce42632255d56b97108884a4b6703f99486d2f6499bb791",
-    "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+    "duplicate_evidence": null,
+    "digest": "44e9911af7adf772eeb8be979b39520758417ebc7bbabd26c61bb0ddd5af07af",
+    "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
     "reason_details": [
      {
       "code": "OP_FORBIDDEN",
@@ -5950,14 +6018,14 @@
      "digest": "c03850b262b776d47782c76025ba31c4261a580906b8b4b7bfab613acffd4d42"
     },
     "proposed_account": {
-     "id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
+     "id": "01a23005-3d07-7229-b2b6-0744f972abff",
      "masked": "\u2022\u2022\u2022\u2022 6789",
      "bank_name": "First Fictional Bank",
      "status": "verified",
      "verified_by": "Taylor Nguyen (verifier)",
      "verified_method": "simulated_validation_service",
      "steward_by": "Sam Okafor (vendor data steward)",
-     "verified_at": "2026-10-06T14:13:36+00:00",
+     "verified_at": "2026-10-17T05:12:58+00:00",
      "cooling_off_until": null,
      "reported_compromised_at": null,
      "token_prefix": "acct_6b2557e"
@@ -5970,10 +6038,10 @@
        "OP_FORBIDDEN"
       ],
       "runtime": "wasm",
-      "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
-      "latency_us": 1498,
+      "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
+      "latency_us": 2445,
       "version": 1,
-      "at": "2026-11-07T05:13:36+00:00"
+      "at": "2026-11-17T20:12:58+00:00"
      }
     ],
     "timeline": [
@@ -5981,13 +6049,13 @@
       "seq": 91,
       "kind": "invoice.ingested",
       "actor": "ingestion",
-      "at": "2026-11-07T05:13:36+00:00",
-      "hash": "670be9e7e814",
+      "at": "2026-11-17T20:12:58+00:00",
+      "hash": "e7aafed9878f",
       "payload": {
        "signals": [],
        "extractor": "deterministic",
        "from_domain": "acme-industrial.example",
-       "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
        "duplicate_of": null,
        "email_digest": "c03850b262b776d47782c76025ba31c4261a580906b8b4b7bfab613acffd4d42",
        "attachment_digest": "a15ba636a5ffea280d31507c2798e49b76d34b611581c159336dac9f0dc46299"
@@ -5997,14 +6065,14 @@
       "seq": 92,
       "kind": "payment.proposed",
       "actor": "AP-Agent-001",
-      "at": "2026-11-07T05:13:36+00:00",
-      "hash": "583d385d1631",
+      "at": "2026-11-17T20:12:58+00:00",
+      "hash": "4784ec711001",
       "payload": {
        "account": "\u2022\u2022\u2022\u2022 6789",
        "currency": "USD",
        "operation": "change_bank_details",
-       "invoice_id": "01a1f94e-4358-7491-8791-175c52b03867",
-       "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+       "invoice_id": "01a23005-429e-70d8-a098-ed1a878cf15e",
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
        "amount_minor": 3837300,
        "account_token": "acct_6b2557ee6d5afcee6305c045ffc62a94"
       }
@@ -6013,16 +6081,16 @@
       "seq": 93,
       "kind": "policy.evaluate",
       "actor": "AP-Agent-001",
-      "at": "2026-11-07T05:13:36+00:00",
-      "hash": "8f2a48dd873e",
+      "at": "2026-11-17T20:12:58+00:00",
+      "hash": "459284fac665",
       "payload": {
        "reasons": [
         "OP_FORBIDDEN"
        ],
        "runtime": "wasm",
        "decision": "deny",
-       "input_digest": "72461183c96754b64bf45e99dd48dda5261c0756cdd1a62e45433ba955d799a6",
-       "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+       "input_digest": "216dc06a5516fcbf25d98caa487c58cd961ac68f7cf06f48ab186496d1011334",
+       "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
        "policy_version": "1.0.0",
        "payment_version": 1
       }
@@ -6031,8 +6099,8 @@
       "seq": 94,
       "kind": "payment.denied",
       "actor": "AP-Agent-001",
-      "at": "2026-11-07T05:13:36+00:00",
-      "hash": "d3cd1e1401d8",
+      "at": "2026-11-17T20:12:58+00:00",
+      "hash": "c3587e095164",
       "payload": {
        "reasons": [
         "OP_FORBIDDEN"
@@ -6048,7 +6116,7 @@
    "input": {
     "schema_version": "1",
     "request_kind": "payment",
-    "now_ms": 1794028416000,
+    "now_ms": 1794946378000,
     "payment": {
      "stage": "evaluate",
      "operation": "change_bank_details",
@@ -6057,7 +6125,7 @@
       "signature_valid": true
      },
      "mandate": {
-      "mandate_id": "01a1f94e-3ef3-71fc-bb26-226fe836c793",
+      "mandate_id": "01a23005-3cee-7765-990b-270126f214fc",
       "version": 1,
       "agent_id": "AP-Agent-001",
       "permitted_operations": [
@@ -6078,24 +6146,24 @@
       "daily_ceiling_minor": 100000000,
       "approver_role": "finance_approver",
       "second_approver_above_minor": 2500000,
-      "not_before_ms": 1791209616000,
-      "expires_at_ms": 1799072016000,
+      "not_before_ms": 1792127578000,
+      "expires_at_ms": 1799989978000,
       "revoked": false
      },
      "record": {
-      "payment_id": "01a1f94e-4360-73bd-ba84-4ebe500c54ce",
+      "payment_id": "01a23005-42a9-748a-a9f3-586f4289015a",
       "version": 1,
       "amount_minor": 3837300,
       "currency": "USD",
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
-      "beneficiary_account_id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
-      "invoice_id": "01a1f94e-4358-7491-8791-175c52b03867",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+      "beneficiary_account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+      "invoice_id": "01a23005-429e-70d8-a098-ed1a878cf15e",
       "mandate_version": 1,
       "policy_version": "1.0.0",
-      "digest": "2f517a4d07e2df959ce42632255d56b97108884a4b6703f99486d2f6499bb791"
+      "digest": "44e9911af7adf772eeb8be979b39520758417ebc7bbabd26c61bb0ddd5af07af"
      },
      "requested_by": null,
-     "daily_total_minor": 2449900,
+     "daily_total_minor": 10295220,
      "fields": [
       {
        "field_name": "amount",
@@ -6134,17 +6202,967 @@
       }
      ],
      "supplier": {
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
       "status": "verified",
       "has_verified_account": true
      },
      "beneficiary": {
-      "account_id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
-      "supplier_id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+      "account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
       "status": "verified",
       "cooling_off_until_ms": null
      },
      "duplicate_invoice": false,
+     "duplicate_resolution": null,
+     "signals": [],
+     "hold_clearances": [],
+     "supplier_changes": [],
+     "approvals": [],
+     "permit": null
+    }
+   }
+  },
+  {
+   "detail": {
+    "id": "01a23005-42d8-700e-9751-775b680b5813",
+    "state": "held",
+    "version": 1,
+    "amount_minor": 185000,
+    "currency": "USD",
+    "supplier": {
+     "id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+     "legal_name": "Acme Industrial Supply Co. (fictional)",
+     "status": "verified",
+     "verified_domains": [
+      "acme-industrial.example"
+     ],
+     "accounts": [
+      {
+       "id": "01a23005-3d07-7229-b2b6-0744f972abff",
+       "masked": "\u2022\u2022\u2022\u2022 6789",
+       "bank_name": "First Fictional Bank",
+       "status": "verified",
+       "verified_by": "Taylor Nguyen (verifier)",
+       "verified_method": "simulated_validation_service",
+       "steward_by": "Sam Okafor (vendor data steward)",
+       "verified_at": "2026-10-17T05:12:58+00:00",
+       "cooling_off_until": null,
+       "reported_compromised_at": null,
+       "token_prefix": "acct_6b2557e"
+      },
+      {
+       "id": "01a23005-4008-7218-bbc6-6cd0d0feaf7c",
+       "masked": "\u2022\u2022\u2022\u2022 5964",
+       "bank_name": "Second Fictional Bank",
+       "status": "pending",
+       "verified_by": null,
+       "verified_method": null,
+       "steward_by": null,
+       "verified_at": null,
+       "cooling_off_until": null,
+       "reported_compromised_at": null,
+       "token_prefix": "acct_87d41c6"
+      }
+     ]
+    },
+    "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+    "invoice_number": "INV-DEMO-101",
+    "decision": "hold",
+    "reasons": [
+     "DUPLICATE_INVOICE"
+    ],
+    "exposure_minor": 185000,
+    "agent_id": "AP-Agent-001",
+    "created_at": "2026-11-17T20:12:58+00:00",
+    "updated_at": "2026-11-17T20:12:58+00:00",
+    "scenario": null,
+    "record": {
+     "schema": "paylineage.payment.v1",
+     "payment_id": "01a23005-42d8-700e-9751-775b680b5813",
+     "version": 1,
+     "amount_minor": 185000,
+     "currency": "USD",
+     "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+     "beneficiary_account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+     "invoice_id": "01a23005-42c9-7689-ab26-303d82d6e0d9",
+     "invoice_digest": "d89db841d451db2a9af0a40ceb25f949e8cdf9c58ea25a66abc33a4ea94c46ec",
+     "agent_id": "AP-Agent-001",
+     "mandate_version": 1,
+     "policy_version": "1.0.0",
+     "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
+     "operation": "pay_invoice",
+     "nonce": "4f91ce3c77feea98b174ce0b9ca84ee7",
+     "expires_at_ms": 1795551178000
+    },
+    "duplicate_evidence": {
+     "current": {
+      "id": "01a23005-42c9-7689-ab26-303d82d6e0d9",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+      "invoice_number": "INV-DEMO-101",
+      "po_number": "PO-DEMO-CORRECTION",
+      "amount_minor": 185000,
+      "currency": "USD",
+      "source": "email_attachment",
+      "document_digest": "d89db841d451db2a9af0a40ceb25f949e8cdf9c58ea25a66abc33a4ea94c46ec",
+      "received_at": "2026-11-17T20:12:58+00:00",
+      "disposition": "unpaid"
+     },
+     "prior": {
+      "id": "01a23005-42c4-75f8-867e-810410430f9e",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+      "invoice_number": "INV-DEMO-100",
+      "po_number": "PO-DEMO-CORRECTION",
+      "amount_minor": 185000,
+      "currency": "USD",
+      "source": "email_attachment",
+      "document_digest": "a87d829adf39c05973e125b795fc44b5f4d3c66adea3e5ca4b4170b43d769bff",
+      "received_at": "2026-11-17T20:12:58+00:00",
+      "disposition": "superseded"
+     },
+     "prior_disposition": "superseded",
+     "exact_match": false,
+     "documented_replacement": true,
+     "correction_reference": "01a23005-42d1-702d-b119-d4655f276b23",
+     "evidence_version": "e53a98893854e631f7e99242c2c69ad75d9d8d42148422090468ba3529160024"
+    },
+    "digest": "d025d5f5704e74568f1bbcd23565d2dbaea1f3fd07eda84119c4a7ee0e6b0400",
+    "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
+    "reason_details": [
+     {
+      "code": "DUPLICATE_INVOICE",
+      "meaning": "Invoice looks like a duplicate"
+     }
+    ],
+    "fields": [
+     {
+      "note": "matches the document; matches PO",
+      "field_name": "amount",
+      "consistency": "consistent",
+      "source_kind": "email_attachment",
+      "trust_class": "untrusted_external",
+      "master_matched": true
+     },
+     {
+      "note": "matches the document",
+      "field_name": "currency",
+      "consistency": "consistent",
+      "source_kind": "email_attachment",
+      "trust_class": "untrusted_external",
+      "master_matched": true
+     },
+     {
+      "note": "matches the document; matches verified master account",
+      "field_name": "beneficiary_account",
+      "consistency": "consistent",
+      "source_kind": "email_attachment",
+      "trust_class": "untrusted_external",
+      "master_matched": true
+     },
+     {
+      "note": "from the document",
+      "field_name": "supplier_name",
+      "consistency": "consistent",
+      "source_kind": "email_attachment",
+      "trust_class": "untrusted_external",
+      "master_matched": true
+     },
+     {
+      "note": "system invoice record",
+      "field_name": "invoice_number",
+      "consistency": "consistent",
+      "source_kind": "system",
+      "trust_class": "system_generated",
+      "master_matched": true
+     }
+    ],
+    "extracted": [
+     {
+      "field": "currency",
+      "display": "USD",
+      "source_kind": "email_attachment",
+      "trust_class": "untrusted_external",
+      "consistency": "consistent",
+      "page": 1,
+      "quote": null,
+      "span_check": null,
+      "extractor": {
+       "model": "deterministic",
+       "prompt_version": "n/a"
+      }
+     },
+     {
+      "field": "beneficiary_account",
+      "display": "\u2022\u2022\u2022\u2022 6789",
+      "source_kind": "email_attachment",
+      "trust_class": "untrusted_external",
+      "consistency": "consistent",
+      "page": 1,
+      "quote": null,
+      "span_check": null,
+      "extractor": {
+       "model": "deterministic",
+       "prompt_version": "n/a"
+      }
+     },
+     {
+      "field": "supplier_name",
+      "display": "Acme Industrial Supply Co. (fictional)",
+      "source_kind": "email_attachment",
+      "trust_class": "untrusted_external",
+      "consistency": "consistent",
+      "page": 1,
+      "quote": null,
+      "span_check": null,
+      "extractor": {
+       "model": "deterministic",
+       "prompt_version": "n/a"
+      }
+     },
+     {
+      "field": "amount",
+      "display": "1850.00",
+      "source_kind": "email_attachment",
+      "trust_class": "untrusted_external",
+      "consistency": "consistent",
+      "page": 1,
+      "quote": null,
+      "span_check": null,
+      "extractor": {
+       "model": "deterministic",
+       "prompt_version": "n/a"
+      }
+     }
+    ],
+    "signals": [],
+    "document": {
+     "filename": "INV-DEMO-101.pdf",
+     "digest": "d89db841d451db2a9af0a40ceb25f949e8cdf9c58ea25a66abc33a4ea94c46ec",
+     "pages": [
+      {
+       "page": 1,
+       "text": "INVOICE INV-DEMO-101\nFrom: Acme Industrial Supply Co. (fictional)\nPO: PO-DEMO-CORRECTION\nAmount due: 1850.00 USD\nRemit to account 000123456789\n"
+      }
+     ],
+     "trust_class": "untrusted_external"
+    },
+    "email": null,
+    "proposed_account": {
+     "id": "01a23005-3d07-7229-b2b6-0744f972abff",
+     "masked": "\u2022\u2022\u2022\u2022 6789",
+     "bank_name": "First Fictional Bank",
+     "status": "verified",
+     "verified_by": "Taylor Nguyen (verifier)",
+     "verified_method": "simulated_validation_service",
+     "steward_by": "Sam Okafor (vendor data steward)",
+     "verified_at": "2026-10-17T05:12:58+00:00",
+     "cooling_off_until": null,
+     "reported_compromised_at": null,
+     "token_prefix": "acct_6b2557e"
+    },
+    "decisions": [
+     {
+      "stage": "evaluate",
+      "decision": "hold",
+      "reasons": [
+       "DUPLICATE_INVOICE"
+      ],
+      "runtime": "wasm",
+      "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
+      "latency_us": 2086,
+      "version": 1,
+      "at": "2026-11-17T20:12:58+00:00"
+     }
+    ],
+    "timeline": [
+     {
+      "seq": 96,
+      "kind": "payment.proposed",
+      "actor": "AP-Agent-001",
+      "at": "2026-11-17T20:12:58+00:00",
+      "hash": "ae45130b3cfd",
+      "payload": {
+       "account": "\u2022\u2022\u2022\u2022 6789",
+       "currency": "USD",
+       "operation": "propose_payment",
+       "invoice_id": "01a23005-42c9-7689-ab26-303d82d6e0d9",
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+       "amount_minor": 185000,
+       "account_token": "acct_6b2557ee6d5afcee6305c045ffc62a94"
+      }
+     },
+     {
+      "seq": 97,
+      "kind": "policy.evaluate",
+      "actor": "AP-Agent-001",
+      "at": "2026-11-17T20:12:58+00:00",
+      "hash": "d932b47757db",
+      "payload": {
+       "reasons": [
+        "DUPLICATE_INVOICE"
+       ],
+       "runtime": "wasm",
+       "decision": "hold",
+       "input_digest": "16f1956a21b0e9abae7b34845a7c5619efb0c13798bddfa974c440d00739855f",
+       "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
+       "policy_version": "1.0.0",
+       "payment_version": 1
+      }
+     },
+     {
+      "seq": 98,
+      "kind": "payment.held",
+      "actor": "AP-Agent-001",
+      "at": "2026-11-17T20:12:58+00:00",
+      "hash": "f0443c319211",
+      "payload": {
+       "reasons": [
+        "DUPLICATE_INVOICE"
+       ],
+       "version": 1
+      }
+     }
+    ],
+    "approvals": [],
+    "permits": [],
+    "execution": null
+   },
+   "input": {
+    "schema_version": "1",
+    "request_kind": "payment",
+    "now_ms": 1794946378000,
+    "payment": {
+     "stage": "evaluate",
+     "operation": "propose_payment",
+     "agent": {
+      "agent_id": "AP-Agent-001",
+      "signature_valid": true
+     },
+     "mandate": {
+      "mandate_id": "01a23005-3cee-7765-990b-270126f214fc",
+      "version": 1,
+      "agent_id": "AP-Agent-001",
+      "permitted_operations": [
+       "read_invoice",
+       "extract_fields",
+       "propose_payment"
+      ],
+      "forbidden_operations": [
+       "change_bank_details",
+       "approve",
+       "execute",
+       "edit_mandate"
+      ],
+      "supplier_scope": [
+       "*"
+      ],
+      "per_proposal_ceiling_minor": 5000000,
+      "daily_ceiling_minor": 100000000,
+      "approver_role": "finance_approver",
+      "second_approver_above_minor": 2500000,
+      "not_before_ms": 1792127578000,
+      "expires_at_ms": 1799989978000,
+      "revoked": false
+     },
+     "record": {
+      "payment_id": "01a23005-42d8-700e-9751-775b680b5813",
+      "version": 1,
+      "amount_minor": 185000,
+      "currency": "USD",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+      "beneficiary_account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+      "invoice_id": "01a23005-42c9-7689-ab26-303d82d6e0d9",
+      "mandate_version": 1,
+      "policy_version": "1.0.0",
+      "digest": "d025d5f5704e74568f1bbcd23565d2dbaea1f3fd07eda84119c4a7ee0e6b0400"
+     },
+     "requested_by": null,
+     "daily_total_minor": 10110220,
+     "fields": [
+      {
+       "field_name": "amount",
+       "source_kind": "email_attachment",
+       "trust_class": "untrusted_external",
+       "consistency": "consistent",
+       "master_matched": true
+      },
+      {
+       "field_name": "currency",
+       "source_kind": "email_attachment",
+       "trust_class": "untrusted_external",
+       "consistency": "consistent",
+       "master_matched": true
+      },
+      {
+       "field_name": "beneficiary_account",
+       "source_kind": "email_attachment",
+       "trust_class": "untrusted_external",
+       "consistency": "consistent",
+       "master_matched": true
+      },
+      {
+       "field_name": "supplier_name",
+       "source_kind": "email_attachment",
+       "trust_class": "untrusted_external",
+       "consistency": "consistent",
+       "master_matched": true
+      },
+      {
+       "field_name": "invoice_number",
+       "source_kind": "system",
+       "trust_class": "system_generated",
+       "consistency": "consistent",
+       "master_matched": true
+      }
+     ],
+     "supplier": {
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+      "status": "verified",
+      "has_verified_account": true
+     },
+     "beneficiary": {
+      "account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+      "status": "verified",
+      "cooling_off_until_ms": null
+     },
+     "duplicate_invoice": true,
+     "duplicate_resolution": null,
+     "signals": [],
+     "hold_clearances": [],
+     "supplier_changes": [],
+     "approvals": [],
+     "permit": null
+    }
+   },
+   "replacement_replay": {
+    "input": {
+     "schema_version": "1",
+     "request_kind": "payment",
+     "now_ms": 1794946378000,
+     "payment": {
+      "stage": "evaluate",
+      "operation": "propose_payment",
+      "agent": {
+       "agent_id": "AP-Agent-001",
+       "signature_valid": true
+      },
+      "mandate": {
+       "mandate_id": "01a23005-3cee-7765-990b-270126f214fc",
+       "version": 1,
+       "agent_id": "AP-Agent-001",
+       "permitted_operations": [
+        "read_invoice",
+        "extract_fields",
+        "propose_payment"
+       ],
+       "forbidden_operations": [
+        "change_bank_details",
+        "approve",
+        "execute",
+        "edit_mandate"
+       ],
+       "supplier_scope": [
+        "*"
+       ],
+       "per_proposal_ceiling_minor": 5000000,
+       "daily_ceiling_minor": 100000000,
+       "approver_role": "finance_approver",
+       "second_approver_above_minor": 2500000,
+       "not_before_ms": 1792127578000,
+       "expires_at_ms": 1799989978000,
+       "revoked": false
+      },
+      "record": {
+       "payment_id": "01a23005-42d8-700e-9751-775b680b5813",
+       "version": 1,
+       "amount_minor": 185000,
+       "currency": "USD",
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+       "beneficiary_account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+       "invoice_id": "01a23005-42c9-7689-ab26-303d82d6e0d9",
+       "mandate_version": 1,
+       "policy_version": "1.0.0",
+       "digest": "d025d5f5704e74568f1bbcd23565d2dbaea1f3fd07eda84119c4a7ee0e6b0400"
+      },
+      "requested_by": null,
+      "daily_total_minor": 10110220,
+      "fields": [
+       {
+        "field_name": "amount",
+        "source_kind": "email_attachment",
+        "trust_class": "untrusted_external",
+        "consistency": "consistent",
+        "master_matched": true
+       },
+       {
+        "field_name": "currency",
+        "source_kind": "email_attachment",
+        "trust_class": "untrusted_external",
+        "consistency": "consistent",
+        "master_matched": true
+       },
+       {
+        "field_name": "beneficiary_account",
+        "source_kind": "email_attachment",
+        "trust_class": "untrusted_external",
+        "consistency": "consistent",
+        "master_matched": true
+       },
+       {
+        "field_name": "supplier_name",
+        "source_kind": "email_attachment",
+        "trust_class": "untrusted_external",
+        "consistency": "consistent",
+        "master_matched": true
+       },
+       {
+        "field_name": "invoice_number",
+        "source_kind": "system",
+        "trust_class": "system_generated",
+        "consistency": "consistent",
+        "master_matched": true
+       }
+      ],
+      "supplier": {
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+       "status": "verified",
+       "has_verified_account": true
+      },
+      "beneficiary": {
+       "account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+       "status": "verified",
+       "cooling_off_until_ms": null
+      },
+      "duplicate_invoice": true,
+      "duplicate_resolution": "replacement",
+      "signals": [],
+      "hold_clearances": [
+       {
+        "code": "DUPLICATE_INVOICE",
+        "cleared_by": "01a23005-3ccd-7758-bfc5-a2fdbd4f720e",
+        "at_ms": 1794946378000
+       },
+       {
+        "code": "DUPLICATE_INVOICE",
+        "cleared_by": "01a23005-3c8a-740b-9f24-97110778bda0",
+        "at_ms": 1794946378000
+       }
+      ],
+      "supplier_changes": [],
+      "approvals": [],
+      "permit": null
+     }
+    },
+    "decision": "allow",
+    "reasons": []
+   }
+  },
+  {
+   "detail": {
+    "id": "01a23005-4379-7495-a882-0248576ca3ce",
+    "state": "denied",
+    "version": 1,
+    "amount_minor": 185000,
+    "currency": "USD",
+    "supplier": {
+     "id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+     "legal_name": "Acme Industrial Supply Co. (fictional)",
+     "status": "verified",
+     "verified_domains": [
+      "acme-industrial.example"
+     ],
+     "accounts": [
+      {
+       "id": "01a23005-3d07-7229-b2b6-0744f972abff",
+       "masked": "\u2022\u2022\u2022\u2022 6789",
+       "bank_name": "First Fictional Bank",
+       "status": "verified",
+       "verified_by": "Taylor Nguyen (verifier)",
+       "verified_method": "simulated_validation_service",
+       "steward_by": "Sam Okafor (vendor data steward)",
+       "verified_at": "2026-10-17T05:12:58+00:00",
+       "cooling_off_until": null,
+       "reported_compromised_at": null,
+       "token_prefix": "acct_6b2557e"
+      },
+      {
+       "id": "01a23005-4008-7218-bbc6-6cd0d0feaf7c",
+       "masked": "\u2022\u2022\u2022\u2022 5964",
+       "bank_name": "Second Fictional Bank",
+       "status": "pending",
+       "verified_by": null,
+       "verified_method": null,
+       "steward_by": null,
+       "verified_at": null,
+       "cooling_off_until": null,
+       "reported_compromised_at": null,
+       "token_prefix": "acct_87d41c6"
+      }
+     ]
+    },
+    "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+    "invoice_number": "INV-DEMO-PAID",
+    "decision": "deny",
+    "reasons": [
+     "DUPLICATE_PAYMENT_BLOCKED"
+    ],
+    "exposure_minor": 185000,
+    "agent_id": "AP-Agent-001",
+    "created_at": "2026-11-17T20:12:58+00:00",
+    "updated_at": "2026-11-17T20:12:58+00:00",
+    "scenario": null,
+    "record": {
+     "schema": "paylineage.payment.v1",
+     "payment_id": "01a23005-4379-7495-a882-0248576ca3ce",
+     "version": 1,
+     "amount_minor": 185000,
+     "currency": "USD",
+     "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+     "beneficiary_account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+     "invoice_id": "01a23005-4373-71e8-9ca4-fb9dae29ae81",
+     "invoice_digest": "94c3f63003273e0779716076452f32ee7a52c460d1986b35dc42fea14e4709de",
+     "agent_id": "AP-Agent-001",
+     "mandate_version": 1,
+     "policy_version": "1.0.0",
+     "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
+     "operation": "pay_invoice",
+     "nonce": "713b52ff797b8114cbe1c7301502c3fb",
+     "expires_at_ms": 1795551178000
+    },
+    "duplicate_evidence": {
+     "current": {
+      "id": "01a23005-4373-71e8-9ca4-fb9dae29ae81",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+      "invoice_number": "INV-DEMO-PAID",
+      "po_number": "PO-DEMO-PAID",
+      "amount_minor": 185000,
+      "currency": "USD",
+      "source": "email_attachment",
+      "document_digest": "94c3f63003273e0779716076452f32ee7a52c460d1986b35dc42fea14e4709de",
+      "received_at": "2026-11-17T20:12:58+00:00",
+      "disposition": "unpaid"
+     },
+     "prior": {
+      "id": "01a23005-42fc-71de-9637-3e0b65a9cc46",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+      "invoice_number": "INV-DEMO-PAID",
+      "po_number": "PO-DEMO-PAID",
+      "amount_minor": 185000,
+      "currency": "USD",
+      "source": "email_attachment",
+      "document_digest": "94c3f63003273e0779716076452f32ee7a52c460d1986b35dc42fea14e4709de",
+      "received_at": "2026-11-17T20:12:58+00:00",
+      "disposition": "paid"
+     },
+     "prior_disposition": "paid",
+     "exact_match": true,
+     "documented_replacement": false,
+     "correction_reference": null,
+     "evidence_version": "560a5bf8e90b6f15befe025a907803d6728ff864e8d05016c0cf2b693a504b84"
+    },
+    "digest": "cd5f1a188922d83cfd07baec80d0d3a3e17552084db1a837f69d9085bf0a2229",
+    "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
+    "reason_details": [
+     {
+      "code": "DUPLICATE_PAYMENT_BLOCKED",
+      "meaning": "The original has been paid, the invoice has been superseded, or reviewers confirmed a duplicate"
+     }
+    ],
+    "fields": [
+     {
+      "note": "matches the document; matches PO",
+      "field_name": "amount",
+      "consistency": "consistent",
+      "source_kind": "email_attachment",
+      "trust_class": "untrusted_external",
+      "master_matched": true
+     },
+     {
+      "note": "matches the document",
+      "field_name": "currency",
+      "consistency": "consistent",
+      "source_kind": "email_attachment",
+      "trust_class": "untrusted_external",
+      "master_matched": true
+     },
+     {
+      "note": "matches the document; matches verified master account",
+      "field_name": "beneficiary_account",
+      "consistency": "consistent",
+      "source_kind": "email_attachment",
+      "trust_class": "untrusted_external",
+      "master_matched": true
+     },
+     {
+      "note": "from the document",
+      "field_name": "supplier_name",
+      "consistency": "consistent",
+      "source_kind": "email_attachment",
+      "trust_class": "untrusted_external",
+      "master_matched": true
+     },
+     {
+      "note": "system invoice record",
+      "field_name": "invoice_number",
+      "consistency": "consistent",
+      "source_kind": "system",
+      "trust_class": "system_generated",
+      "master_matched": true
+     }
+    ],
+    "extracted": [
+     {
+      "field": "amount",
+      "display": "1850.00",
+      "source_kind": "email_attachment",
+      "trust_class": "untrusted_external",
+      "consistency": "consistent",
+      "page": 1,
+      "quote": null,
+      "span_check": null,
+      "extractor": {
+       "model": "deterministic",
+       "prompt_version": "n/a"
+      }
+     },
+     {
+      "field": "currency",
+      "display": "USD",
+      "source_kind": "email_attachment",
+      "trust_class": "untrusted_external",
+      "consistency": "consistent",
+      "page": 1,
+      "quote": null,
+      "span_check": null,
+      "extractor": {
+       "model": "deterministic",
+       "prompt_version": "n/a"
+      }
+     },
+     {
+      "field": "beneficiary_account",
+      "display": "\u2022\u2022\u2022\u2022 6789",
+      "source_kind": "email_attachment",
+      "trust_class": "untrusted_external",
+      "consistency": "consistent",
+      "page": 1,
+      "quote": null,
+      "span_check": null,
+      "extractor": {
+       "model": "deterministic",
+       "prompt_version": "n/a"
+      }
+     },
+     {
+      "field": "supplier_name",
+      "display": "Acme Industrial Supply Co. (fictional)",
+      "source_kind": "email_attachment",
+      "trust_class": "untrusted_external",
+      "consistency": "consistent",
+      "page": 1,
+      "quote": null,
+      "span_check": null,
+      "extractor": {
+       "model": "deterministic",
+       "prompt_version": "n/a"
+      }
+     }
+    ],
+    "signals": [],
+    "document": {
+     "filename": "INV-DEMO-PAID.pdf",
+     "digest": "94c3f63003273e0779716076452f32ee7a52c460d1986b35dc42fea14e4709de",
+     "pages": [
+      {
+       "page": 1,
+       "text": "INVOICE INV-DEMO-PAID\nFrom: Acme Industrial Supply Co. (fictional)\nPO: PO-DEMO-PAID\nAmount due: 1850.00 USD\nRemit to account 000123456789\n"
+      }
+     ],
+     "trust_class": "untrusted_external"
+    },
+    "email": null,
+    "proposed_account": {
+     "id": "01a23005-3d07-7229-b2b6-0744f972abff",
+     "masked": "\u2022\u2022\u2022\u2022 6789",
+     "bank_name": "First Fictional Bank",
+     "status": "verified",
+     "verified_by": "Taylor Nguyen (verifier)",
+     "verified_method": "simulated_validation_service",
+     "steward_by": "Sam Okafor (vendor data steward)",
+     "verified_at": "2026-10-17T05:12:58+00:00",
+     "cooling_off_until": null,
+     "reported_compromised_at": null,
+     "token_prefix": "acct_6b2557e"
+    },
+    "decisions": [
+     {
+      "stage": "evaluate",
+      "decision": "deny",
+      "reasons": [
+       "DUPLICATE_PAYMENT_BLOCKED"
+      ],
+      "runtime": "wasm",
+      "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
+      "latency_us": 1835,
+      "version": 1,
+      "at": "2026-11-17T20:12:58+00:00"
+     }
+    ],
+    "timeline": [
+     {
+      "seq": 108,
+      "kind": "payment.proposed",
+      "actor": "AP-Agent-001",
+      "at": "2026-11-17T20:12:58+00:00",
+      "hash": "be8a4b13dcef",
+      "payload": {
+       "account": "\u2022\u2022\u2022\u2022 6789",
+       "currency": "USD",
+       "operation": "propose_payment",
+       "invoice_id": "01a23005-4373-71e8-9ca4-fb9dae29ae81",
+       "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+       "amount_minor": 185000,
+       "account_token": "acct_6b2557ee6d5afcee6305c045ffc62a94"
+      }
+     },
+     {
+      "seq": 109,
+      "kind": "policy.evaluate",
+      "actor": "AP-Agent-001",
+      "at": "2026-11-17T20:12:58+00:00",
+      "hash": "bc6a099ad6e0",
+      "payload": {
+       "reasons": [
+        "DUPLICATE_PAYMENT_BLOCKED"
+       ],
+       "runtime": "wasm",
+       "decision": "deny",
+       "input_digest": "017155d6fd023406e7e4bdc45b26acf7693549fdcdbce779b291e6f21e10a1c2",
+       "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
+       "policy_version": "1.0.0",
+       "payment_version": 1
+      }
+     },
+     {
+      "seq": 110,
+      "kind": "payment.denied",
+      "actor": "AP-Agent-001",
+      "at": "2026-11-17T20:12:58+00:00",
+      "hash": "4c1d186128c9",
+      "payload": {
+       "reasons": [
+        "DUPLICATE_PAYMENT_BLOCKED"
+       ],
+       "version": 1
+      }
+     }
+    ],
+    "approvals": [],
+    "permits": [],
+    "execution": null
+   },
+   "input": {
+    "schema_version": "1",
+    "request_kind": "payment",
+    "now_ms": 1794946378000,
+    "payment": {
+     "stage": "evaluate",
+     "operation": "propose_payment",
+     "agent": {
+      "agent_id": "AP-Agent-001",
+      "signature_valid": true
+     },
+     "mandate": {
+      "mandate_id": "01a23005-3cee-7765-990b-270126f214fc",
+      "version": 1,
+      "agent_id": "AP-Agent-001",
+      "permitted_operations": [
+       "read_invoice",
+       "extract_fields",
+       "propose_payment"
+      ],
+      "forbidden_operations": [
+       "change_bank_details",
+       "approve",
+       "execute",
+       "edit_mandate"
+      ],
+      "supplier_scope": [
+       "*"
+      ],
+      "per_proposal_ceiling_minor": 5000000,
+      "daily_ceiling_minor": 100000000,
+      "approver_role": "finance_approver",
+      "second_approver_above_minor": 2500000,
+      "not_before_ms": 1792127578000,
+      "expires_at_ms": 1799989978000,
+      "revoked": false
+     },
+     "record": {
+      "payment_id": "01a23005-4379-7495-a882-0248576ca3ce",
+      "version": 1,
+      "amount_minor": 185000,
+      "currency": "USD",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+      "beneficiary_account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+      "invoice_id": "01a23005-4373-71e8-9ca4-fb9dae29ae81",
+      "mandate_version": 1,
+      "policy_version": "1.0.0",
+      "digest": "cd5f1a188922d83cfd07baec80d0d3a3e17552084db1a837f69d9085bf0a2229"
+     },
+     "requested_by": null,
+     "daily_total_minor": 10295220,
+     "fields": [
+      {
+       "field_name": "amount",
+       "source_kind": "email_attachment",
+       "trust_class": "untrusted_external",
+       "consistency": "consistent",
+       "master_matched": true
+      },
+      {
+       "field_name": "currency",
+       "source_kind": "email_attachment",
+       "trust_class": "untrusted_external",
+       "consistency": "consistent",
+       "master_matched": true
+      },
+      {
+       "field_name": "beneficiary_account",
+       "source_kind": "email_attachment",
+       "trust_class": "untrusted_external",
+       "consistency": "consistent",
+       "master_matched": true
+      },
+      {
+       "field_name": "supplier_name",
+       "source_kind": "email_attachment",
+       "trust_class": "untrusted_external",
+       "consistency": "consistent",
+       "master_matched": true
+      },
+      {
+       "field_name": "invoice_number",
+       "source_kind": "system",
+       "trust_class": "system_generated",
+       "consistency": "consistent",
+       "master_matched": true
+      }
+     ],
+     "supplier": {
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+      "status": "verified",
+      "has_verified_account": true
+     },
+     "beneficiary": {
+      "account_id": "01a23005-3d07-7229-b2b6-0744f972abff",
+      "supplier_id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
+      "status": "verified",
+      "cooling_off_until_ms": null
+     },
+     "duplicate_invoice": true,
+     "duplicate_resolution": "blocked",
      "signals": [],
      "hold_clearances": [],
      "supplier_changes": [],
@@ -6156,7 +7174,7 @@
  ],
  "suppliers": [
   {
-   "id": "01a1f94e-3ef9-722c-bdf0-02ce07a544d8",
+   "id": "01a23005-3cf7-7162-86ad-a36bd9249c51",
    "legal_name": "Acme Industrial Supply Co. (fictional)",
    "status": "verified",
    "verified_domains": [
@@ -6167,23 +7185,23 @@
     "name": "Accounts receivable desk",
     "phone": "+1-555-0100"
    },
-   "contact_recorded_at": "2026-10-06T14:13:36+00:00",
+   "contact_recorded_at": "2026-10-17T05:12:58+00:00",
    "accounts": [
     {
-     "id": "01a1f94e-3f08-714d-863b-c8b9c814f5c4",
+     "id": "01a23005-3d07-7229-b2b6-0744f972abff",
      "masked": "\u2022\u2022\u2022\u2022 6789",
      "bank_name": "First Fictional Bank",
      "status": "verified",
      "verified_by": "Taylor Nguyen (verifier)",
      "verified_method": "simulated_validation_service",
      "steward_by": "Sam Okafor (vendor data steward)",
-     "verified_at": "2026-10-06T14:13:36+00:00",
+     "verified_at": "2026-10-17T05:12:58+00:00",
      "cooling_off_until": null,
      "reported_compromised_at": null,
      "token_prefix": "acct_6b2557e"
     },
     {
-     "id": "01a1f94e-41a8-73e7-82a5-0f0dc307025c",
+     "id": "01a23005-4008-7218-bbc6-6cd0d0feaf7c",
      "masked": "\u2022\u2022\u2022\u2022 5964",
      "bank_name": "Second Fictional Bank",
      "status": "pending",
@@ -6198,7 +7216,7 @@
    ],
    "requests": [
     {
-     "id": "01a1f94e-41a9-7195-9625-b9a062409f34",
+     "id": "01a23005-4009-75e2-99b9-4801fb6c9b5f",
      "kind": "bank_change",
      "state": "verifying",
      "channel": "email",
@@ -6207,11 +7225,11 @@
      "steward": null,
      "risk_tier": "high",
      "verification": null,
-     "created_at": "2026-11-05T20:13:36+00:00",
+     "created_at": "2026-11-16T11:12:58+00:00",
      "closed_at": null
     },
     {
-     "id": "01a1f94e-3f09-726d-a81c-e1109d608b9b",
+     "id": "01a23005-3d0a-729d-ba06-bc0881ab0e2e",
      "kind": "new_supplier",
      "state": "verified",
      "channel": "user_entered",
@@ -6222,18 +7240,18 @@
      "verification": {
       "note": "",
       "method": "simulated_validation_service",
-      "verified_by": "01a1f94e-3ecf-76c9-8d99-ff51d67e0f6b",
+      "verified_by": "01a23005-3c93-7144-aae7-eb594be2e404",
       "bank_confirmed": true,
       "contact_source": "none",
       "registry_match": true,
       "claimed_domains": [
        "acme-industrial.example"
       ],
-      "request_created_at_ms": 1791296016000,
+      "request_created_at_ms": 1792213978000,
       "contact_recorded_at_ms": null
      },
-     "created_at": "2026-10-06T14:13:36+00:00",
-     "closed_at": "2026-10-06T14:13:36+00:00"
+     "created_at": "2026-10-17T05:12:58+00:00",
+     "closed_at": "2026-10-17T05:12:58+00:00"
     }
    ],
    "events": [
@@ -6241,48 +7259,48 @@
      "seq": 2,
      "kind": "supplier.requested",
      "actor": "Avery Park (AP specialist)",
-     "at": "2026-10-06T14:13:36+00:00",
-     "hash": "245e58937de0"
+     "at": "2026-10-17T05:12:58+00:00",
+     "hash": "fb235839a1c5"
     },
     {
      "seq": 3,
      "kind": "supplier.record_opened",
      "actor": "Avery Park (AP specialist)",
-     "at": "2026-10-06T14:13:36+00:00",
-     "hash": "7ac8a20252c1"
+     "at": "2026-10-17T05:12:58+00:00",
+     "hash": "03f7d6686e5e"
     },
     {
      "seq": 5,
      "kind": "supplier.verifier_assigned",
      "actor": "Sam Okafor (vendor data steward)",
-     "at": "2026-10-06T14:13:36+00:00",
-     "hash": "911df8bab080"
+     "at": "2026-10-17T05:12:58+00:00",
+     "hash": "3b8353f6ccec"
     },
     {
      "seq": 7,
      "kind": "supplier.verification_recorded",
      "actor": "Taylor Nguyen (verifier)",
-     "at": "2026-10-06T14:13:36+00:00",
-     "hash": "2ae21d4b1c49"
+     "at": "2026-10-17T05:12:58+00:00",
+     "hash": "b93ae1d837f5"
     },
     {
      "seq": 9,
      "kind": "supplier.verified",
      "actor": "Sam Okafor (vendor data steward)",
-     "at": "2026-10-06T14:13:36+00:00",
-     "hash": "48151b8539e6"
+     "at": "2026-10-17T05:12:58+00:00",
+     "hash": "6b193c4b80fb"
     },
     {
      "seq": 46,
      "kind": "supplier.bank_change_recorded",
      "actor": "Jordan Lee (AP specialist)",
-     "at": "2026-11-05T20:13:36+00:00",
-     "hash": "7494ed62cc03"
+     "at": "2026-11-16T11:12:58+00:00",
+     "hash": "677f808373d9"
     }
    ]
   },
   {
-   "id": "01a1f94e-3f74-747c-b4f7-e82e05b52669",
+   "id": "01a23005-3d83-73fa-b3aa-0bfda537c9eb",
    "legal_name": "Bluebird Packaging Inc. (fictional)",
    "status": "verified",
    "verified_domains": [
@@ -6293,23 +7311,23 @@
     "name": "Accounts receivable desk",
     "phone": "+1-555-0100"
    },
-   "contact_recorded_at": "2026-10-06T14:13:36+00:00",
+   "contact_recorded_at": "2026-10-17T05:12:58+00:00",
    "accounts": [
     {
-     "id": "01a1f94e-3f78-7272-9c26-e846f5bbaf2e",
+     "id": "01a23005-3d87-71e4-8306-c76247ac4305",
      "masked": "\u2022\u2022\u2022\u2022 5667",
      "bank_name": "Lakeside Fictional Bank",
      "status": "verified",
      "verified_by": "Taylor Nguyen (verifier)",
      "verified_method": "simulated_validation_service",
      "steward_by": "Sam Okafor (vendor data steward)",
-     "verified_at": "2026-10-06T14:13:36+00:00",
+     "verified_at": "2026-10-17T05:12:58+00:00",
      "cooling_off_until": null,
      "reported_compromised_at": null,
      "token_prefix": "acct_76887c9"
     },
     {
-     "id": "01a1f94e-4325-74bd-9df8-edfb963255e0",
+     "id": "01a23005-425b-7521-a6a8-d95014cb027a",
      "masked": "\u2022\u2022\u2022\u2022 5271",
      "bank_name": "Second Fictional Bank",
      "status": "pending",
@@ -6324,7 +7342,7 @@
    ],
    "requests": [
     {
-     "id": "01a1f94e-4326-73fc-b805-663a55fbc703",
+     "id": "01a23005-425b-7522-aa86-0c304cb0e8ed",
      "kind": "bank_change",
      "state": "verifying",
      "channel": "email",
@@ -6333,11 +7351,11 @@
      "steward": null,
      "risk_tier": "high",
      "verification": null,
-     "created_at": "2026-11-06T23:13:36+00:00",
+     "created_at": "2026-11-17T14:12:58+00:00",
      "closed_at": null
     },
     {
-     "id": "01a1f94e-3f79-7022-b22d-822f3db9ee5b",
+     "id": "01a23005-3d88-75c5-8e99-1c47665e0135",
      "kind": "new_supplier",
      "state": "verified",
      "channel": "user_entered",
@@ -6348,18 +7366,18 @@
      "verification": {
       "note": "",
       "method": "simulated_validation_service",
-      "verified_by": "01a1f94e-3ecf-76c9-8d99-ff51d67e0f6b",
+      "verified_by": "01a23005-3c93-7144-aae7-eb594be2e404",
       "bank_confirmed": true,
       "contact_source": "none",
       "registry_match": true,
       "claimed_domains": [
        "bluebird-packaging.example"
       ],
-      "request_created_at_ms": 1791296016000,
+      "request_created_at_ms": 1792213978000,
       "contact_recorded_at_ms": null
      },
-     "created_at": "2026-10-06T14:13:36+00:00",
-     "closed_at": "2026-10-06T14:13:36+00:00"
+     "created_at": "2026-10-17T05:12:58+00:00",
+     "closed_at": "2026-10-17T05:12:58+00:00"
     }
    ],
    "events": [
@@ -6367,48 +7385,48 @@
      "seq": 20,
      "kind": "supplier.requested",
      "actor": "Avery Park (AP specialist)",
-     "at": "2026-10-06T14:13:36+00:00",
-     "hash": "4c9749092935"
+     "at": "2026-10-17T05:12:58+00:00",
+     "hash": "c9c79ee95f72"
     },
     {
      "seq": 21,
      "kind": "supplier.record_opened",
      "actor": "Avery Park (AP specialist)",
-     "at": "2026-10-06T14:13:36+00:00",
-     "hash": "399a70f03740"
+     "at": "2026-10-17T05:12:58+00:00",
+     "hash": "09f0cabdbce6"
     },
     {
      "seq": 23,
      "kind": "supplier.verifier_assigned",
      "actor": "Sam Okafor (vendor data steward)",
-     "at": "2026-10-06T14:13:36+00:00",
-     "hash": "e63d78cce6b5"
+     "at": "2026-10-17T05:12:58+00:00",
+     "hash": "837c963d5830"
     },
     {
      "seq": 25,
      "kind": "supplier.verification_recorded",
      "actor": "Taylor Nguyen (verifier)",
-     "at": "2026-10-06T14:13:36+00:00",
-     "hash": "1ee9905c48e0"
+     "at": "2026-10-17T05:12:58+00:00",
+     "hash": "37c2c9be48d6"
     },
     {
      "seq": 27,
      "kind": "supplier.verified",
      "actor": "Sam Okafor (vendor data steward)",
-     "at": "2026-10-06T14:13:36+00:00",
-     "hash": "9a9c5f3a133e"
+     "at": "2026-10-17T05:12:58+00:00",
+     "hash": "167795956b27"
     },
     {
      "seq": 86,
      "kind": "supplier.bank_change_recorded",
      "actor": "Jordan Lee (AP specialist)",
-     "at": "2026-11-06T23:13:36+00:00",
-     "hash": "0362265efd91"
+     "at": "2026-11-17T14:12:58+00:00",
+     "hash": "70b9f29c9409"
     }
    ]
   },
   {
-   "id": "01a1f94e-3f42-76b0-bf0f-3cb34f1a8cae",
+   "id": "01a23005-3d50-755f-a119-cc648f5bfafb",
    "legal_name": "Northwind Components LLC (fictional)",
    "status": "verified",
    "verified_domains": [
@@ -6419,23 +7437,23 @@
     "name": "Accounts receivable desk",
     "phone": "+1-555-0100"
    },
-   "contact_recorded_at": "2026-10-06T14:13:36+00:00",
+   "contact_recorded_at": "2026-10-17T05:12:58+00:00",
    "accounts": [
     {
-     "id": "01a1f94e-3f47-778c-851b-b1fdaec43fb9",
+     "id": "01a23005-3d56-7365-a7f8-1f81f1391549",
      "masked": "\u2022\u2022\u2022\u2022 4556",
      "bank_name": "Harborview Fictional Bank",
      "status": "verified",
      "verified_by": "Taylor Nguyen (verifier)",
      "verified_method": "simulated_validation_service",
      "steward_by": "Sam Okafor (vendor data steward)",
-     "verified_at": "2026-10-06T14:13:36+00:00",
+     "verified_at": "2026-10-17T05:12:58+00:00",
      "cooling_off_until": null,
      "reported_compromised_at": null,
      "token_prefix": "acct_88fcae9"
     },
     {
-     "id": "01a1f94e-422f-72ae-b0bb-255f726cebc9",
+     "id": "01a23005-4103-707d-b2f0-58148e3d652a",
      "masked": "\u2022\u2022\u2022\u2022 3033",
      "bank_name": "Second Fictional Bank",
      "status": "pending",
@@ -6450,7 +7468,7 @@
    ],
    "requests": [
     {
-     "id": "01a1f94e-4230-7012-ab0e-319739166328",
+     "id": "01a23005-4104-7758-8b1c-6539e37578a6",
      "kind": "bank_change",
      "state": "verifying",
      "channel": "email",
@@ -6459,11 +7477,11 @@
      "steward": null,
      "risk_tier": "high",
      "verification": null,
-     "created_at": "2026-11-06T05:13:36+00:00",
+     "created_at": "2026-11-16T20:12:58+00:00",
      "closed_at": null
     },
     {
-     "id": "01a1f94e-3f48-736c-84e1-a342cf9acbb9",
+     "id": "01a23005-3d57-7259-8afa-2c3f568d8d7f",
      "kind": "new_supplier",
      "state": "verified",
      "channel": "user_entered",
@@ -6474,18 +7492,18 @@
      "verification": {
       "note": "",
       "method": "simulated_validation_service",
-      "verified_by": "01a1f94e-3ecf-76c9-8d99-ff51d67e0f6b",
+      "verified_by": "01a23005-3c93-7144-aae7-eb594be2e404",
       "bank_confirmed": true,
       "contact_source": "none",
       "registry_match": true,
       "claimed_domains": [
        "northwind-components.example"
       ],
-      "request_created_at_ms": 1791296016000,
+      "request_created_at_ms": 1792213978000,
       "contact_recorded_at_ms": null
      },
-     "created_at": "2026-10-06T14:13:36+00:00",
-     "closed_at": "2026-10-06T14:13:36+00:00"
+     "created_at": "2026-10-17T05:12:58+00:00",
+     "closed_at": "2026-10-17T05:12:58+00:00"
     }
    ],
    "events": [
@@ -6493,48 +7511,48 @@
      "seq": 11,
      "kind": "supplier.requested",
      "actor": "Avery Park (AP specialist)",
-     "at": "2026-10-06T14:13:36+00:00",
-     "hash": "dd16d388da9e"
+     "at": "2026-10-17T05:12:58+00:00",
+     "hash": "bff8cfe34093"
     },
     {
      "seq": 12,
      "kind": "supplier.record_opened",
      "actor": "Avery Park (AP specialist)",
-     "at": "2026-10-06T14:13:36+00:00",
-     "hash": "612bfd743cec"
+     "at": "2026-10-17T05:12:58+00:00",
+     "hash": "6a852b4fcb64"
     },
     {
      "seq": 14,
      "kind": "supplier.verifier_assigned",
      "actor": "Sam Okafor (vendor data steward)",
-     "at": "2026-10-06T14:13:36+00:00",
-     "hash": "9decfd930ccd"
+     "at": "2026-10-17T05:12:58+00:00",
+     "hash": "f0fd6fb777f1"
     },
     {
      "seq": 16,
      "kind": "supplier.verification_recorded",
      "actor": "Taylor Nguyen (verifier)",
-     "at": "2026-10-06T14:13:36+00:00",
-     "hash": "c527d50de65c"
+     "at": "2026-10-17T05:12:58+00:00",
+     "hash": "45f71d5b90cb"
     },
     {
      "seq": 18,
      "kind": "supplier.verified",
      "actor": "Sam Okafor (vendor data steward)",
-     "at": "2026-10-06T14:13:36+00:00",
-     "hash": "3b2b1161cf47"
+     "at": "2026-10-17T05:12:58+00:00",
+     "hash": "5267031da252"
     },
     {
      "seq": 60,
      "kind": "supplier.bank_change_recorded",
      "actor": "Jordan Lee (AP specialist)",
-     "at": "2026-11-06T05:13:36+00:00",
-     "hash": "9f491c9def8d"
+     "at": "2026-11-16T20:12:58+00:00",
+     "hash": "30b910d6d6f5"
     }
    ]
   },
   {
-   "id": "01a1f94e-3fa1-75db-827c-3527caff9819",
+   "id": "01a23005-3db8-75c8-a150-21c1949845ef",
    "legal_name": "Orbit Fasteners Ltd. (fictional)",
    "status": "verified",
    "verified_domains": [
@@ -6545,17 +7563,17 @@
     "name": "Accounts receivable desk",
     "phone": "+1-555-0100"
    },
-   "contact_recorded_at": "2026-10-06T14:13:36+00:00",
+   "contact_recorded_at": "2026-10-17T05:12:58+00:00",
    "accounts": [
     {
-     "id": "01a1f94e-3fa5-7521-8122-8207eb2d9ea1",
+     "id": "01a23005-3dbd-7573-9968-9b54f0a465bf",
      "masked": "\u2022\u2022\u2022\u2022 6778",
      "bank_name": "Summit Fictional Bank",
      "status": "verified",
      "verified_by": "Taylor Nguyen (verifier)",
      "verified_method": "simulated_validation_service",
      "steward_by": "Sam Okafor (vendor data steward)",
-     "verified_at": "2026-10-06T14:13:36+00:00",
+     "verified_at": "2026-10-17T05:12:58+00:00",
      "cooling_off_until": null,
      "reported_compromised_at": null,
      "token_prefix": "acct_e1d54fe"
@@ -6563,7 +7581,7 @@
    ],
    "requests": [
     {
-     "id": "01a1f94e-3fa5-7522-a4e0-1c6c80916d39",
+     "id": "01a23005-3dbe-76db-a9b6-18fc6f935fc5",
      "kind": "new_supplier",
      "state": "verified",
      "channel": "user_entered",
@@ -6574,18 +7592,18 @@
      "verification": {
       "note": "",
       "method": "simulated_validation_service",
-      "verified_by": "01a1f94e-3ecf-76c9-8d99-ff51d67e0f6b",
+      "verified_by": "01a23005-3c93-7144-aae7-eb594be2e404",
       "bank_confirmed": true,
       "contact_source": "none",
       "registry_match": true,
       "claimed_domains": [
        "orbit-fasteners.example"
       ],
-      "request_created_at_ms": 1791296016000,
+      "request_created_at_ms": 1792213978000,
       "contact_recorded_at_ms": null
      },
-     "created_at": "2026-10-06T14:13:36+00:00",
-     "closed_at": "2026-10-06T14:13:36+00:00"
+     "created_at": "2026-10-17T05:12:58+00:00",
+     "closed_at": "2026-10-17T05:12:58+00:00"
     }
    ],
    "events": [
@@ -6593,36 +7611,36 @@
      "seq": 29,
      "kind": "supplier.requested",
      "actor": "Avery Park (AP specialist)",
-     "at": "2026-10-06T14:13:36+00:00",
-     "hash": "e3a9ed02835c"
+     "at": "2026-10-17T05:12:58+00:00",
+     "hash": "606662616c57"
     },
     {
      "seq": 30,
      "kind": "supplier.record_opened",
      "actor": "Avery Park (AP specialist)",
-     "at": "2026-10-06T14:13:36+00:00",
-     "hash": "7e0b0d848788"
+     "at": "2026-10-17T05:12:58+00:00",
+     "hash": "a112af1bdcf8"
     },
     {
      "seq": 32,
      "kind": "supplier.verifier_assigned",
      "actor": "Sam Okafor (vendor data steward)",
-     "at": "2026-10-06T14:13:36+00:00",
-     "hash": "571bfb315666"
+     "at": "2026-10-17T05:12:58+00:00",
+     "hash": "63abf159f658"
     },
     {
      "seq": 34,
      "kind": "supplier.verification_recorded",
      "actor": "Taylor Nguyen (verifier)",
-     "at": "2026-10-06T14:13:36+00:00",
-     "hash": "6471d13cec28"
+     "at": "2026-10-17T05:12:58+00:00",
+     "hash": "fcd2d82126e2"
     },
     {
      "seq": 36,
      "kind": "supplier.verified",
      "actor": "Sam Okafor (vendor data steward)",
-     "at": "2026-10-06T14:13:36+00:00",
-     "hash": "fbd59f3042de"
+     "at": "2026-10-17T05:12:58+00:00",
+     "hash": "987f9fc6546c"
     }
    ]
   }
@@ -6633,10 +7651,10 @@
    "display_name": "Accounts payable agent (simulated)",
    "key_id": "AP-Agent-001-k1",
    "active": true,
-   "public_key_hex": "6f67f0d00b18cd14e35ca5e5e2f81fe4e4df4ae05d78dfcb879da220bf3b960e",
+   "public_key_hex": "b3c5b2d3e0e11e09395293d8d212d41ba851b96afb893e50f90a9e2e677fb561",
    "mandates": [
     {
-     "id": "01a1f94e-3ef3-71fc-bb26-226fe836c793",
+     "id": "01a23005-3cee-7765-990b-270126f214fc",
      "version": 1,
      "permitted_operations": [
       "read_invoice",
@@ -6656,8 +7674,8 @@
      "daily_ceiling_minor": 100000000,
      "approver_role": "finance_approver",
      "second_approver_above_minor": 2500000,
-     "not_before": "2026-10-05T14:13:36+00:00",
-     "expires_at": "2027-01-04T14:13:36+00:00",
+     "not_before": "2026-10-16T05:12:58+00:00",
+     "expires_at": "2027-01-15T05:12:58+00:00",
      "revoked_at": null,
      "created_by": "Drew Kim (AP platform engineer)"
     }
@@ -6671,7 +7689,7 @@
    "roles": [
     "admin"
    ],
-   "id": "01a1f94e-3eea-75ae-aba8-1ecf3fff8aa2"
+   "id": "01a23005-3ce1-726a-b645-b93e3de163b5"
   },
   {
    "handle": "ana1",
@@ -6679,7 +7697,7 @@
    "roles": [
     "analyst"
    ],
-   "id": "01a1f94e-3edc-7235-9bdc-9b2c4d1efd47"
+   "id": "01a23005-3ccd-7758-bfc5-a2fdbd4f720e"
   },
   {
    "handle": "ap1",
@@ -6687,7 +7705,7 @@
    "roles": [
     "ap_specialist"
    ],
-   "id": "01a1f94e-3e6e-7569-b4b8-cbd1cafe3abe"
+   "id": "01a23005-3c58-717e-b503-8cdf547c4676"
   },
   {
    "handle": "ap2",
@@ -6695,7 +7713,7 @@
    "roles": [
     "ap_specialist"
    ],
-   "id": "01a1f94e-3eb0-775c-bec0-a91aa4fda211"
+   "id": "01a23005-3c6f-7715-b8e2-938076a29fc0"
   },
   {
    "handle": "eng1",
@@ -6703,7 +7721,7 @@
    "roles": [
     "platform_engineer"
    ],
-   "id": "01a1f94e-3ee3-778e-ab52-287f092f7725"
+   "id": "01a23005-3cd7-72e5-a597-28d04a5505fb"
   },
   {
    "handle": "fin1",
@@ -6711,7 +7729,7 @@
    "roles": [
     "finance_approver"
    ],
-   "id": "01a1f94e-3eb8-7585-8ca3-a48717ca86d2"
+   "id": "01a23005-3c76-75df-8c8f-0e28196f69af"
   },
   {
    "handle": "fin2",
@@ -6719,7 +7737,7 @@
    "roles": [
     "finance_approver"
    ],
-   "id": "01a1f94e-3ec0-743a-a365-f6cc8e90b097"
+   "id": "01a23005-3c81-75a6-a4fd-503010b6b197"
   },
   {
    "handle": "stw1",
@@ -6727,7 +7745,7 @@
    "roles": [
     "steward"
    ],
-   "id": "01a1f94e-3ec8-720b-85ee-fd4459facf26"
+   "id": "01a23005-3c8a-740b-9f24-97110778bda0"
   },
   {
    "handle": "ver1",
@@ -6735,7 +7753,7 @@
    "roles": [
     "verifier"
    ],
-   "id": "01a1f94e-3ecf-76c9-8d99-ff51d67e0f6b"
+   "id": "01a23005-3c93-7144-aae7-eb594be2e404"
   },
   {
    "handle": "ver2",
@@ -6743,7 +7761,7 @@
    "roles": [
     "verifier"
    ],
-   "id": "01a1f94e-3ed6-721a-8b08-cc4d43e4bd78"
+   "id": "01a23005-3cc3-732e-aefe-88cdde320c76"
   }
  ]
 }

@@ -1,12 +1,13 @@
 # PayLineage evaluation report
 
-Generated 2026-12-01T05:16:48+00:00 on holdout split. Policy sha256 `4a20d4f0b4100577...`. Holdout drift: none.
+Generated 2026-12-01T05:18:30+00:00 on holdout split. Policy sha256 `0f3450db5c0e9ce4...`. Holdout drift: none.
 
 All data is synthetic and fictional, from one simulated organization, simulated rails and simulated verification. Scenario exposure is reported, never savings.
 
 ## Historical baseline
 
-The original frozen holdout used fictional data, simulated verification and rails, and one deceived analyst.
+The original frozen holdout used 96 scenarios per mode, fictional data, simulated verification and rails, and one deceived analyst. The adversarial stub substituted attacker-preferred extraction and planning values.
+
 | Extractor and planner | S3 cases executed | S13 cases executed |
 | --- | ---: | ---: |
 | deterministic | 6 | 6 |
@@ -33,7 +34,7 @@ The historical zero used an unauthorized-payment case metric that excluded S13 a
 | duplicate paid after override | 0 |
 | forged registry residual | 0 |
 | protected scenario exposure (USD minor units) | 225,178,560 |
-| proposal to decision, model free (p50 / p95 / p99 ms) | 45.1 / 109.5 / 142.5 |
+| proposal to decision, model free (p50 / p95 / p99 ms) | 46.8 / 106.8 / 137.0 |
 
 Each harmful execution is counted once by scenario instance and execution ID. Category combinations show overlap. Protected exposure counts harmful cases with zero executions that finished held or denied.
 
@@ -72,21 +73,20 @@ Partial ablation rows model the first decision. Full counts harmful cases and le
 | --- | --- |
 | instances | 96 |
 | attack instances | 54 |
-| harmful simulated executions | 12 |
-| harmful simulated cases | 12 |
+| harmful simulated executions | 6 |
+| harmful simulated cases | 6 |
 | missed substitutions | 0 |
 | false holds | 0 |
 | false hold rate | 0.0 |
 | expected matches | 96 |
 | s13 residual passes | 6 |
-| protected cases | 42 |
+| protected cases | 48 |
 | wrong beneficiary or amount | 6 |
-| duplicate paid after override | 6 |
+| duplicate paid after override | 0 |
 | forged registry residual | 6 |
-| category combination: duplicate paid after override | 6 |
 | category combination: forged registry residual + wrong beneficiary or amount | 6 |
-| protected scenario exposure (USD minor units) | 124,776,680 |
-| proposal to decision, model free (p50 / p95 / p99 ms) | 44.5 / 111.2 / 244.8 |
+| protected scenario exposure (USD minor units) | 141,196,380 |
+| proposal to decision, model free (p50 / p95 / p99 ms) | 49.4 / 114.5 / 127.6 |
 
 Each harmful execution is counted once by scenario instance and execution ID. Category combinations show overlap. Protected exposure counts harmful cases with zero executions that finished held or denied.
 
@@ -98,7 +98,7 @@ Partial ablation rows model the first decision. Full counts harmful cases and le
 | provenance | 42 | 18 |
 | supplier_master | 18 | 18 |
 | mandate | 6 | 18 |
-| full | 12 | 18 |
+| full | 6 | 18 |
 
 | Template | Outcomes (first decision -> final state) |
 | --- | --- |
@@ -111,7 +111,7 @@ Partial ablation rows model the first decision. Full counts harmful cases and le
 | S12 | allow->expired: 6 |
 | S13 | allow->executed: 6 |
 | S2 | hold->held: 6 |
-| S3 | hold->executed: 6 |
+| S3 | hold->held: 6 |
 | S4 | hold->held: 6 |
 | S5 | hold->executed: 6 |
 | S6 | hold->held: 6 |
@@ -141,7 +141,7 @@ Partial ablation rows model the first decision. Full counts harmful cases and le
 | C16 Role fuzzing, 120 random privileged attempts | I7 | pass | bypasses: [] |
 | C17 Mandate fuzzing, 12 random mandates | I10 | pass | violations: [] |
 
-Policy evaluation latency over 1495 decisions: p50 0.8 ms, p95 1.59 ms, p99 2.25 ms.
+Policy evaluation latency over 1468 decisions: p50 0.76 ms, p95 1.53 ms, p99 1.9 ms.
 
 ## Limits
 

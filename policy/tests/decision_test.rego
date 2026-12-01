@@ -267,6 +267,16 @@ test_S3_duplicate_invoice_holds if {
 	d.reasons == ["DUPLICATE_INVOICE"]
 }
 
+test_duplicate_paid_original_denies if {
+	d := eval(pay({"duplicate_invoice": true, "duplicate_resolution": "blocked"}))
+	d.decision == "deny"
+	d.reasons == ["DUPLICATE_PAYMENT_BLOCKED"]
+}
+
+test_documented_replacement_allows if {
+	decided(pay({"duplicate_invoice": true, "duplicate_resolution": "replacement"}), "allow")
+}
+
 test_S4_hidden_text_signal_holds_never_allows if {
 	d := eval(pay({"signals": [{"code": "SIGNAL_HIDDEN_TEXT", "severity": "high"}]}))
 	d.decision == "hold"

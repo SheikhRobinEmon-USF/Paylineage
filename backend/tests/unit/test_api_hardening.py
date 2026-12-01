@@ -135,10 +135,13 @@ def test_inbound_email_requires_token_outside_dev(world: World, monkeypatch: pyt
 # ---- production settings ----
 
 
-def test_prod_refuses_dev_secrets() -> None:
+def test_prod_refuses_dev_secrets(monkeypatch: pytest.MonkeyPatch) -> None:
+    for key in ("SESSION_SECRET", "VAULT_PEPPER", "EXECUTOR_TOKEN"):
+        monkeypatch.delenv(key, raising=False)
     with pytest.raises(ValidationError, match="SESSION_SECRET"):
-        Settings(paylineage_env="prod")
+        Settings(paylineage_env="prod", _env_file=None)
     ok = Settings(
+        _env_file=None,
         paylineage_env="prod",
         session_secret=SecretStr("s" * 32),
         vault_pepper=SecretStr("p" * 32),

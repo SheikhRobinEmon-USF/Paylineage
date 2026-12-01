@@ -46,6 +46,7 @@ from paylineage.domain.enums import (
     SupplierStatus,
     trust_for,
 )
+from paylineage.payments.duplicates import policy_status
 from paylineage.payments.record import compute_digest
 
 Stage = Literal["evaluate", "permit", "execute"]
@@ -288,6 +289,7 @@ def build_payment_input(
         if extra_approval is not None:
             approvals.append(extra_approval)
 
+    duplicate_resolution, reviewers = policy_status(session, p, inv)
     digest_now = compute_digest(p)
     policy_input: dict[str, Any] = {
         "schema_version": "1",
@@ -329,10 +331,16 @@ def build_payment_input(
                 "cooling_off_until_ms": to_ms(acct.cooling_off_until) if acct.cooling_off_until else None,
             },
             "duplicate_invoice": inv.duplicate_of is not None,
+            "duplicate_resolution": duplicate_resolution,
             "signals": [{"code": s.code, "severity": s.severity} for s in signals][:64],
-            "hold_clearances": [
-                {"code": c.code, "cleared_by": c.cleared_by, "at_ms": to_ms(c.created_at)} for c in clearances
-            ][:32],
+            "hold_clearances": (
+                reviewers
+                + [
+                    {"code": c.code, "cleared_by": c.cleared_by, "at_ms": to_ms(c.created_at)}
+                    for c in clearances
+                    if c.code != "DUPLICATE_INVOICE"
+                ]
+            )[:32],
             "supplier_changes": supplier_changes or [],
             "approvals": approvals[:8],
             "permit": None

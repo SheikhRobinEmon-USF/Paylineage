@@ -446,6 +446,9 @@
             }
           ]
         },
+        "duplicate_resolution": {
+          "enum": [null, "blocked", "replacement"]
+        },
         "duplicate_invoice": {
           "type": "boolean"
         },

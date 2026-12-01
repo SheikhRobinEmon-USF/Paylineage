@@ -54,4 +54,8 @@ As frozen in v3.1 (ADR-008): batch approval, counter-sign compatibility, advance
 
 ## Success metrics
 
-Zero unauthorized simulated payments on holdout with the adversarial stub. False holds on legitimate payments under 5%. Zero approval bypasses and zero double executions in Track C. Analyst minutes per case reported, not claimed.
+Zero harmful simulated executions on holdout with the adversarial stub. Zero duplicate executions after a single deceived analyst in both modes. False holds on legitimate payments under 5%. Zero approval bypasses and zero double executions in Track C. Analyst minutes per case require a user study. [Per-mode results and limitations](../eval/results/report.md)
+
+## Duplicate invoices
+
+An analyst can compare a flagged invoice with its prior record and see the local payment disposition. The analyst and a steward independently submit a disposition against the same payment version and evidence. A paid exact duplicate is blocked. A documented replacement can enter approval after both agree. Missing or stale evidence, disagreement, and role failures keep the hold active. Revalidate at approval, permit and execution, and record both decisions in the audit chain.

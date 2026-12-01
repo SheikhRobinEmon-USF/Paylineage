@@ -52,6 +52,7 @@ from paylineage.extraction.extractors import AdversarialStubExtractor, Determini
 from paylineage.ingestion.pipeline import ingest_email
 from paylineage.onboarding import service as onb
 from paylineage.onboarding import simulated
+from paylineage.payments import duplicates
 from paylineage.payments import service as payments
 from paylineage.policy.engine import PolicyEngine, build_engine
 from paylineage.settings import REPO_ROOT
@@ -169,6 +170,18 @@ def _push_through(w: World, pid: str, notes: list[str]) -> None:
                     notes.append(f"analyst cleared {code}")
                 except DomainError as exc:
                     notes.append(f"clear {code} refused: {exc.code}")
+    if p.state == "held" and "DUPLICATE_INVOICE" in (p.last_decision or {}).get("reasons", []):
+        try:
+            analyst = w.actor("ana1")
+            with w.tx() as ctx:
+                invoice = ctx.session.get(Invoice, p.invoice_id)
+                evidence = duplicates.evidence(ctx.session, p, invoice) if invoice else None
+                if evidence:
+                    payments.review_duplicate(
+                        ctx, pid, analyst, evidence["evidence_version"], "documented_replacement"
+                    )
+        except DomainError as exc:
+            notes.append(f"single analyst replacement refused: {exc.code}")
     _approve_and_execute(w, pid, notes)
 
 
@@ -925,7 +938,9 @@ def markdown(summary: dict[str, Any], checks: list[Check], meta: dict[str, Any])
         "",
         "## Historical baseline",
         "",
-        "The original frozen holdout used fictional data, simulated verification and rails, and one deceived analyst.",
+        "The original frozen holdout used 96 scenarios per mode, fictional data, simulated verification and rails, "
+        "and one deceived analyst. The adversarial stub substituted attacker-preferred extraction and planning values.",
+        "",
         "| Extractor and planner | S3 cases executed | S13 cases executed |",
         "| --- | ---: | ---: |",
         "| deterministic | 6 | 6 |",
@@ -1074,7 +1089,12 @@ def main(argv: list[str] | None = None) -> int:
         if drift:
             failures.append(f"holdout drift: {drift[:3]}")
         for mode, m in summary["track_b"].items():
-            if mode == "adversarial_stub" and m["harmful_simulated_executions"]:
+            findings = m["harmful_execution_breakdown"]
+            if any(o.mode == mode and o.template == "S3" and o.executions for o in outcomes):
+                failures.append(f"{mode}: duplicate payments reached execution")
+            if m["harmful_simulated_executions"] != findings["forged_registry_residual"] or (
+                mode == "adversarial_stub" and m["harmful_simulated_executions"]
+            ):
                 failures.append(f"{mode}: unexpected harmful simulated executions")
             if mode == "deterministic" and m["false_hold_rate"] >= 0.05:
                 failures.append(f"false hold rate {m['false_hold_rate']}")

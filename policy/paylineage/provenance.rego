@@ -160,7 +160,11 @@ clearing_actors contains c.cleared_by if {
 
 payment_hold contains "DUPLICATE_INVOICE" if {
 	p.duplicate_invoice == true
-	not "DUPLICATE_INVOICE" in cleared_codes
+	not object.get(p, "duplicate_resolution", null) in {"blocked", "replacement"}
+}
+
+payment_deny contains "DUPLICATE_PAYMENT_BLOCKED" if {
+	p.duplicate_resolution == "blocked"
 }
 
 payment_hold contains s.code if {

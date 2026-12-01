@@ -16,13 +16,23 @@ from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from paylineage.audit.chain import append
-from paylineage.db.models import HoldClearance, Invoice, Payment, Signal, Supplier, SupplierBankAccount
+from paylineage.db.models import (
+    DuplicateReview,
+    HoldClearance,
+    Invoice,
+    Payment,
+    Signal,
+    Supplier,
+    SupplierBankAccount,
+    User,
+)
 from paylineage.db.vault import account_token, mask_account
 from paylineage.domain.context import Actor, ConflictError, Ctx, ForbiddenError, NotFoundError
 from paylineage.domain.enums import PaymentState
 from paylineage.domain.ids import new_id
 from paylineage.domain.reason_codes import code_class
 from paylineage.onboarding.service import supplier_changes_for
+from paylineage.payments import duplicates
 from paylineage.payments.machine import IllegalPaymentTransitionError, PayEvent, next_state
 from paylineage.payments.record import compute_digest
 from paylineage.policy.engine import PolicyDecision, configured_policy_version
@@ -63,6 +73,10 @@ def _move(p: Payment, event: PayEvent) -> None:
 
 
 def lock_payment(ctx: Ctx, payment_id: str) -> Payment:
+    invoice_id = ctx.session.scalar(select(Payment.invoice_id).where(Payment.id == payment_id))
+    if invoice_id is None:
+        raise NotFoundError("NOT_FOUND", "payment not found")
+    duplicates.lock_obligation(ctx.session, invoice_id)
     p = ctx.session.execute(
         select(Payment).where(Payment.id == payment_id).with_for_update()
     ).scalar_one_or_none()
@@ -132,6 +146,7 @@ def propose(ctx: Ctx, agent: Actor, prop: Proposal, *, signature_valid: bool) ->
     inv = ctx.session.get(Invoice, prop.invoice_id)
     if inv is None:
         raise NotFoundError("NOT_FOUND", "invoice not found")
+    duplicates.lock_obligation(ctx.session, inv.id)
     now = ctx.now()
     token = account_token(prop.beneficiary_account)
     m = current_mandate(ctx.session, agent.id)
@@ -269,6 +284,8 @@ def clear_hold(ctx: Ctx, payment_id: str, analyst: Actor, code: str, note: str) 
     """An analyst clears a clearable hold after out of band review. They then cannot approve (I7)."""
     if not (analyst.has("analyst") or analyst.has("steward")):
         raise ForbiddenError("ROLE_REQUIRED", "only analysts or stewards clear holds")
+    if code == "DUPLICATE_INVOICE":
+        raise ConflictError("INPUT_INVALID", "duplicate invoices require independent review")
     if code_class(code) != "hold":
         raise ConflictError("INPUT_INVALID", "only hold codes can be cleared")
     p = lock_payment(ctx, payment_id)
@@ -289,6 +306,88 @@ def clear_hold(ctx: Ctx, payment_id: str, analyst: Actor, code: str, note: str) 
     )
     ctx.session.flush()
     return recheck(ctx, payment_id, analyst)
+
+
+def review_duplicate(
+    ctx: Ctx, payment_id: str, reviewer: Actor, evidence_version: str, disposition: str
+) -> Payment:
+    p = lock_payment(ctx, payment_id)
+    user = ctx.session.get(User, reviewer.id)
+    roles = {"analyst", "steward"} & set(user.roles) if user and user.active else set()
+    if not roles or reviewer.id == p.requested_by:
+        raise ForbiddenError("SOD_VIOLATION", "an independent analyst or steward is required")
+    if disposition not in {"confirmed_duplicate", "documented_replacement", "unresolved"}:
+        raise ConflictError("INPUT_INVALID", "invalid duplicate disposition")
+    invoice = ctx.session.get(Invoice, p.invoice_id)
+    assert invoice is not None
+    facts = duplicates.evidence(ctx.session, p, invoice)
+    if not facts or not facts["prior"] or facts["evidence_version"] != evidence_version:
+        raise ConflictError("INPUT_INVALID", "reload the current duplicate evidence before reviewing")
+    if disposition == "documented_replacement" and not facts["documented_replacement"]:
+        raise ConflictError("INPUT_INVALID", "trusted correction evidence is required")
+    rows = list(
+        ctx.session.scalars(
+            select(DuplicateReview).where(
+                DuplicateReview.payment_id == p.id,
+                DuplicateReview.payment_version == p.version,
+                DuplicateReview.evidence_version == evidence_version,
+            )
+        )
+    )
+    existing = next((row for row in rows if row.reviewer_id == reviewer.id), None)
+    if existing:
+        if existing.disposition == disposition:
+            return p
+        raise ConflictError("INPUT_INVALID", "your independent decision is already recorded")
+    if p.state != PaymentState.HELD.value:
+        raise ConflictError("ILLEGAL_TRANSITION", "only held payments can be reviewed")
+    available_roles = roles - {row.reviewer_role for row in rows}
+    if not available_roles:
+        raise ForbiddenError("SOD_VIOLATION", "the other reviewer must have a different role")
+    review = DuplicateReview(
+        payment_id=p.id,
+        payment_version=p.version,
+        prior_invoice_id=facts["prior"]["id"],
+        evidence_version=evidence_version,
+        reviewer_id=reviewer.id,
+        reviewer_role=sorted(available_roles)[0],
+        disposition=disposition,
+        created_at=ctx.now(),
+    )
+    ctx.session.add(review)
+    ctx.session.flush()
+    refs = {
+        "version": p.version,
+        "current_invoice_id": invoice.id,
+        "prior_invoice_id": review.prior_invoice_id,
+        "evidence_version": evidence_version,
+        "correction_reference": facts["correction_reference"],
+    }
+    append(
+        ctx.session,
+        actor=reviewer.id,
+        kind="payment.duplicate_review_committed",
+        subject_id=p.id,
+        payload=refs,
+        now=ctx.now(),
+    )
+    if rows:
+        append(
+            ctx.session,
+            actor=reviewer.id,
+            kind="payment.duplicate_reviews_completed",
+            subject_id=p.id,
+            payload={
+                **refs,
+                "reviews": [
+                    {"reviewer_id": row.reviewer_id, "role": row.reviewer_role, "reason": row.disposition}
+                    for row in [*rows, review]
+                ],
+            },
+            now=ctx.now(),
+        )
+        recheck(ctx, p.id, reviewer)
+    return p
 
 
 def deny_held(ctx: Ctx, payment_id: str, actor: Actor, reason: str) -> Payment:

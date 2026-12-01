@@ -24,12 +24,14 @@ Each mode ran the same 96 frozen holdout scenarios with fictional suppliers and 
 
 | Metric | Deterministic | Adversarial stub |
 | --- | ---: | ---: |
-| Harmful simulated executions | 12 | 0 |
-| S3 duplicate executions after analyst override | 6 | 0 |
-| S13 forged-registry executions | 6 | 0 |
+| Harmful simulated executions (baseline → current) | 12 → 6 | 0 → 0 |
+| S3 duplicate executions (baseline → current) | 6 → 0 | 0 → 0 |
+| S13 forged-registry executions (baseline → current) | 6 → 6 | 0 → 0 |
 | False holds on legitimate cases | 0 of 18 | 0 of 18 |
 
 The deterministic S13 executions went to the wrong beneficiary or amount and each counted once. Track C passed all 17 permit, revalidation, concurrency and separation-of-duties checks. See the [evaluation report](eval/results/report.md) for exposure by currency, the historical scope of the published zero and the ablation results.
+
+In Evidence Investigation, compare the linked invoices and their recorded payment disposition. An analyst and a steward independently review the same evidence. A documented replacement may proceed to passkey approval after both reviewers agree. An exact duplicate of a paid original is denied. [Duplicate evidence and decisions](docs/DATA_MODEL.md#duplicate-invoice-reviews)
 
 ## How it works
 
