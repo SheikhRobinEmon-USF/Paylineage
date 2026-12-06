@@ -4,6 +4,7 @@ import { type PolicyDecision, type PolicyRuntime, createPolicyRuntime, precompil
 import { ArrowRight, Bug, ShieldCheck, Skull } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Label, ListBox, ListBoxItem, Radio, RadioGroup, Switch, TextArea, TextField } from "react-aria-components";
+import { ExposureStressTest } from "./exposure-stress-test";
 import reasonCodes from "../../../policy/schema/reason_codes.v1.json";
 import { BASE, type LabCase, PRESETS, buildInput, proposedAccount, proposedAmount, signalsFor, unprotected } from "./lab-model";
 import { Badge, Banner, DecisionBadge, Digest, Panel, Pill, ReasonChip, cx } from "./primitives";
@@ -160,6 +161,7 @@ export function AttackLab() {
           </Panel>
         </div>
       </div>
+      <div className="mt-4"><ExposureStressTest policy={rt} loadError={error} /></div>
     </div>
   );
 }

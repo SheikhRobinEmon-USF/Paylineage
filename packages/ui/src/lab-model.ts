@@ -160,7 +160,7 @@ function field(name: string, kind: string, trust: string, matched: boolean, cons
   return { field_name: name, source_kind: kind, trust_class: trust, consistency, master_matched: matched };
 }
 
-export async function buildInput(c: LabCase): Promise<{ input: Record<string, unknown>; record: Record<string, unknown>; digest: string }> {
+export async function buildInput(c: LabCase) {
   const amount = proposedAmount(c);
   const benefId = c.beneficiary === "on_file" || c.beneficiary === "suspended" ? "acct-acme-1" : c.beneficiary === "cooling_off" ? "acct-acme-2" : c.beneficiary === "pending_new" ? "acct-acme-3" : null;
   const record = {

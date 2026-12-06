@@ -74,7 +74,7 @@ Six independent checks, each with a clear limit:
 | Approval Center | Am I approving exactly this? Full canonical record, digest, passkey, receipt, permit, execution |
 | Supplier Master | Is the supplier real? Accounts, bank changes, requester, verifier and steward as three people |
 | Agent Authority | What can each agent do? Keys, versioned mandates with diffs, revocation |
-| Attack Lab | Does it hold up? Build an attack and watch the real `policy.wasm` decide in the browser |
+| Attack Lab | Does it hold up? Build an attack, watch the real `policy.wasm` decide in the browser, and reconcile exposure across three control profiles |
 | Audit Trail | Can I prove what happened? Hash chain verification |
 
 ## Screens
