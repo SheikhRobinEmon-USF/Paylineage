@@ -24,7 +24,7 @@
     "@xyflow/react": "^13.0.2",
     "clsx": "^2.1.1",
     "echarts": "^6.1.0",
-    "lucide-react": "^1.75.0",
+    "lucide-react": "^1.84.0",
     "react-aria-components": "^1.22.1"
   },
   "devDependencies": {
