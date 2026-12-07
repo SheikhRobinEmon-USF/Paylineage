@@ -111,3 +111,36 @@ test("queue: clicking a reason chip inside a held row opens the case", async ({ 
   await expect(page).toHaveURL(/\/case\/?\?id=/);
   await expect(page.getByRole("heading", { name: "Why" })).toBeVisible();
 });
+
+test("stress test reconciles exposure to individual fictional payment records", async ({ page }) => {
+  await signIn(page, /Continue as Quinn/);
+  await page.goto("/lab/");
+  const panel = page.locator("section").filter({
+    has: page.getByRole("heading", { name: "Payment Exposure Stress Test" }),
+  });
+  await panel.getByText("Inspect simulated payment records").click();
+  const table = panel.getByRole("table", { name: "Payment exposure reconciliation" });
+  const records = await table.locator("tbody tr").evaluateAll((rows) => rows.map((row) => {
+    const cells = Array.from(row.querySelectorAll("td"), (cell) => cell.textContent?.trim() ?? "");
+    return {
+      amount: Number(cells[0]?.replace(/[^\d]/g, "")),
+      flagged: cells[1] === "Flagged",
+      proposed: cells[2] === "Allowed",
+      full: cells[3]?.startsWith("Allowed") ?? false,
+    };
+  }));
+  expect(records).toHaveLength(8);
+  const sum = (testRecord: (record: typeof records[number]) => boolean) =>
+    records.filter(testRecord).reduce((total, record) => total + record.amount, 0);
+  const exposed = [
+    sum(({ flagged }) => flagged),
+    sum(({ flagged, proposed }) => flagged && proposed),
+    sum(({ flagged, proposed, full }) => flagged && proposed && full),
+  ];
+  expect(exposed).toEqual([13_710_000, 3_760_000, 0]);
+  const displayed = await panel.locator("dd").allTextContents();
+  expect(displayed.map((amount) => Number(amount.replace(/[^\d]/g, "")))).toEqual(exposed);
+  await expect(table.getByRole("row", { name: /S11 Permit replayed/ })).toContainText("PERMIT_CONSUMED");
+  await expect(table.getByRole("row", { name: /L1 Legitimate/ })).toContainText("Legitimate");
+  await noSeriousAxe(page);
+});
