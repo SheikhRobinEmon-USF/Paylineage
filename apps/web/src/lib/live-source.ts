@@ -42,6 +42,7 @@ export const liveSource: DataSource = {
   queue: () => call("/v1/queue"),
   payment: (id) => call(`/v1/payments/${encodeURIComponent(id)}`),
   explain: (id) => post(`/v1/payments/${encodeURIComponent(id)}/explain`),
+  reviewDuplicate: (id, evidenceVersion, disposition) => post(`/v1/payments/${encodeURIComponent(id)}/duplicate-review`, { evidence_version: evidenceVersion, disposition }),
   clearHold: (id, code, note) => post(`/v1/payments/${encodeURIComponent(id)}/clear-hold`, { code, note }),
   recheck: (id) => post(`/v1/payments/${encodeURIComponent(id)}/recheck`),
   deny: (id, reason) => post(`/v1/payments/${encodeURIComponent(id)}/deny`, { reason }),

@@ -40,7 +40,15 @@ export function AuditTrail() {
             {[...(a?.events ?? [])].reverse().slice(0, 300).map((e) => (
               <tr key={e.seq} className="border-b border-line last:border-0">
                 <td className="num px-3 py-1.5 text-muted">{e.seq}</td>
-                <td className="px-3 py-1.5"><Pill tone={e.kind.startsWith("supplier.") ? "brand" : e.kind.includes("refused") || e.kind.includes("denied") ? "deny" : "neutral"}>{e.kind}</Pill></td>
+                <td className="px-3 py-1.5">
+                  <Pill tone={e.kind.startsWith("supplier.") ? "brand" : e.kind.includes("refused") || e.kind.includes("denied") ? "deny" : "neutral"}>{e.kind}</Pill>
+                  {e.payload && e.kind === "payment.duplicate_reviews_completed" && (
+                    <details className="mt-1 text-[11.5px]">
+                      <summary className="cursor-pointer text-brand">Open review audit detail</summary>
+                      <pre className="num mt-1 whitespace-pre-wrap break-all rounded border border-line bg-surface-2 p-2">{JSON.stringify(e.payload, null, 2)}</pre>
+                    </details>
+                  )}
+                </td>
                 <td className="px-3 py-1.5">{e.actor}</td>
                 <td className="num px-3 py-1.5 text-muted">{when(e.at)}</td>
                 <td className="num px-3 py-1.5 text-muted">{e.hash}</td>

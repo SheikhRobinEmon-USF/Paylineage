@@ -152,6 +152,10 @@
       "class": "hold",
       "meaning": "New account inside cooling-off"
     },
+    "DUPLICATE_PAYMENT_BLOCKED": {
+      "class": "deny",
+      "meaning": "The original has been paid, the invoice has been superseded, or reviewers confirmed a duplicate"
+    },
     "DUPLICATE_INVOICE": {
       "class": "hold",
       "meaning": "Invoice looks like a duplicate"

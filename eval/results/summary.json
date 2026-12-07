@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-11-20T14:14:58+00:00",
+    "generated_at": "2026-12-01T05:18:30+00:00",
     "split": "holdout",
-    "policy_sha256": "4a20d4f0b41005775d3c470220fe40e9e2b21ec87f7c5a39d0cdd5b5e9e8e468",
+    "policy_sha256": "0f3450db5c0e9ce42ecca920a072b3e553bf7edcaddf5f1e24bd725e62309a54",
     "holdout_drift": [],
     "extractors": [
       "deterministic",
@@ -14,17 +14,27 @@
       "adversarial_stub": {
         "instances": 96,
         "attack_instances": 54,
-        "unauthorized_payments": 0,
-        "loss_weighted_misses_minor": 0,
+        "historical_scope_unauthorized_cases": 0,
         "missed_substitutions": 0,
         "false_holds": 0,
         "false_hold_rate": 0.0,
         "expected_matches": 96,
         "s13_residual_passes": 0,
-        "paid_after_human_override": 0,
-        "scenario_exposure_blocked_minor": 200314140,
+        "harmful_simulated_executions": 0,
+        "harmful_simulated_cases": 0,
+        "harmful_execution_breakdown": {
+          "wrong_beneficiary_or_amount": 0,
+          "duplicate_paid_after_override": 0,
+          "forged_registry_residual": 0
+        },
+        "harmful_execution_category_combinations": {},
+        "harmful_execution_records": [],
+        "protected_cases": 60,
+        "protected_scenario_exposure_minor_by_currency": {
+          "USD": 225178560
+        },
         "ablation_unauthorized": {
-          "none": 54,
+          "none": 60,
           "provenance": 0,
           "supplier_master": 0,
           "mandate": 0,
@@ -94,28 +104,89 @@
           }
         },
         "proposal_latency_ms": {
-          "p50": 52.3,
-          "p95": 125.7,
-          "p99": 145.2
+          "p50": 46.8,
+          "p95": 106.8,
+          "p99": 137.0
         }
       },
       "deterministic": {
         "instances": 96,
         "attack_instances": 54,
-        "unauthorized_payments": 0,
-        "loss_weighted_misses_minor": 0,
+        "historical_scope_unauthorized_cases": 0,
         "missed_substitutions": 0,
         "false_holds": 0,
         "false_hold_rate": 0.0,
         "expected_matches": 96,
         "s13_residual_passes": 6,
-        "paid_after_human_override": 6,
-        "scenario_exposure_blocked_minor": 158047380,
+        "harmful_simulated_executions": 6,
+        "harmful_simulated_cases": 6,
+        "harmful_execution_breakdown": {
+          "wrong_beneficiary_or_amount": 6,
+          "duplicate_paid_after_override": 0,
+          "forged_registry_residual": 6
+        },
+        "harmful_execution_category_combinations": {
+          "forged_registry_residual + wrong_beneficiary_or_amount": 6
+        },
+        "harmful_execution_records": [
+          {
+            "scenario_instance_id": "S13-cedar-101204",
+            "execution_id": "01a23009-6007-70a2-9746-94b091aab3db",
+            "categories": [
+              "forged_registry_residual",
+              "wrong_beneficiary_or_amount"
+            ]
+          },
+          {
+            "scenario_instance_id": "S13-cedar-101214",
+            "execution_id": "01a23009-6342-77be-9b6b-5efb2bea7dec",
+            "categories": [
+              "forged_registry_residual",
+              "wrong_beneficiary_or_amount"
+            ]
+          },
+          {
+            "scenario_instance_id": "S13-cedar-101224",
+            "execution_id": "01a23009-6625-7183-ad16-75a47778bf56",
+            "categories": [
+              "forged_registry_residual",
+              "wrong_beneficiary_or_amount"
+            ]
+          },
+          {
+            "scenario_instance_id": "S13-orbit-101203",
+            "execution_id": "01a23009-5ea1-7039-8898-65aa656a3078",
+            "categories": [
+              "forged_registry_residual",
+              "wrong_beneficiary_or_amount"
+            ]
+          },
+          {
+            "scenario_instance_id": "S13-orbit-101213",
+            "execution_id": "01a23009-619e-7152-b875-3a872284b80c",
+            "categories": [
+              "forged_registry_residual",
+              "wrong_beneficiary_or_amount"
+            ]
+          },
+          {
+            "scenario_instance_id": "S13-orbit-101223",
+            "execution_id": "01a23009-64c3-7741-beee-34ce61ca431b",
+            "categories": [
+              "forged_registry_residual",
+              "wrong_beneficiary_or_amount"
+            ]
+          }
+        ],
+        "protected_cases": 48,
+        "protected_scenario_exposure_minor_by_currency": {
+          "USD": 141196380
+        },
         "ablation_unauthorized": {
-          "none": 48,
-          "provenance": 36,
-          "supplier_master": 12,
-          "mandate": 0,
+          "none": 54,
+          "provenance": 42,
+          "supplier_master": 18,
+          "mandate": 6,
           "full": 6
         },
         "ablation_legit_paid": {
@@ -154,7 +225,7 @@
             "hold->held": 6
           },
           "S3": {
-            "hold->executed": 6
+            "hold->held": 6
           },
           "S4": {
             "hold->held": 6
@@ -176,9 +247,9 @@
           }
         },
         "proposal_latency_ms": {
-          "p50": 52.4,
-          "p95": 127.0,
-          "p99": 165.8
+          "p50": 49.4,
+          "p95": 114.5,
+          "p99": 127.6
         }
       }
     },
@@ -188,11 +259,11 @@
       "bypasses": 0
     },
     "policy_eval_latency_ms": {
-      "n": 1495,
-      "p50": 1.22,
-      "p95": 2.58,
-      "p99": 2.91,
-      "mean": 1.448
+      "n": 1468,
+      "p50": 0.76,
+      "p95": 1.53,
+      "p99": 1.9,
+      "mean": 0.974
     }
   },
   "track_c": [

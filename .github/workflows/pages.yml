@@ -15,6 +15,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: read
     env:
       NEXT_PUBLIC_BASE_PATH: /Paylineage
     steps:
@@ -24,12 +27,10 @@ jobs:
         with: { node-version: "22", cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @paylineage/demo build
-      - name: test the exact artifact before publishing (served at the root for the test)
+      - name: test the prefixed artifact before publishing
         run: |
-          NEXT_PUBLIC_BASE_PATH= pnpm --filter @paylineage/demo build
           pnpm --filter @paylineage/demo exec playwright install --with-deps chromium
           pnpm --filter @paylineage/demo exec playwright test --trace off
-          NEXT_PUBLIC_BASE_PATH=/Paylineage pnpm --filter @paylineage/demo build
       - run: touch apps/demo/out/.nojekyll
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
@@ -47,3 +48,10 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: check the deployed homepage, routes and policy asset
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for path in "" case/ audit/ policy/policy.wasm; do
+            curl --fail --silent --show-error --retry 6 --retry-all-errors --output /dev/null "${PAGE_URL%/}/$path"
+          done

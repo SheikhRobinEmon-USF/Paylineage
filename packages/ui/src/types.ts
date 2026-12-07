@@ -91,8 +91,33 @@ export interface DecisionRow {
   at: string | null;
 }
 
+export type DuplicateDisposition = "confirmed_duplicate" | "documented_replacement" | "unresolved";
+
+export interface InvoiceComparisonRecord {
+  id: string;
+  supplier_id: string | null;
+  invoice_number: string | null;
+  po_number: string | null;
+  amount_minor: number | null;
+  currency: string | null;
+  source: string | null;
+  received_at: string;
+  disposition: "paid" | "unpaid" | "voided" | "superseded";
+}
+
+export interface DuplicateEvidence {
+  current: InvoiceComparisonRecord;
+  prior: InvoiceComparisonRecord | null;
+  prior_disposition: InvoiceComparisonRecord["disposition"] | "unknown";
+  exact_match: boolean;
+  documented_replacement: boolean;
+  correction_reference: string | null;
+  evidence_version: string;
+}
+
 export interface PaymentDetail extends Omit<QueueItem, "supplier"> {
   record: Record<string, string | number>;
+  duplicate_evidence: DuplicateEvidence | null;
   digest: string;
   policy_sha256: string;
   reason_details: { code: string; meaning: string }[];
@@ -230,6 +255,7 @@ export interface DataSource {
   payment(id: string): Promise<PaymentDetail>;
   explain(id: string): Promise<{ text: string; source: string; label: string }>;
   clearHold(id: string, code: string, note: string): Promise<ActionResult>;
+  reviewDuplicate(id: string, evidenceVersion: string, disposition: DuplicateDisposition): Promise<ActionResult>;
   recheck(id: string): Promise<ActionResult>;
   deny(id: string, reason: string): Promise<ActionResult>;
   edit(id: string, change: { amount_minor?: number }): Promise<ActionResult>;

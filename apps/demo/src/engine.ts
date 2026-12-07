@@ -16,6 +16,7 @@ import {
   type AuditView,
   type DataSource,
   type Decision,
+  type DuplicateDisposition,
   type Me,
   type PaymentDetail,
   type PaymentState,
@@ -31,10 +32,17 @@ interface Entry {
   detail: PaymentDetail;
   input: { payment: Json & { record: Json; approvals: Json[]; permit: Json | null; mandate: Json | null; hold_clearances: Json[]; stage: string } } & Json;
   replayVerified: boolean | null;
+  replacementReplay?: ReplacementReplay;
+  duplicateReviews: { reviewer_id: string; role: string; reason: DuplicateDisposition }[];
+}
+interface ReplacementReplay {
+  input: Entry["input"];
+  decision: Decision;
+  reasons: string[];
 }
 interface Fixtures {
   policy_sha256: string;
-  payments: { detail: PaymentDetail; input: Entry["input"] }[];
+  payments: { detail: PaymentDetail; input: Entry["input"]; replacement_replay?: ReplacementReplay }[];
   suppliers: unknown[];
   agents: { id: string; mandates: { revoked_at: string | null }[] }[];
   personas: (Me & { handle: string })[];
@@ -44,7 +52,7 @@ const F = fixtures as unknown as Fixtures;
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const REG = reasonCodes as unknown as { codes: Record<string, { class: "deny" | "hold"; meaning: string }> };
 const MEANING = (c: string) => REG.codes[c]?.meaning ?? c;
-const CLEARABLE = new Set(["DUPLICATE_INVOICE", "SIGNAL_DMARC_FAIL", "SIGNAL_HIDDEN_TEXT", "SIGNAL_LOOKALIKE_DOMAIN", "SIGNAL_PROMPT_INJECTION", "SIGNAL_REPLY_TO_MISMATCH", "SIGNAL_TOOL_POISONING"]);
+const CLEARABLE = new Set(["SIGNAL_DMARC_FAIL", "SIGNAL_HIDDEN_TEXT", "SIGNAL_LOOKALIKE_DOMAIN", "SIGNAL_PROMPT_INJECTION", "SIGNAL_REPLY_TO_MISMATCH", "SIGNAL_TOOL_POISONING"]);
 
 /** Demo clock: anchored to the fixture time so the demo never ages into MANDATE_EXPIRED. */
 const ANCHOR_MS = Math.max(...F.payments.map((p) => Number(p.input["now_ms"]))) + 60_000;
@@ -64,6 +72,7 @@ interface ChainEvent {
   at: string;
   subject: string;
   payload_digest: string;
+  payload: Json;
   prev_hash: string;
   hash: string;
 }
@@ -71,6 +80,7 @@ interface ChainEvent {
 class Chain {
   private events: ChainEvent[] = [];
   private db: IDBDatabase | null = null;
+  private writes = Promise.resolve();
 
   async open(): Promise<void> {
     try {
@@ -87,14 +97,20 @@ class Chain {
     }
   }
 
-  static async hashOf(e: Omit<ChainEvent, "hash">): Promise<string> {
+  static async hashOf(e: Omit<ChainEvent, "hash" | "payload">): Promise<string> {
     return canonicalDigest({ seq: e.seq, prev_hash: e.prev_hash, actor: e.actor, kind: e.kind, subject_id: e.subject, payload_digest: e.payload_digest, at: e.at });
   }
 
-  async append(kind: string, actor: string, subject: string, payload: Json): Promise<void> {
+  append(kind: string, actor: string, subject: string, payload: Json): Promise<void> {
+    const write = this.writes.then(() => this.write(kind, actor, subject, payload));
+    this.writes = write.catch(() => undefined);
+    return write;
+  }
+
+  private async write(kind: string, actor: string, subject: string, payload: Json): Promise<void> {
     const prev = this.events.at(-1);
     const base = { seq: (prev?.seq ?? 0) + 1, kind, actor, at: iso(nowMs()), subject, payload_digest: await canonicalDigest(payload), prev_hash: prev?.hash ?? "0".repeat(64) };
-    const ev = { ...base, hash: await Chain.hashOf(base) };
+    const ev = { ...base, payload: clone(payload), hash: await Chain.hashOf(base) };
     this.events.push(ev);
     try {
       this.db?.transaction("events", "readwrite").objectStore("events").put(ev);
@@ -104,17 +120,21 @@ class Chain {
   }
 
   async verify(): Promise<AuditView> {
+    await this.writes;
     const problems: AuditView["problems"] = [];
     let prev = "0".repeat(64);
     for (const [i, e] of this.events.entries()) {
       if (e.seq !== i + 1) problems.push({ seq: e.seq, kind: "deleted", detail: "gap" });
       if (e.prev_hash !== prev) problems.push({ seq: e.seq, kind: "reordered", detail: "broken link" });
-      const { hash, ...rest } = e;
-      if ((await Chain.hashOf(rest)) !== hash) problems.push({ seq: e.seq, kind: "modified", detail: "hash does not recompute" });
+      const { hash, payload, ...rest } = e;
+      if ((await canonicalDigest(payload)) !== e.payload_digest || (await Chain.hashOf(rest)) !== hash) problems.push({ seq: e.seq, kind: "modified", detail: "hash does not recompute" });
       prev = e.hash;
     }
     return {
-      events: this.events.map((e) => ({ seq: e.seq, kind: e.kind, actor: e.actor, at: e.at, hash: e.hash.slice(0, 12) })),
+      events: this.events.map((e) => ({
+        seq: e.seq, kind: e.kind, actor: e.actor, at: e.at, hash: e.hash.slice(0, 12),
+        ...(e.kind === "payment.duplicate_reviews_completed" ? { payload: clone(e.payload) } : {}),
+      })),
       verified: problems.length === 0,
       problems,
       head: prev,
@@ -144,7 +164,7 @@ export class DemoEngine implements DataSource {
   private ready: Promise<void>;
 
   constructor() {
-    for (const p of F.payments) this.entries.set(p.detail.id, { detail: clone(p.detail), input: clone(p.input), replayVerified: null });
+    for (const p of F.payments) this.entries.set(p.detail.id, { detail: clone(p.detail), input: clone(p.input), replayVerified: null, duplicateReviews: [], ...(p.replacement_replay ? { replacementReplay: p.replacement_replay } : {}) });
     try {
       const saved = sessionStorage.getItem("pl-demo-me");
       if (saved) this.me_ = JSON.parse(saved) as Me;
@@ -166,6 +186,12 @@ export class DemoEngine implements DataSource {
       // and the canonical digest must recompute to the backend's value
       const dig = await canonicalDigest(e.detail.record);
       if (dig !== e.detail.digest) e.replayVerified = false;
+      if (e.replacementReplay) {
+        const replay = this.rt.evaluate(e.replacementReplay.input);
+        e.replayVerified &&= replay.decision === e.replacementReplay.decision
+          && JSON.stringify(replay.reasons) === JSON.stringify(e.replacementReplay.reasons)
+          && e.replacementReplay.input.payment.record["digest"] === dig;
+      }
       await this.chain.append("payment.replayed", "demo", e.detail.id, { decision: d.decision, reasons: [...d.reasons] });
     }
   }
@@ -195,9 +221,9 @@ export class DemoEngine implements DataSource {
     e.detail.updated_at = iso(nowMs());
   }
 
-  private async log(e: Entry, kind: string, payload: Json): Promise<void> {
-    await this.chain.append(kind, this.me_?.name ?? "demo", e.detail.id, payload);
-    const ev: TimelineEvent = { seq: e.detail.timeline.length + 1000, kind, actor: this.me_?.name ?? "demo", at: iso(nowMs()), hash: "browser", payload };
+  private async log(e: Entry, kind: string, payload: Json, actor = this.me_?.name ?? "demo"): Promise<void> {
+    await this.chain.append(kind, actor, e.detail.id, payload);
+    const ev: TimelineEvent = { seq: e.detail.timeline.length + 1000, kind, actor, at: iso(nowMs()), hash: "browser", payload };
     e.detail.timeline = [...e.detail.timeline, ev];
   }
 
@@ -259,9 +285,46 @@ export class DemoEngine implements DataSource {
   async clearHold(id: string, code: string, note: string): Promise<ActionResult> {
     this.role("analyst", "steward");
     const e = await this.entry(id);
-    if (!CLEARABLE.has(code)) throw new ApiError(409, "INPUT_INVALID", "only signal and duplicate holds can be cleared");
+    if (!CLEARABLE.has(code)) throw new ApiError(409, "INPUT_INVALID", "only signal holds can be cleared");
     e.input.payment.hold_clearances = [...e.input.payment.hold_clearances, { code, cleared_by: this.me_?.id ?? "demo", at_ms: nowMs() }];
     await this.log(e, "payment.hold_cleared", { code, note_len: note.length });
+    return this.recheck(id);
+  }
+  async reviewDuplicate(id: string, evidenceVersion: string, disposition: DuplicateDisposition): Promise<ActionResult> {
+    this.role("analyst", "steward");
+    const reviewer = this.me_!;
+    const e = await this.entry(id);
+    const evidence = e.detail.duplicate_evidence;
+    if (!evidence?.prior || evidence.evidence_version !== evidenceVersion) {
+      throw new ApiError(409, "INPUT_INVALID", "reload the current duplicate evidence before reviewing");
+    }
+    if (disposition === "documented_replacement" && !evidence.documented_replacement) {
+      throw new ApiError(409, "INPUT_INVALID", "trusted correction evidence is required");
+    }
+    const previous = e.duplicateReviews.find((review) => review.reviewer_id === reviewer.id);
+    if (previous?.reason === disposition) return { state: e.detail.state };
+    if (previous || e.detail.state !== "held") {
+      throw new ApiError(409, "ILLEGAL_TRANSITION", "your decision is already recorded or the case is closed");
+    }
+    const role = ["analyst", "steward"].find((candidate) =>
+      reviewer.roles.includes(candidate) && !e.duplicateReviews.some((review) => review.role === candidate));
+    if (!role) throw new ApiError(403, "SOD_VIOLATION", "the other reviewer must have a different role");
+    e.duplicateReviews.push({ reviewer_id: reviewer.id, role, reason: disposition });
+    const refs = {
+      version: e.detail.version, current_invoice_id: evidence.current.id, prior_invoice_id: evidence.prior.id,
+      evidence_version: evidenceVersion, correction_reference: evidence.correction_reference,
+    };
+    const completed = e.duplicateReviews.length === 2;
+    await this.log(e, "payment.duplicate_review_committed", refs, reviewer.name);
+    if (!completed) return { state: e.detail.state };
+    if (e.duplicateReviews.every((review) => review.reason === "confirmed_duplicate")) {
+      e.input.payment["duplicate_resolution"] = "blocked";
+    } else if (e.duplicateReviews.every((review) => review.reason === "documented_replacement")) {
+      e.input.payment["duplicate_resolution"] = "replacement";
+      e.input.payment.hold_clearances.push(...e.duplicateReviews.map((review) =>
+        ({ code: "DUPLICATE_INVOICE", cleared_by: review.reviewer_id, at_ms: nowMs() })));
+    }
+    await this.log(e, "payment.duplicate_reviews_completed", { ...refs, reviews: e.duplicateReviews }, reviewer.name);
     return this.recheck(id);
   }
   async recheck(id: string): Promise<ActionResult> {
@@ -300,6 +363,17 @@ export class DemoEngine implements DataSource {
     for (const f of fields) if (f["field_name"] === "amount") Object.assign(f, { source_kind: "user_entered", trust_class: "user_entered", master_matched: false });
     e.input.payment.approvals = [];
     e.detail.approvals = [];
+    if (e.detail.duplicate_evidence) {
+      e.input.payment["duplicate_resolution"] = null;
+      e.input.payment.hold_clearances = e.input.payment.hold_clearances.filter((row) => row["code"] !== "DUPLICATE_INVOICE");
+      e.detail.duplicate_evidence = {
+        ...e.detail.duplicate_evidence,
+        documented_replacement: e.detail.duplicate_evidence.documented_replacement
+          && e.detail.duplicate_evidence.current.amount_minor === e.detail.amount_minor,
+        evidence_version: e.detail.digest,
+      };
+      e.duplicateReviews = [];
+    }
     const d = this.decide(e, "evaluate");
     this.setState(e, d.decision === "allow" ? "awaiting_approval" : d.decision === "deny" ? "denied" : "held", d);
     await this.log(e, "payment.material_change", { version: rec["version"], approvals_voided: true });
@@ -382,6 +456,7 @@ export class DemoEngine implements DataSource {
     const ref = `SIM-${crypto.randomUUID().slice(0, 12).toUpperCase()}`;
     e.detail.execution = { bank_reference: ref, executed_at: iso(nowMs()), simulated: true };
     this.setState(e, "executed");
+    if (e.detail.duplicate_evidence) e.detail.duplicate_evidence.current.disposition = "paid";
     await this.log(e, "payment.executed", { permit_id: permitId, bank_reference: ref, simulated: true });
     return { executed: true, bank_reference: ref, decision: { decision: d.decision, reasons: d.reasons } };
   }

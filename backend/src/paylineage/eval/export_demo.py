@@ -20,12 +20,33 @@ from sqlalchemy.orm import Session
 
 from paylineage.api import views
 from paylineage.db.models import Payment, Supplier, User
+from paylineage.domain.clock import FrozenClock
+from paylineage.domain.context import Actor, Ctx
 from paylineage.eval.run import eval_engine, migrate
-from paylineage.policy.engine import read_expected_sha
+from paylineage.payments.service import review_duplicate
+from paylineage.policy.engine import build_engine, read_expected_sha
 from paylineage.policy.input_builder import build_payment_input
 from paylineage.settings import REPO_ROOT, get_settings
 
 OUT = REPO_ROOT / "apps" / "demo" / "src" / "fixtures" / "demo.json"
+
+
+def replacement_replay(ctx: Ctx, payment: Payment, version: str) -> dict[str, Any]:
+    """Record the recheck on a savepoint, keeping the demo case initially held."""
+    savepoint = ctx.session.begin_nested()
+    try:
+        for handle, role in (("ana1", "analyst"), ("stw1", "steward")):
+            user = ctx.session.scalar(select(User).where(User.email == f"{handle}@example.test"))
+            assert user is not None
+            review_duplicate(
+                ctx, payment.id, Actor(user.id, "user", frozenset({role})), version, "documented_replacement"
+            )
+        assert payment.state == "awaiting_approval"
+        pin, _ = build_payment_input(ctx.session, payment, stage="evaluate", now=ctx.now())
+        snapshot = payment.last_decision or {}
+        return {"input": pin, "decision": snapshot["decision"], "reasons": snapshot["reasons"]}
+    finally:
+        savepoint.rollback()
 
 
 def main() -> None:
@@ -53,14 +74,22 @@ def main() -> None:
         "generated_by": "paylineage.eval.export_demo",
         "policy_sha256": read_expected_sha(get_settings()),
     }
+    policy = build_engine()
     with Session(engine) as s:
         payments = s.execute(select(Payment).order_by(Payment.created_at)).scalars().all()
         out["payments"] = []
         for p in payments:
+            if p.state == "executed":
+                continue
             detail = views.payment_detail(s, p)
             op = str((p.last_decision or {}).get("requested_operation", "propose_payment"))
             pin, _ = build_payment_input(s, p, stage="evaluate", now=p.updated_at, operation=op)
-            out["payments"].append({"detail": detail, "input": pin})
+            entry = {"detail": detail, "input": pin}
+            evidence = detail["duplicate_evidence"]
+            if evidence and evidence["documented_replacement"]:
+                ctx = Ctx(s, FrozenClock(p.updated_at), policy)
+                entry["replacement_replay"] = replacement_replay(ctx, p, evidence["evidence_version"])
+            out["payments"].append(entry)
         out["suppliers"] = [
             views.supplier_detail(s, x)
             for x in s.execute(select(Supplier).order_by(Supplier.legal_name)).scalars()

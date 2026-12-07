@@ -40,7 +40,6 @@
     },
     "signal_hold_min_severity": "medium",
     "clearable_hold_codes": [
-      "DUPLICATE_INVOICE",
       "SIGNAL_DMARC_FAIL",
       "SIGNAL_HIDDEN_TEXT",
       "SIGNAL_LOOKALIKE_DOMAIN",
