@@ -6,7 +6,9 @@ PayLineage stops AI accounts payable agents from paying unverified or unauthoriz
 
 ## Demo
 
-The public GitHub Pages deployment is pending. To try the browser demo locally, run `make setup`, `make demo` and `node apps/demo/scripts/serve.mjs`, then open http://localhost:3001/. The demo runs the real `policy.wasm` and recomputes the digests and audit hashes in the browser. It replays evidence recorded by Python. Reviews, passkeys, verification and rails are simulated.
+[Open the interactive PayLineage demo](https://sheikhrobinemon-usf.github.io/Paylineage/). Choose a fictional persona to explore Payment Control, invoice evidence, the Attack Lab, and the audit trail.
+
+To run the browser demo locally, run `make setup`, `make demo` and `node apps/demo/scripts/serve.mjs`, then open http://localhost:3001/. The demo runs the real `policy.wasm` and recomputes the digests and audit hashes in the browser. It replays evidence recorded by Python. Reviews, passkeys, verification and rails are simulated.
 
 > Simulation only. Rails, bank accounts and supplier verification are simulated. Every company, person and account is fictional. PayLineage enforces verification decisions; it does not prove real bank account ownership.
 
