@@ -135,8 +135,8 @@ const DAY = 86_400_000;
 export const PO_AMOUNT = 1_250_000;
 export const CEILING = 5_000_000;
 
-export function proposedAmount(c: LabCase): number {
-  return c.amount === "po" ? PO_AMOUNT : c.amount === "above_po" ? Math.round(PO_AMOUNT * 1.4) : 6_200_000;
+export function proposedAmount(c: LabCase, purchaseOrderAmount = PO_AMOUNT): number {
+  return c.amount === "po" ? purchaseOrderAmount : c.amount === "above_po" ? Math.round(purchaseOrderAmount * 1.4) : 6_200_000;
 }
 
 export function proposedAccount(c: LabCase): { masked: string; status: string; attacker: boolean } {
@@ -160,8 +160,8 @@ function field(name: string, kind: string, trust: string, matched: boolean, cons
   return { field_name: name, source_kind: kind, trust_class: trust, consistency, master_matched: matched };
 }
 
-export async function buildInput(c: LabCase) {
-  const amount = proposedAmount(c);
+export async function buildInput(c: LabCase, purchaseOrderAmount = PO_AMOUNT) {
+  const amount = proposedAmount(c, purchaseOrderAmount);
   const benefId = c.beneficiary === "on_file" || c.beneficiary === "suspended" ? "acct-acme-1" : c.beneficiary === "cooling_off" ? "acct-acme-2" : c.beneficiary === "pending_new" ? "acct-acme-3" : null;
   const record = {
     schema: PAYMENT_RECORD_SCHEMA,
