@@ -181,3 +181,36 @@ test("stress test reconciles exposure to individual fictional payment records", 
   await expect(table.getByRole("row", { name: /L1 Legitimate/ })).toContainText("Legitimate");
   await noSeriousAxe(page);
 });
+
+test("mandate impact preview reconciles both directions without changing the mandate", async ({ page }) => {
+  await signIn(page, /Continue as Drew/);
+  await page.goto("./agents/");
+  const writes: string[] = [];
+  page.on("request", (request) => {
+    if (!["GET", "HEAD", "OPTIONS"].includes(request.method())) writes.push(request.url());
+  });
+  const preview = page.locator("section").filter({
+    has: page.getByRole("heading", { name: "Agent Mandate Change Impact Preview", exact: true }),
+  }).last();
+  const currentLimit = page.getByRole("row", { name: /^Per proposal ceiling/ }).first();
+  const previous = await currentLimit.textContent();
+  await preview.getByLabel("Proposed per-payment limit (USD)").fill("60000");
+  await preview.getByRole("button", { name: "Preview mandate change" }).click();
+  const records = preview.getByRole("table", { name: "Mandate preview fixture decisions" });
+  await expect(records.getByRole("row", { name: /M06/ })).toContainText("Newly allowed");
+  const newlyAllowed = records.getByRole("row").filter({ hasText: "Newly allowed" });
+  await expect(newlyAllowed).toHaveCount(2);
+  await expect(newlyAllowed.nth(0)).toContainText("52,000.00 USD");
+  await expect(newlyAllowed.nth(1)).toContainText("60,000.00 USD");
+  await expect(preview.getByRole("status")).toContainText("2 · 112,000.00 USD");
+  await expect(records.getByRole("row", { name: /M08/ })).toContainText("DUPLICATE_INVOICE");
+
+  await preview.getByLabel("Proposed per-payment limit (USD)").fill("10000");
+  await preview.getByRole("button", { name: "Preview mandate change" }).click();
+  await expect(preview.getByRole("status")).toContainText("4 · 72,000.00 USD");
+  await expect(records.getByRole("row").filter({ hasText: "Newly blocked" })).toHaveCount(4);
+  await expect(currentLimit).toHaveText(previous ?? "");
+  await expect(page.getByRole("button", { name: "Revoke mandate" }).first()).toBeVisible();
+  expect(writes).toEqual([]);
+  await noSeriousAxe(page);
+});
