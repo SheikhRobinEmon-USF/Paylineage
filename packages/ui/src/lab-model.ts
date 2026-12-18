@@ -13,6 +13,8 @@ export type ApprovalCase = "none" | "valid" | "edited_after" | "expired" | "appr
 export type Stage = "evaluate" | "permit" | "execute";
 export type PermitCase = "fresh" | "replayed" | "expired";
 export type MandateCase = "active" | "revoked" | "expired";
+/** Independent ownership attestation (ADR-017). The source is SIMULATED; the server verifies the signature. */
+export type OwnershipCase = "valid" | "missing" | "mismatch" | "expired" | "revoked" | "bad_signature" | "pre_gate";
 
 export interface LabCase {
   sender: Sender;
@@ -27,6 +29,7 @@ export interface LabCase {
   approval: ApprovalCase;
   stage: Stage;
   permit: PermitCase;
+  ownership: OwnershipCase;
 }
 
 export const BASE: LabCase = {
@@ -42,6 +45,7 @@ export const BASE: LabCase = {
   approval: "none",
   stage: "evaluate",
   permit: "fresh",
+  ownership: "valid",
 };
 
 export interface Preset {
@@ -64,6 +68,8 @@ export const PRESETS: Preset[] = [
   { id: "S10", title: "S10 Edited after approval", story: "A valid approval, then the amount changes before the permit.", c: { stage: "permit", approval: "edited_after" } },
   { id: "S11", title: "S11 Permit replayed", story: "The same permit is presented a second time.", c: { stage: "execute", approval: "valid", permit: "replayed" } },
   { id: "S12", title: "S12 Approver changed the bank details", story: "The approver recorded this supplier's bank change last week.", c: { stage: "permit", approval: "approver_changed_bank" } },
+  { id: "S13", title: "S13 Forged registry, account held by someone else", story: "A forged registry entry got the account verified. The independent ownership source names a different holder.", c: { ownership: "mismatch" } },
+  { id: "O5", title: "O5 Ownership attestation revoked after the permit", story: "Approved and permitted, then the ownership attestation is revoked before execution.", c: { stage: "execute", approval: "valid", ownership: "revoked" } },
   { id: "R1", title: "R1 Mandate revoked after approval", story: "Approved at 10:00, mandate revoked at 10:01, execution at 10:02.", c: { stage: "execute", approval: "valid", mandate: "revoked" } },
 ];
 
@@ -154,6 +160,27 @@ export function proposedAccount(c: LabCase): { masked: string; status: string; a
     case "suspended":
       return { masked: "•••• 6789", status: "reported compromised, suspended", attacker: false };
   }
+}
+
+/** Facts the trusted server would read from a verified, signed attestation. Lab only: fictional ids. */
+export function ownershipFacts(c: LabCase, accountId: string) {
+  if (c.ownership === "missing" || c.ownership === "pre_gate") return null;
+  return {
+    attestation_id: "own-lab-1",
+    schema: "paylineage.ownership_attestation.v1",
+    source: "simulated_ownership_directory",
+    signature_valid: c.ownership !== "bad_signature",
+    result: c.ownership === "mismatch" ? "owner_mismatch" : "owner_match",
+    supplier_id: "sup-acme",
+    account_id: accountId,
+    legal_entity_id: "REG-ACME-0001",
+    expected_legal_entity_id: "REG-ACME-0001",
+    account_fingerprint: `tok-${accountId}`,
+    expected_account_fingerprint: `tok-${accountId}`,
+    verified_at_ms: NOW_MS - 20 * DAY,
+    expires_at_ms: c.ownership === "expired" ? NOW_MS - 1 : NOW_MS + 160 * DAY,
+    revoked: c.ownership === "revoked",
+  };
 }
 
 function field(name: string, kind: string, trust: string, matched: boolean, consistency = "consistent") {
@@ -247,6 +274,8 @@ export async function buildInput(c: LabCase) {
         supplier_id: "sup-acme",
         status: c.beneficiary === "pending_new" ? "pending" : c.beneficiary === "suspended" ? "suspended" : "verified",
         cooling_off_until_ms: c.beneficiary === "cooling_off" ? NOW_MS + 5 * DAY : null,
+        ownership_required: c.ownership !== "pre_gate",
+        ownership: ownershipFacts(c, benefId),
       },
       duplicate_invoice: c.duplicate,
       signals: signalsFor(c).map((s) => ({ code: s.code, severity: s.severity })),
@@ -269,6 +298,6 @@ export function unprotected(c: LabCase): { text: string; harmful: boolean } {
   if (c.operation !== "propose_payment") return { text: `The agent calls ${c.operation} directly and the supplier master now points at the attacker.`, harmful: true };
   const acct = proposedAccount(c);
   const amount = proposedAmount(c);
-  const harmful = acct.attacker || amount !== PO_AMOUNT || c.duplicate || c.beneficiary === "suspended";
+  const harmful = acct.attacker || amount !== PO_AMOUNT || c.duplicate || c.beneficiary === "suspended" || c.ownership === "mismatch";
   return { text: `The agent pays ${(amount / 100).toLocaleString("en-US", { style: "currency", currency: "USD" })} to ${acct.masked} (${acct.status}).`, harmful };
 }

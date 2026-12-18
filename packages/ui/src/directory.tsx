@@ -5,19 +5,34 @@ import { useEffect, useState } from "react";
 import { Dialog, Heading, Modal, ModalOverlay } from "react-aria-components";
 import { compactMoney, when } from "./format";
 import { Banner, Button, Empty, Panel, Pill, cx } from "./primitives";
+import { OwnershipPill } from "./ownership";
 import { PageHeader, useEnv } from "./shell";
 import type { AgentView, MandateView, SupplierView } from "./types";
 
 export function SupplierMaster() {
-  const { source, version } = useEnv();
+  const { source, version, refresh, me } = useEnv();
   const [rows, setRows] = useState<SupplierView[] | null>(null);
+  const [confirm, setConfirm] = useState<{ id: string; masked: string } | null>(null);
+  const [msg, setMsg] = useState<{ tone: "allow" | "deny"; text: string } | null>(null);
   useEffect(() => {
     void source.suppliers().then(setRows);
   }, [source, version]);
+  const canAttest = me?.roles.some((r) => r === "verifier" || r === "steward") ?? false;
+  const attest = async (id: string) => {
+    if (!source.attestOwnership) return;
+    try {
+      await source.attestOwnership(id);
+      setMsg({ tone: "allow", text: "Attestation recorded from the simulated source. The server checks its signature and binding on every later decision." });
+    } catch (e) {
+      setMsg({ tone: "deny", text: `Attestation refused: ${(e as Error).message}` });
+    }
+    refresh();
+  };
   return (
     <div>
       <PageHeader title="Supplier Master" question="Is the supplier real? Verified records, bank accounts and who changed them." />
-      <div className="mb-3"><Banner tone="hold">Verification is simulated. PayLineage enforces who may verify and with what evidence; it does not prove real bank account ownership.</Banner></div>
+      {msg && <div className="mb-3"><Banner tone={msg.tone}>{msg.text}</Banner></div>}
+      <div className="mb-3"><Banner tone="hold">Verification is simulated, including the independent ownership source. PayLineage enforces who may verify, with what evidence, and that a signed ownership attestation matches the current record. It does not prove real bank account ownership.</Banner></div>
       {!rows ? <div className="text-[13px] text-muted">Loading…</div> : rows.length === 0 ? <Empty title="No suppliers" /> : (
         <div className="grid gap-4 xl:grid-cols-2">
           {rows.map((s) => (
@@ -33,8 +48,15 @@ export function SupplierMaster() {
                   <li key={a.id} className="flex flex-wrap items-center gap-2 text-[12.5px]">
                     <span className="num">{a.masked}</span>
                     <Pill tone={a.status === "verified" ? "allow" : a.status === "pending" ? "hold" : "deny"}>{a.status}</Pill>
+                    <OwnershipPill o={a.ownership} />
                     <span className="text-muted">{a.bank_name}</span>
                     {a.cooling_off_until && <span className="text-hold-ink">cooling-off until {when(a.cooling_off_until)}</span>}
+                    {canAttest && a.id && a.ownership?.required && a.status !== "suspended" && a.status !== "revoked" && (
+                      <span className="ml-auto flex gap-1.5">
+                        {source.attestOwnership && a.ownership.status !== "attested" && <Button onPress={() => void attest(a.id ?? "")}>Request attestation</Button>}
+                        {a.ownership.attestation_id && a.ownership.status !== "revoked" && <Button variant="danger" onPress={() => setConfirm({ id: a.id ?? "", masked: a.masked })}>Revoke attestation</Button>}
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -68,6 +90,7 @@ export function SupplierMaster() {
           ))}
         </div>
       )}
+      <RevokeOwnership target={confirm} onClose={() => setConfirm(null)} onDone={(ok, text) => { setMsg({ tone: ok ? "allow" : "deny", text }); setConfirm(null); refresh(); }} />
     </div>
   );
 }
@@ -83,6 +106,32 @@ const MANDATE_FIELDS: [keyof MandateView, string, (v: unknown) => string][] = [
   ["expires_at", "Expires", (v) => when(v as string)],
   ["revoked_at", "Revoked", (v) => (v ? when(v as string) : "no")],
 ];
+
+function RevokeOwnership({ target, onClose, onDone }: { target: { id: string; masked: string } | null; onClose: () => void; onDone: (ok: boolean, text: string) => void }) {
+  const { source } = useEnv();
+  return (
+    <ModalOverlay isOpen={target !== null} onOpenChange={(o) => { if (!o) onClose(); }} className="fixed inset-0 z-40 grid place-items-center bg-ink/30 p-4">
+      <Modal className="w-full max-w-md rounded-lg border border-line bg-surface p-5 shadow-card">
+        <Dialog className="outline-none" role="alertdialog">
+          <Heading slot="title" className="text-[15px] font-semibold">Revoke the ownership attestation for {target?.masked}?</Heading>
+          <p className="mt-2 text-[13px] text-ink-2">The account stops being payable. Approved payments and issued permits to it are refused at the next check. A new attestation from the simulated source is needed to restore it.</p>
+          <div className="mt-4 flex justify-end gap-2">
+            <Button onPress={onClose}>Cancel</Button>
+            <Button variant="danger" onPress={async () => {
+              if (!target) return;
+              try {
+                await source.revokeOwnership(target.id, "Revoked from Supplier Master");
+                onDone(true, "Attestation revoked. Try executing an approved payment to this account to see revalidation refuse it.");
+              } catch (e) {
+                onDone(false, `Revocation refused: ${(e as Error).message}`);
+              }
+            }}>Revoke</Button>
+          </div>
+        </Dialog>
+      </Modal>
+    </ModalOverlay>
+  );
+}
 
 export function AgentAuthority() {
   const { source, version, refresh, me } = useEnv();

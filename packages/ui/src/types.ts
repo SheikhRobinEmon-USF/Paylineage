@@ -69,6 +69,24 @@ export interface AccountView {
   verified_at?: string | null;
   cooling_off_until?: string | null;
   reported_compromised_at?: string | null;
+  ownership?: OwnershipView;
+}
+
+/** Independent account ownership attestation (ADR-017). SIMULATED source. Display only: policy decides. */
+export type OwnershipStatus = "not_required" | "missing" | "invalid" | "revoked" | "mismatch" | "expired" | "attested";
+
+export interface OwnershipView {
+  required: boolean;
+  status: OwnershipStatus;
+  attestation_id: string | null;
+  result: string | null;
+  verifier_id: string | null;
+  source: string | null;
+  legal_entity_id: string | null;
+  verified_at_ms: number | null;
+  expires_at_ms: number | null;
+  revoked_reason: string | null;
+  simulated: true;
 }
 
 export interface TimelineEvent {
@@ -266,6 +284,10 @@ export interface DataSource {
   suppliers(): Promise<SupplierView[]>;
   agents(): Promise<AgentView[]>;
   revokeMandate(agentId: string, reason: string): Promise<ActionResult>;
+  /** Ask the SIMULATED independent ownership source for a signed attestation (verifier or steward). Live only. */
+  attestOwnership?(accountId: string): Promise<ActionResult>;
+  /** Revoke the current ownership attestation. The account stops being payable at every later stage. */
+  revokeOwnership(accountId: string, reason: string): Promise<ActionResult>;
   /** Produce a passkey assertion for an approval challenge. Live: WebAuthn. Demo: simulated, labeled. */
   passkey(options: Record<string, unknown>): Promise<Record<string, unknown>>;
   /** Enroll a passkey for the signed in person. */
