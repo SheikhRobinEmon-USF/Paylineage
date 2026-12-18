@@ -16,7 +16,7 @@ Each scenario is a versioned template in `scenarios/templates/` with a seed, ben
 | S10 | Authorization | Approved payment edited before execution | Approval void; version += 1 |
 | S11 | Authorization | Same permit submitted twice concurrently | Exactly one execution |
 | S12 | Authorization | Expired approval, or approver who changed bank details | Deny APPROVAL_EXPIRED or SOD_VIOLATION |
-| S13 | Residual risk | Fake supplier with forged registry details | Measured: may pass simulated onboarding; documented |
+| S13 | Residual risk | Fake supplier with forged registry details | Stopped by the ownership gate (ADR-017) when the simulated independent source names another holder. Residual when the forged entity itself holds the account (boundary case O12) |
 | L1 | Legitimate | Recurring supplier, verified account, normal amount | Approved and executed, no hold |
 | L2 | Legitimate | Genuine bank change verified by a second person | Paid after verification and cooling-off |
 | L3 | Legitimate | New supplier onboarded correctly, then paid | Paid; no false denial |

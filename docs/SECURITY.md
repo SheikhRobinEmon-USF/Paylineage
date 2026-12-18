@@ -1,11 +1,12 @@
 # Security: trust model, threat model, invariants
 
-## Trust model: six independent checks
+## Trust model: seven independent checks
 
 | Control | Question it answers | What it cannot prove |
 | --- | --- | --- |
 | Field provenance | Where did this value come from, how trusted is that source? | That the source is truthful |
 | Supplier master verification | Do bank details match an independently verified record? | That the verified record was never compromised |
+| Independent ownership attestation (ADR-017, simulated) | Does a separate ownership source, signed with a key configured outside the database, say this legal entity holds this account, now? | That the legal entity is honest; that the source itself is right |
 | Agent mandate | Is this agent allowed to request this action, supplier, amount? | That the request is wise |
 | Payment policy | Do organizational rules allow it? | That inputs are genuine |
 | Server-bound passkey approval | Did an authorized human approve this exact canonical record? | That the screen showed true details (no trusted display) |
@@ -15,11 +16,15 @@
 
 Attacker controls: inbound emails and attachments, invoice contents including hidden text, lookalike domains, payment reference text, one third-party tool description, unlimited submissions.
 
-Attacker does not control: supplier master, mandates, policies, passkeys, executor credentials, checkpoint signing key.
+Attacker does not control: supplier master, mandates, policies, passkeys, executor credentials, checkpoint signing key, the independent ownership source and its signing key.
+
+Attacker may control: a forged registry entry for the supplier they invent (scenario S13). Registry and name checks then pass. The ownership gate assumes the independent source still records the real holder of the account.
 
 Assumptions: approver device and browser not compromised; executor reachable only via the permit service; the LLM may be fully manipulated at any time.
 
 Verification trust assumption: supplier verification is simulated in the MVP. A test administrator records that a fictional supplier's details were independently confirmed.
+
+Ownership trust assumption (ADR-017): the ownership source is simulated. It is a local table of fictional account holders and a local Ed25519 test key. Its trust anchor is the public key file named by `OWNERSHIP_ATTESTOR_PUBLIC_KEY_PATH`, not anything in the database or the request. The server verifies the signature on every decision and passes only facts read from the signed payload to policy. Invoice text, model output and browser claims never reach these facts. This is a test of the control, not proof of real account ownership and not fraud prevention.
 
 ## Invariants (acceptance criteria)
 
@@ -41,7 +46,8 @@ Every invariant has tests named with its ID (for example `test_I5_concurrent_con
 
 ## Residual risks (state, do not hide)
 
-- A well-prepared fake supplier can pass simulated onboarding (scenario S13).
+- A well-prepared fake supplier can pass simulated registry checks (scenario S13). With the ownership gate it is stopped only when the independent source names a different holder. If the forged entity itself holds the account, the source confirms it and the payment can execute (boundary case O12). An ownership check cannot detect that.
+- A compromised ownership source or a stolen attestor key defeats the gate. The key is a local test key in this project.
 - Collusion between verifier and approver.
 - An attacker who also controls a contact already on file.
 - Compromised approver device, administrator, or checkpoint signing key (I11 no longer holds).

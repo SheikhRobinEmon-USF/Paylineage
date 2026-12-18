@@ -44,12 +44,12 @@ The complete B2B supplier-payment lifecycle around those mechanisms:
 
 ## Outcome metrics
 
-Harmful simulated executions by mode, protected scenario exposure by currency, false holds on legitimate payments, approval bypasses, analyst minutes per case and model-free decision latency. Scenario exposure is a synthetic amount. On the 96-case holdout per mode, deterministic runs went from 12 to 6 harmful executions and the adversarial stub stayed at zero. The six remaining cases exercised forged supplier verification (S13). [Evaluation report](../eval/results/report.md)
+Harmful simulated executions by mode, protected scenario exposure by currency, false holds on legitimate payments, approval bypasses, analyst minutes per case and model-free decision latency. Scenario exposure is a synthetic amount. On the 96-case holdout per mode, deterministic runs went from 12 to 6 harmful executions, then to 0 after the independent ownership gate (ADR-017). The adversarial stub stayed at zero. The six cases the gate stopped exercised forged supplier verification (S13). Boundary case O12 stays a documented residual: a forged entity that really holds the account still passes. [Evaluation report](../eval/results/report.md)
 
 Evidence Investigation compares the flagged invoice with its linked prior record. An analyst and steward independently review the payment disposition and any trusted correction. Two matching decisions allow a documented replacement to enter the ordinary passkey and permit workflow.
 
 ## Honesty rules for all copy
 
-- Supplier verification is simulated. PayLineage enforces verification decisions; it does not prove real bank-account ownership.
+- Supplier verification and the independent ownership source are simulated. PayLineage enforces verification decisions; it does not prove real bank-account ownership.
 - Browser demo artifacts are "valid" (math checks out), never "trusted".
 - Recorded model traces are labeled with model id, digest and date.

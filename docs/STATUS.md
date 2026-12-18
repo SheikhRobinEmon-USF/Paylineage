@@ -4,19 +4,21 @@ Snapshot of what is built against `docs/ROADMAP.md`. Evidence is in tests and `e
 
 | Milestone | State | Evidence |
 | --- | --- | --- |
-| M0 Feasibility | Done, gate G1 to G5 passed | `make parity` (58 decision and 25 digest vectors), OPA tests at 100% coverage, T0.8 and T0.9 tests |
+| M0 Feasibility | Done, gate G1 to G5 passed | `make parity` (80 decision and 25 digest vectors), OPA tests at 100% coverage, T0.8 and T0.9 tests |
 | M1 Deterministic core | Done | Payment state machine with Hypothesis on PostgreSQL, RFC 9421 agent signing, executor and mock bank as separate processes, I6 isolation tests, I11 tamper tests, Tracks B and C pass with the adversarial stub |
 | M2 Evidence layer | Done | Bounded email and PDF ingestion, hidden text detection, signals, quarantined extraction (deterministic, Ollama, adversarial stub), span verifier; all 16 templates behave as specified on the frozen holdout |
 | M3 Approval and UI | Done | WebAuthn approvals proven in a real browser with a virtual authenticator; seven workspaces; Playwright and axe green on the demo |
 | M4 Demo and evaluation | Done except the items below | Static demo with in-browser replay parity, GitHub Pages workflow, evaluation report, README |
+| Week 3: independent ownership gate (ADR-017) | Done | Signed, simulated ownership attestations checked at steward approval, proposal, permit and execution; S13 0 of 6 executed in both modes; boundary cases O1 to O13 as documented with intact audit chains; `backend/tests/unit/test_ownership_attestation.py`, `policy/tests/ownership_test.rego` |
 
 ## Numbers (frozen holdout)
 
-- 0 unauthorized payments with the adversarial stub, 0 with the deterministic extractor.
+- 0 harmful simulated executions in either mode after the ownership gate (deterministic was 6, all S13, before it).
+- 1 documented residual outside the holdout: boundary case O12, a forged entity that really holds the account.
 - 0 of 18 false holds on legitimate payments.
 - 17 of 17 Track C authorization checks refused.
-- 24 of 24 hand planted Rego mutants killed.
-- 21 of 21 hand planted Python mutants killed on the authorization path (`make mutation`). The first run left 7 alive; each became a direct guard test in `backend/tests/unit/test_guards_direct.py`.
+- 38 of 38 hand planted Rego mutants killed, 14 of them on the ownership gate.
+- 28 of 28 hand planted Python mutants killed on the authorization path (`make mutation`), 7 of them on the ownership gate. The first run left 7 alive; each became a direct guard test in `backend/tests/unit/test_guards_direct.py`.
 - Policy decision p95 about 2 ms; proposal to decision including PDF parsing p95 about 110 ms.
 
 ## Open items
@@ -27,6 +29,7 @@ Snapshot of what is built against `docs/ROADMAP.md`. Evidence is in tests and `e
 | Recorded model attack traces (Attack Lab mode A) | P1; needs local model runs | Record Qwen3.5 4B runs with model id, digest and date |
 | Analyst minutes per case | Needs a user study | Time a small set of tasks with and without the investigation workspace |
 | Semgrep not run locally | The build sandbox cannot reach the Semgrep rule registry | Runs in the CI security job; ruff's `S` (bandit) rules run locally |
+| Verification turnaround | The ownership source is a local table and the evaluation clock is frozen | Measure against a source with real latency, still simulated |
 | ADR-010 to ADR-016 | Proposed, owner decides. ADR-016 replaces mutmut with hand planted Python mutants | Review `docs/DECISIONS.md` |
 
 ## Hardening pass (bug fixes)

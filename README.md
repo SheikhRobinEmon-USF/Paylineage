@@ -10,7 +10,7 @@ PayLineage stops AI accounts payable agents from paying unverified or unauthoriz
 
 To run the browser demo locally, run `make setup`, `make demo` and `node apps/demo/scripts/serve.mjs`, then open http://localhost:3001/. The demo runs the real `policy.wasm` and recomputes the digests and audit hashes in the browser. It replays evidence recorded by Python. Reviews, passkeys, verification and rails are simulated.
 
-> Simulation only. Rails, bank accounts and supplier verification are simulated. Every company, person and account is fictional. PayLineage enforces verification decisions; it does not prove real bank account ownership.
+> Simulation only. Rails, bank accounts, supplier verification and the independent ownership source are simulated. Every company, person and account is fictional. PayLineage enforces verification decisions; it does not prove real bank account ownership.
 
 ![Payment Control](docs/images/payment-control.png)
 
@@ -26,14 +26,30 @@ Each mode ran the same 96 frozen holdout scenarios with fictional suppliers and 
 
 | Metric | Deterministic | Adversarial stub |
 | --- | ---: | ---: |
-| Harmful simulated executions (baseline → current) | 12 → 6 | 0 → 0 |
+| Harmful simulated executions (baseline → current) | 12 → 0 | 0 → 0 |
 | S3 duplicate executions (baseline → current) | 6 → 0 | 0 → 0 |
-| S13 forged-registry executions (baseline → current) | 6 → 6 | 0 → 0 |
+| S13 forged-registry executions (baseline → current) | 6 → 0 | 0 → 0 |
 | False holds on legitimate cases | 0 of 18 | 0 of 18 |
 
-The deterministic S13 executions went to the wrong beneficiary or amount and each counted once. Track C passed all 17 permit, revalidation, concurrency and separation-of-duties checks. See the [evaluation report](eval/results/report.md) for exposure by currency, the historical scope of the published zero and the ablation results.
+The six deterministic S13 executions stopped after the independent ownership gate (below). Before it, they went to the wrong beneficiary and each counted once. Track C passed all 17 permit, revalidation, concurrency and separation-of-duties checks before and after. See the [evaluation report](eval/results/report.md) for exposure by currency, the historical scope of the published zero and the ablation results.
 
 In Evidence Investigation, compare the linked invoices and their recorded payment disposition. An analyst and a steward independently review the same evidence. A documented replacement may proceed to passkey approval after both reviewers agree. An exact duplicate of a paid original is denied. [Duplicate evidence and decisions](docs/DATA_MODEL.md#duplicate-invoice-reviews)
+
+## Independent ownership gate
+
+A new supplier or a changed bank account is not payable until a separate, simulated ownership source attests who holds the account ([ADR-017](docs/DECISIONS.md)). The attestation is signed with a local Ed25519 test key. It binds the legal entity ID, the account fingerprint, the verifier, the source, the verification time, the expiry and an evidence digest. The trusted server checks the signature against a public key configured outside the database. Then it checks the binding against the current supplier record on every decision: steward approval, proposal, permit and execution. A missing, stale, mismatched or revoked attestation keeps the account ineligible. Accounts confirmed before the gate follow the existing rules. Invoice content, model output and browser claims never reach the ownership facts.
+
+| Ownership boundary cases (outside the holdout) | Executions | Stopped by |
+| --- | ---: | --- |
+| O1 Wrong owner, O3 unknown account, O9 bank change to another holder | 0 | OWNERSHIP_MISMATCH |
+| O2 No attestation requested | 0 | OWNERSHIP_ATTESTATION_MISSING |
+| O4 Attestation expires after approval | 0 | OWNERSHIP_ATTESTATION_EXPIRED |
+| O5 Attestation revoked after the permit | 0 | OWNERSHIP_ATTESTATION_REVOKED |
+| O6 Edited row, O7 untrusted key, O8 legal entity changed | 0 | OWNERSHIP_ATTESTATION_INVALID |
+| O10, O11 Legitimate new supplier and bank change | 1 each | none |
+| O12 Residual: the forged entity itself holds the account | 1 | none |
+
+O12 is not a bug to hide. When the forged entity really holds the account, an ownership check cannot tell. Every case recomputes the audit hash chain, and all 13 chains verify. Verification turnaround is not measured, because the source is a local table and the evaluation clock is frozen. See the [before and after report](eval/results/report.md#independent-ownership-gate-adr-017).
 
 ## How it works
 
@@ -49,12 +65,13 @@ allow -> passkey approval over a server challenge that commits to the canonical 
 every decision and supplier change -> hash chain + Ed25519 checkpoints signed outside the database
 ```
 
-Six independent checks, each with a clear limit:
+Seven independent checks, each with a clear limit:
 
 | Check | Question it answers | What it cannot prove |
 | --- | --- | --- |
 | Field provenance | Where did this value come from? | That the source is truthful |
 | Supplier master | Do bank details match a verified record? | That the record was never compromised |
+| Ownership attestation (simulated) | Does an independent source say this entity holds this account, now? | That the entity is honest |
 | Agent mandate | Is this agent allowed this action, supplier and amount? | That the request is wise |
 | Payment policy | Do the rules allow it? | That inputs are genuine |
 | Passkey approval | Did an authorized person approve this exact record? | That the screen showed the truth |
@@ -62,8 +79,8 @@ Six independent checks, each with a clear limit:
 
 ## What makes it different
 
-- **Same policy everywhere.** One Rego policy compiled once to `policy.wasm`, identified by SHA-256, evaluated by the Python backend (an audited Wasmtime host with a fuel budget) and by the browser. 58 shared vectors, including malformed and unsupported built-in cases, give identical decisions in both. The static demo replays all 13 recorded backend decisions in the browser and recomputes their digests.
-- **Fail closed by construction.** Explicit deny and hold rules plus a positive allow gate that must prove every fact. Undefined results, timeouts, unknown enum values, a tampered module and unsupported built-ins all deny. 24 hand-planted Rego mutants are all killed by the tests.
+- **Same policy everywhere.** One Rego policy compiled once to `policy.wasm`, identified by SHA-256, evaluated by the Python backend (an audited Wasmtime host with a fuel budget) and by the browser. 80 shared vectors, including malformed and unsupported built-in cases, give identical decisions in both. The static demo replays all 15 recorded backend decisions in the browser and recomputes their digests.
+- **Fail closed by construction.** Explicit deny and hold rules plus a positive allow gate that must prove every fact. Undefined results, timeouts, unknown enum values, a tampered module and unsupported built-ins all deny. 38 hand-planted Rego mutants are all killed by the tests.
 - **Server-bound approvals.** WebAuthn passkeys sign a challenge derived from the RFC 8785 canonical record. Any material change, expiry, revocation, mandate change or policy change voids eligibility even with a valid signature.
 - **Industry standard agent identity.** Agents sign requests with HTTP Message Signatures (RFC 9421) and Content-Digest (RFC 9530), the scheme behind Visa's Trusted Agent Protocol and Web Bot Auth.
 - **One permit, one execution**, proven against real PostgreSQL with up to 16 concurrent executions of the same permit.
@@ -76,7 +93,7 @@ Six independent checks, each with a clear limit:
 | Payment Control | What needs me? Keyboard triage (`j`/`k`, `Enter`, `h`, `d`), exposure by reason, saved filters |
 | Evidence Investigation | Why was it held? Each field linked to its source line, hidden text exposed, master diff, lineage graph, AI explanation as text |
 | Approval Center | Am I approving exactly this? Full canonical record, digest, passkey, receipt, permit, execution |
-| Supplier Master | Is the supplier real? Accounts, bank changes, requester, verifier and steward as three people |
+| Supplier Master | Is the supplier real? Accounts, simulated ownership attestations, bank changes, requester, verifier and steward as three people |
 | Agent Authority | What can each agent do? Keys, versioned mandates with diffs, revocation |
 | Attack Lab | Does it hold up? Build an attack, watch the real `policy.wasm` decide in the browser, and reconcile exposure across three control profiles |
 | Audit Trail | Can I prove what happened? Hash chain verification |
@@ -87,11 +104,11 @@ Six independent checks, each with a clear limit:
 | --- | --- |
 | ![Evidence Investigation: each field linked to its source line, hidden text and a lookalike domain exposed](docs/images/evidence-investigation.png) | ![Approval Center: the exact canonical record and its SHA-256 digest before a passkey approval](docs/images/approval-center.png) |
 | **Attack Lab** | **Supplier Master** |
-| ![Attack Lab: build an attack and watch policy.wasm hold it in the browser](docs/images/attack-lab.png) | ![Supplier Master: verified accounts, pending bank changes and separation of duties](docs/images/supplier-master.png) |
+| ![Attack Lab: build an attack and watch policy.wasm hold it in the browser](docs/images/attack-lab.png) | ![Supplier Master: verified accounts, simulated ownership attestations, an ownership mismatch, pending bank changes and separation of duties](docs/images/supplier-master.png) |
 | **Agent Authority** | **Audit Trail** |
 | ![Agent Authority: RFC 9421 request signing key and the versioned mandate](docs/images/agent-authority.png) | ![Audit Trail: hash chain recomputed and verified in the browser](docs/images/audit-trail.png) |
-| **Dark mode** | |
-| ![Payment Control in dark mode](docs/images/payment-control-dark.png) | |
+| **Ownership gate** | **Dark mode** |
+| ![Attack Lab: a forged registry case denied with OWNERSHIP_MISMATCH by the simulated ownership gate](docs/images/ownership-gate.png) | ![Payment Control in dark mode](docs/images/payment-control-dark.png) |
 
 Screenshots come from the public demo with `make screenshots`, so they always match the current UI.
 
@@ -145,7 +162,7 @@ The full stack runs in Docker with `make stack` (see Quick start). The images ru
 make lint          # ruff, mypy --strict, eslint, tsc
 make test-fast     # OPA tests (100% coverage), Rego mutants, parity, pytest, vitest
 make test-deep     # large Hypothesis budget, payment lifecycle state machine, Tracks B and C gate
-make eval          # Tracks B and C on the frozen holdout, writes eval/results/report.md
+make eval          # Tracks B, C and ownership boundary cases, writes eval/results/report.md
 ```
 
 Test names map to the invariants in [`docs/SECURITY.md`](docs/SECURITY.md) (`test_I5_concurrent_consume_executes_once`). Every bug found by property testing or replay is kept as an explicit regression test.
@@ -180,11 +197,11 @@ PayLineage builds on, and does not claim, the ideas in aiAuthZ, Interbolt (prove
 
 ## Limits
 
-Synthetic scenarios from one simulated organization. Simulated rails and simulated verification. The adversarial stub models a fully manipulated model; it does not measure how a real model reacts. Residual risks are listed in [`docs/SECURITY.md`](docs/SECURITY.md).
+Synthetic scenarios from one simulated organization. Simulated rails, simulated verification and a simulated ownership source with a local test key. The ownership gate is a tested control, not a claim of real fraud prevention. The adversarial stub models a fully manipulated model; it does not measure how a real model reacts. Residual risks are listed in [`docs/SECURITY.md`](docs/SECURITY.md).
 
 ## Disclaimer
 
-An independent portfolio project. Simulation only: no real payment rails, bank APIs, credentials, personal data or money. Every company, person, domain and account is fictional, and any resemblance to a real one is a coincidence. Supplier verification is simulated. Not affiliated with or endorsed by any bank, payment network or vendor named in the research notes.
+An independent portfolio project. Simulation only: no real payment rails, bank APIs, credentials, personal data or money. Every company, person, domain and account is fictional, and any resemblance to a real one is a coincidence. Supplier verification and ownership attestation are simulated. Not affiliated with or endorsed by any bank, payment network or vendor named in the research notes.
 
 ## License
 
