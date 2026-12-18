@@ -16,6 +16,23 @@
       "beneficiary": {
         "account_id": "acct-acme-1",
         "cooling_off_until_ms": null,
+        "ownership": {
+          "account_fingerprint": "acct_fp_1",
+          "account_id": "acct-acme-1",
+          "attestation_id": "att-1",
+          "expected_account_fingerprint": "acct_fp_1",
+          "expected_legal_entity_id": "REG-ACME-0001",
+          "expires_at_ms": 1814688000000,
+          "legal_entity_id": "REG-ACME-0001",
+          "result": "owner_match",
+          "revoked": false,
+          "schema": "paylineage.ownership_attestation.v1",
+          "signature_valid": true,
+          "source": "simulated_ownership_directory",
+          "supplier_id": "sup-acme",
+          "verified_at_ms": 1799136000000
+        },
+        "ownership_required": true,
         "status": "suspended",
         "supplier_id": "sup-acme"
       },

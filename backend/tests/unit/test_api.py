@@ -210,3 +210,28 @@ def test_agent_invoice_view_has_no_raw_text(world: World, api: tuple[TestClient,
     data = r.json()
     assert "text" not in json.dumps(data).lower() or "note" in data
     assert data["fields"]["beneficiary_account"].startswith("••••")
+
+
+def test_I9_ownership_attestation_over_http(world: World, api: tuple[TestClient, Shop]) -> None:
+    """The server asks the simulated source itself; a client cannot hand it an attestation."""
+    c, shop = api
+    _login(c, "ana1")
+    r = c.post(f"/v1/accounts/{shop.account_id}/ownership-attestations")
+    assert r.status_code == 403
+    _login(c, "ver2")
+    forged = {"result": "owner_match", "signature": "AAAA", "key_id": "own-attacker"}
+    r = c.post(f"/v1/accounts/{shop.account_id}/ownership-attestations", json=forged)
+    assert r.status_code == 200, r.text
+    assert r.json()["result"] == "owner_match"
+    assert r.json()["ownership"]["simulated"] is True
+    sup = c.get(f"/v1/suppliers/{shop.supplier_id}").json()
+    assert sup["accounts"][0]["ownership"]["status"] == "attested"
+    r = c.post(f"/v1/accounts/{shop.account_id}/ownership-attestations/revoke", json={"reason": "x"})
+    assert r.status_code == 422
+    _login(c, "stw1")
+    r = c.post(
+        f"/v1/accounts/{shop.account_id}/ownership-attestations/revoke", json={"reason": "holder changed"}
+    )
+    assert r.status_code == 200
+    sup = c.get(f"/v1/suppliers/{shop.supplier_id}").json()
+    assert sup["accounts"][0]["ownership"]["status"] == "revoked"

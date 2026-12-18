@@ -271,7 +271,13 @@ def test_devkeys_creates_group_readable_keys_and_keeps_existing(tmp_path: Path) 
     from paylineage.devkeys import ensure_keys
 
     made = ensure_keys(tmp_path)
-    assert len(made) == 2
+    # checkpoint, agent, and the simulated ownership source's key pair (ADR-017)
+    assert sorted(p.name for p in made) == [
+        "agent_ed25519.pem",
+        "checkpoint_ed25519.pem",
+        "ownership_attestor_ed25519.pem",
+        "ownership_attestor_ed25519.pub.pem",
+    ]
     before = {p.name: p.read_bytes() for p in made}
     assert all(p.stat().st_mode & 0o777 == 0o640 for p in made)
     assert ensure_keys(tmp_path) == []

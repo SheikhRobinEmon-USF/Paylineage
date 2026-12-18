@@ -46,6 +46,7 @@ from paylineage.domain.enums import (
     SupplierStatus,
     trust_for,
 )
+from paylineage.ownership.service import facts as ownership_facts
 from paylineage.payments.duplicates import policy_status
 from paylineage.payments.record import compute_digest
 
@@ -329,6 +330,10 @@ def build_payment_input(
                 "supplier_id": acct.supplier_id,
                 "status": acct.status,
                 "cooling_off_until_ms": to_ms(acct.cooling_off_until) if acct.cooling_off_until else None,
+                "ownership_required": bool(acct.ownership_required),
+                # Re-verified on every evaluation, so expiry or revocation after
+                # approval removes eligibility at permit and execution (I4).
+                "ownership": ownership_facts(session, acct),
             },
             "duplicate_invoice": inv.duplicate_of is not None,
             "duplicate_resolution": duplicate_resolution,

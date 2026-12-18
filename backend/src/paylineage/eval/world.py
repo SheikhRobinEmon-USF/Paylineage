@@ -33,6 +33,7 @@ from paylineage.db.models import (
     Supplier,
     SupplierBankAccount,
     User,
+    VaultValue,
 )
 from paylineage.db.vault import account_token, mask_account, normalize_account, store_account
 from paylineage.domain.clock import Clock
@@ -43,6 +44,8 @@ from paylineage.executor import service as executor
 from paylineage.mockbank.app import Ledger, TransferIn
 from paylineage.onboarding import service as onboarding
 from paylineage.onboarding import simulated
+from paylineage.ownership import attestor as ownership_source
+from paylineage.ownership import service as ownership
 from paylineage.payments import service as payments
 from paylineage.permits import service as permits
 from paylineage.policy.engine import PolicyEngine
@@ -254,12 +257,45 @@ class World:
                 ctx, self.actor("ver1"), rid, onboarding.VerificationClaim("simulated_validation_service")
             )
         with self.tx() as ctx:
-            onboarding.steward_approve(ctx, self.actor("stw1"), rid)
-        with self.tx() as ctx:
             acct = ctx.session.execute(
                 select(SupplierBankAccount).where(SupplierBankAccount.supplier_id == sid)
             ).scalar_one()
-            return sid, acct.id
+            aid = acct.id
+        # The independent source knows this fictional supplier owns the account (ADR-017).
+        self.register_owner(account, registry_id)
+        self.attest_ownership(aid, by="ver1")
+        with self.tx() as ctx:
+            onboarding.steward_approve(ctx, self.actor("stw1"), rid)
+        return sid, aid
+
+    # ---------- independent ownership source (SIMULATED, ADR-017) ----------
+
+    def register_owner(self, account: str, owner_entity_id: str) -> None:
+        """Simulation setup: the independent source's own record of who owns an account."""
+        with self.tx() as ctx:
+            ownership_source.register_owner(ctx.session, account, owner_entity_id, now=ctx.now())
+
+    def attest_ownership(self, account_id: str, *, by: str = "ver1") -> str:
+        with self.tx() as ctx:
+            return ownership.request_attestation(ctx, self.actor(by), account_id).result
+
+    def revoke_ownership(
+        self, account_id: str, *, by: str = "stw1", reason: str = "source withdrew it"
+    ) -> None:
+        with self.tx() as ctx:
+            ownership.revoke_attestation(ctx, self.actor(by), account_id, reason)
+
+    def case_account(self, request_id: str) -> tuple[str, str, str | None]:
+        """(account id, raw fictional account, supplier registry id) for an onboarding case."""
+        with self.tx() as ctx:
+            req = onboarding.get_request(ctx, request_id, lock=False)
+            acct = ctx.session.get(SupplierBankAccount, req.bank_account_id)
+            sup = ctx.session.get(Supplier, req.supplier_id)
+            assert acct is not None
+            assert sup is not None
+            raw = ctx.session.get(VaultValue, acct.account_token)
+            assert raw is not None
+            return acct.id, raw.value, sup.registry_id
 
     def bank_change(
         self,
@@ -283,8 +319,17 @@ class World:
             return req.id
 
     def verify_bank_change(
-        self, request_id: str, *, verifier: str = "ver2", steward: str = "stw1", confirmed: bool = True
+        self,
+        request_id: str,
+        *,
+        verifier: str = "ver2",
+        steward: str = "stw1",
+        confirmed: bool = True,
+        owner: str | None = "supplier",
+        attest: bool = True,
     ) -> None:
+        """`owner` is who the independent source says holds the new account:
+        "supplier" (the supplier's own legal entity), another entity ID, or None (no record)."""
         with self.tx() as ctx:
             onboarding.assign_verifier(ctx, self.actor(steward), request_id, self.actor(verifier))
         with self.tx() as ctx:
@@ -294,6 +339,11 @@ class World:
                 request_id,
                 onboarding.VerificationClaim("callback_on_file", callback_confirmed=confirmed),
             )
+        account_id, raw, registry_id = self.case_account(request_id)
+        if owner is not None:
+            self.register_owner(raw, (registry_id or "") if owner == "supplier" else owner)
+        if attest:
+            self.attest_ownership(account_id, by=verifier)
         with self.tx() as ctx:
             onboarding.steward_approve(ctx, self.actor(steward), request_id)
 

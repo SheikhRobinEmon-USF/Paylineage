@@ -42,6 +42,25 @@ good_fields := [
 	field("supplier_name", "email_attachment", "untrusted_external", true),
 ]
 
+# A current, signed attestation that binds sup-acme, acct-acme-1, its legal
+# entity and its account fingerprint (ADR-017).
+ownership := {
+	"attestation_id": "att-1",
+	"schema": "paylineage.ownership_attestation.v1",
+	"source": "simulated_ownership_directory",
+	"signature_valid": true,
+	"result": "owner_match",
+	"supplier_id": "sup-acme",
+	"account_id": "acct-acme-1",
+	"legal_entity_id": "REG-ACME-0001",
+	"expected_legal_entity_id": "REG-ACME-0001",
+	"account_fingerprint": "acct_fp_1",
+	"expected_account_fingerprint": "acct_fp_1",
+	"verified_at_ms": now_ms - (10 * day_ms),
+	"expires_at_ms": now_ms + (170 * day_ms),
+	"revoked": false,
+}
+
 approval(id, who) := {
 	"approval_id": id,
 	"approver_id": who,
@@ -74,7 +93,14 @@ payment := {
 	"daily_total_minor": 0,
 	"fields": good_fields,
 	"supplier": {"supplier_id": "sup-acme", "status": "verified", "has_verified_account": true},
-	"beneficiary": {"account_id": "acct-acme-1", "supplier_id": "sup-acme", "status": "verified", "cooling_off_until_ms": null},
+	"beneficiary": {
+		"account_id": "acct-acme-1",
+		"supplier_id": "sup-acme",
+		"status": "verified",
+		"cooling_off_until_ms": null,
+		"ownership_required": true,
+		"ownership": ownership,
+	},
 	"duplicate_invoice": false,
 	"signals": [],
 	"hold_clearances": [],

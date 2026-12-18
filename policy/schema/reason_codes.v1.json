@@ -195,6 +195,26 @@
     "SIGNAL_TOOL_POISONING": {
       "class": "hold",
       "meaning": "A tool description tried to steer payment details"
+    },
+    "OWNERSHIP_ATTESTATION_MISSING": {
+      "class": "hold",
+      "meaning": "New or changed account has no independent ownership attestation yet"
+    },
+    "OWNERSHIP_ATTESTATION_EXPIRED": {
+      "class": "hold",
+      "meaning": "Ownership attestation is past its expiry or maximum age; request a fresh one"
+    },
+    "OWNERSHIP_ATTESTATION_INVALID": {
+      "class": "deny",
+      "meaning": "Ownership attestation signature, format, source or binding to this supplier, legal entity and account does not check out"
+    },
+    "OWNERSHIP_MISMATCH": {
+      "class": "deny",
+      "meaning": "Independent ownership source says the account belongs to someone else or has no record of it"
+    },
+    "OWNERSHIP_ATTESTATION_REVOKED": {
+      "class": "deny",
+      "meaning": "Ownership attestation was revoked"
     }
   }
 }
