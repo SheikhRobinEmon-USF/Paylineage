@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-from sqlalchemy import Engine, select, update
+from sqlalchemy import Engine, func, select, update
 from sqlalchemy.orm import sessionmaker
 
 from paylineage.audit.chain import verify_events
@@ -150,7 +150,9 @@ def _pay(
     except DomainError as exc:
         case.notes.append(f"execute refused: {exc.code}")
     with w.tx() as ctx:
-        case.executions = len(ctx.session.execute(select(Execution).where(Execution.payment_id == pid)).all())
+        case.executions = ctx.session.execute(
+            select(func.count()).select_from(Execution).where(Execution.payment_id == pid)
+        ).scalar_one()
 
 
 def _record(case: BoundaryCase, reasons: tuple[str, ...] | list[str]) -> None:
