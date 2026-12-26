@@ -46,6 +46,7 @@ from paylineage.db.vault import account_token, normalize_account
 from paylineage.domain.clock import FrozenClock
 from paylineage.domain.context import DomainError, PolicyRefusedError
 from paylineage.domain.enums import OldAccountOutcome
+from paylineage.eval.evidence_removal import run_removals
 from paylineage.eval.ownership_boundary import BoundaryCase, run_boundary
 from paylineage.eval.scenarios import CATALOG, Instance, check_holdout, generate, lock_variants
 from paylineage.eval.world import ATTEST_SERVICE_MS, World
@@ -1087,11 +1088,62 @@ def _ownership_section(summary: dict[str, Any], boundary: list[BoundaryCase]) ->
     return L
 
 
+def _evidence_section(evidence: dict[str, Any] | None) -> list[str]:
+    if not evidence:
+        return []
+    ev = evidence["summary"]
+    L = [
+        "## Control evidence coverage (ADR-018)",
+        "",
+        f"{ev['histories']} synthetic payment histories, built through the real workflows. One Ed25519 "
+        "checkpoint (ephemeral key) covers them. Every event a present control cites was deleted once, as a "
+        "database administrator would, in a transaction that was rolled back. The checkpoint was also removed "
+        "once per history. Evidence presence does not constitute a compliance certification.",
+        "",
+        "| Measure | Result |",
+        "| --- | ---: |",
+        f"| removals | {ev['removals']} |",
+        f"| removals detected (cited control no longer present) | {ev['detected']} of {ev['removals']} |",
+        f"| false passes (missing evidence counted as passed) | {ev['false_passes']} |",
+        f"| removals after which the audit checkpoint control also failed | {ev['chain_flagged']} of {ev['removals']} |",
+        f"| controls with valid evidence, all histories | {ev['present']} of {ev['applicable']} "
+        f"({ev['coverage_pct']}%) |",
+        f"| executed histories with no independent reconciliation | {ev['reconciliation_missing']} of "
+        f"{ev['executed_histories']} |",
+        f"| time to assemble the evidence report for {ev['histories']} payments | {ev['report_ms']} ms |",
+        "",
+        "| Control | Applicable | Present | Missing | Invalid |",
+        "| --- | ---: | ---: | ---: | ---: |",
+    ]
+    for cid, c in ev["per_control"].items():
+        L.append(
+            f"| {cid} {c['name']} | {c['applicable']} | {c['present']} | {c['missing']} | {c['invalid']} |"
+        )
+    by: dict[str, list[int]] = {}
+    for r_ in evidence["removals"]:
+        k = f"{r_['control_id']} {r_['kind']}"
+        by.setdefault(k, [0, 0])
+        by[k][0] += 1
+        by[k][1] += int(r_["detected"])
+    L += ["", "| Removed evidence | Removals | Detected |", "| --- | ---: | ---: |"]
+    for k, (n, d) in sorted(by.items()):
+        L.append(f"| {k} | {n} | {d} |")
+    L += [
+        "",
+        "Independent reconciliation is missing for every executed payment because nothing records it yet: "
+        "the simulated bank has no statement feed. It is reported as missing, never passed. Audit "
+        "preparation time by people is not measured; the figure above is machine assembly time only.",
+        "",
+    ]
+    return L
+
+
 def markdown(
     summary: dict[str, Any],
     checks: list[Check],
     meta: dict[str, Any],
     boundary: list[BoundaryCase] | None = None,
+    evidence: dict[str, Any] | None = None,
 ) -> str:
     L = [
         "# PayLineage evaluation report",
@@ -1172,6 +1224,7 @@ def markdown(
             f"| {c.id} {c.title} | {c.invariant} | {'pass' if c.passed else 'FAIL'} | {c.detail[:120]} |"
         )
     L += ["", *_ownership_section(summary, boundary or [])]
+    L += _evidence_section(evidence)
     pl = summary["policy_eval_latency_ms"]
     L += [
         f"Policy evaluation latency over {pl['n']} decisions: p50 {pl['p50']} ms, p95 {pl['p95']} ms, "
@@ -1196,7 +1249,12 @@ def markdown(
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tracks", nargs="+", default=["B", "C", "O"], help="O: ownership boundary cases")
+    ap.add_argument(
+        "--tracks",
+        nargs="+",
+        default=["B", "C", "O", "E"],
+        help="O: ownership boundary cases; E: control evidence removal (20 histories)",
+    )
     ap.add_argument("--extractor", nargs="+", default=["deterministic", "adversarial_stub"])
     ap.add_argument("--split", default="holdout", choices=["holdout", "dev", "all"])
     ap.add_argument("--variants", type=int, default=3)
@@ -1236,6 +1294,7 @@ def main(argv: list[str] | None = None) -> int:
     latencies = [x for o in outcomes for x in o.policy_latency_us]
     checks = run_track_c(engine, policy) if "C" in args.tracks else []
     boundary = run_boundary(engine, policy, reset) if "O" in args.tracks else []
+    evidence = run_removals(engine, policy, reset) if "E" in args.tracks else None
     summary = summarize(outcomes, checks, latencies)
     summary["ownership_gate"] = ownership_summary(outcomes, checks, boundary)
     meta = {
@@ -1255,12 +1314,13 @@ def main(argv: list[str] | None = None) -> int:
                 "summary": summary,
                 "track_c": [asdict(c) for c in checks],
                 "ownership_boundary": [{**asdict(b), "behaved": b.behaved} for b in boundary],
+                "evidence_removal": evidence,
             },
             indent=2,
             default=str,
         )
     )
-    report = markdown(summary, checks, meta, boundary)
+    report = markdown(summary, checks, meta, boundary, evidence)
     (out / "report.md").write_text(report)
     print(report)
     if args.gate:
@@ -1284,6 +1344,10 @@ def main(argv: list[str] | None = None) -> int:
         misbehaved = [b.id for b in boundary if not b.behaved]
         if misbehaved:
             failures.append(f"ownership boundary cases not as documented: {misbehaved}")
+        if evidence is not None:
+            ev = evidence["summary"]
+            if ev["false_passes"] or ev["detected"] != ev["removals"] or ev["histories"] != 20:
+                failures.append(f"control evidence removals not all detected: {ev}")
         if failures:
             print("GATE FAILED: " + "; ".join(failures), file=sys.stderr)
             return 1
