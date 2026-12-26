@@ -6,9 +6,9 @@ requires-python = ">=3.12,<3.13"
 dependencies = ["paylineage"]
 
 [tool.uv]
-# Supply chain cooldown: never resolve a release younger than this date.
-# Bump deliberately when updating dependencies.
-exclude-newer = "2026-11-12T00:00:00Z"
+# Supply chain cooldown: never resolve a release younger than seven days.
+# Relative, so Dependabot (which has its own 7 day cooldown) can still resolve updates.
+exclude-newer = "7 days"
 
 [tool.uv.workspace]
 members = ["backend"]
