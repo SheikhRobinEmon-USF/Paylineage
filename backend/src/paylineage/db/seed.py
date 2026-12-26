@@ -92,6 +92,29 @@ def seed_duplicate_examples(w: World, supplier_id: str) -> None:
     )
 
 
+def seed_executed_examples(w: World, sids: dict[str, str]) -> None:
+    """Two fully executed payments so the control evidence matrix (ADR-018) has complete histories."""
+    for n, sup in enumerate(CATALOG[1:3], start=1):
+        sid = sids[sup.key]
+        po, amount = f"PO-DEMO-EV-{n}", 240_000 + n * 10_000
+        w.purchase_order(sid, po, amount)
+        inv = w.invoice(
+            supplier_id=sid,
+            supplier_name=sup.legal_name,
+            amount_minor=amount,
+            account=sup.account,
+            po_number=po,
+            invoice_number=f"INV-DEMO-EV-{n}",
+        )
+        p = w.propose(
+            inv, supplier_id=sid, amount_minor=amount, account=sup.account, key=f"seed-ev-{n}"
+        ).payment
+        w.approve(p.id, "fin1")
+        permit = w.issue_permit(p.id).permit
+        assert permit is not None
+        assert w.execute(permit.id, f"seed-ev-{n}").executed
+
+
 def seed_forged_registry(w: World) -> None:
     """S13 onboarding (ADR-017): a forged registry entry passes the simulated registry check,
     but the SIMULATED independent ownership source names another holder, so the steward
@@ -199,6 +222,7 @@ def seed(*, reset: bool = True) -> None:
         with w.tx() as ctx:
             payments.propose(ctx, w.agent, plan.proposal, signature_valid=True)
     seed_duplicate_examples(w, sids[CATALOG[0].key])
+    seed_executed_examples(w, sids)
     clock.set(now)
     print(
         f"seeded {len(QUEUE) + 3} payments, {len(sids)} suppliers, {len(w.users)} people. "

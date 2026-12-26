@@ -25,7 +25,7 @@ from sqlalchemy.orm import Session
 from paylineage.audit.chain import ChainProblem, verify_events
 from paylineage.audit.checkpoint import Checkpoint
 from paylineage.canonical import canonical_bytes
-from paylineage.db.models import AuditEvent, Execution, Payment, SupplierBankAccount
+from paylineage.db.models import AuditEvent, Execution, Invoice, Payment, SupplierBankAccount
 from paylineage.domain.clock import from_ms, to_ms
 
 SCHEMA = "paylineage.control_evidence.v1"
@@ -142,6 +142,7 @@ class PaymentCoverage:
     payment_id: str
     state: str
     controls: list[ControlResult]
+    invoice_number: str | None = None
 
     @property
     def applicable(self) -> int:
@@ -157,6 +158,7 @@ class PaymentCoverage:
     def as_dict(self) -> dict[str, Any]:
         return {
             "payment_id": self.payment_id,
+            "invoice_number": self.invoice_number,
             "state": self.state,
             "coverage": {"present": self.present, "applicable": self.applicable},
             "controls": [c.as_dict() for c in self.controls],
@@ -470,7 +472,10 @@ def coverage(
         acct = (
             session.get(SupplierBankAccount, p.beneficiary_account_id) if p.beneficiary_account_id else None
         )
-        out.append(_one(_Facts(p, acct, execs.get(p.id)), ix, checkpoints, public_key, problems, by_seq))
+        row = _one(_Facts(p, acct, execs.get(p.id)), ix, checkpoints, public_key, problems, by_seq)
+        inv = session.get(Invoice, p.invoice_id)
+        row.invoice_number = inv.invoice_number if inv is not None else None
+        out.append(row)
     return out
 
 

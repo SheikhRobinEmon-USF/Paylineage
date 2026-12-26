@@ -51,6 +51,16 @@ A new supplier or a changed bank account is not payable until a separate, simula
 
 O12 is not a bug to hide. When the forged entity really holds the account, an ownership check cannot tell. Every case recomputes the audit hash chain, and all 13 chains verify. Verification turnaround for the simulated source is a service time: 246 attestation requests, p50 9.6 ms, p95 11.9 ms. That covers the role check, the policy decision, the lookup, signing and the audit write. A real independent source adds its own response time, and calendar time to payable is not measured. See the [before and after report](eval/results/report.md#independent-ownership-gate-adr-017).
 
+## Payment control evidence coverage
+
+Auditors ask for evidence per control, per payment. The Audit Trail now answers that from the hash chain ([ADR-018](docs/DECISIONS.md)). Five documented controls are mapped to recorded event types: supplier verification, approval binding, execution authorization, independent reconciliation and audit checkpoint. For each payment the matrix shows the supporting event IDs and timestamps, and what is missing. One button exports the report as JSON. The report is read only. It never changes authorization.
+
+![Control evidence coverage: an executed payment with four of five controls evidenced and independent reconciliation missing](docs/images/control-evidence.png)
+
+Whether a control applies comes from the payment and execution records, never from the events. So deleting an event cannot hide a control. Missing, inconsistent or unreadable evidence is never a pass. Eval track E builds 20 synthetic payment histories through the real workflows. It then deletes every event a present control cites, one at a time, as a database administrator would. All 107 removals were detected and none passed. Across the 20 histories, 74 of 90 applicable controls have valid evidence (82.2%). Independent reconciliation is missing for all 16 executed payments, because the simulated bank has no statement feed yet. It is shown as missing, not hidden. Assembling the report for 20 payments takes 42.9 ms of machine time. The time people spend preparing an audit is not measured.
+
+> Evidence presence does not constitute a compliance certification.
+
 ## How it works
 
 ```
@@ -96,7 +106,7 @@ Seven independent checks, each with a clear limit:
 | Supplier Master | Is the supplier real? Accounts, simulated ownership attestations, bank changes, requester, verifier and steward as three people |
 | Agent Authority | What can each agent do? Keys, versioned mandates with diffs, revocation |
 | Attack Lab | Does it hold up? Build an attack, watch the real `policy.wasm` decide in the browser, and reconcile exposure across three control profiles |
-| Audit Trail | Can I prove what happened? Hash chain verification |
+| Audit Trail | Can I prove what happened? Control evidence per payment with JSON export, hash chain verification |
 
 ## Screens
 
@@ -162,7 +172,7 @@ The full stack runs in Docker with `make stack` (see Quick start). The images ru
 make lint          # ruff, mypy --strict, eslint, tsc
 make test-fast     # OPA tests (100% coverage), Rego mutants, parity, pytest, vitest
 make test-deep     # large Hypothesis budget, payment lifecycle state machine, Tracks B and C gate
-make eval          # Tracks B, C and ownership boundary cases, writes eval/results/report.md
+make eval          # Tracks B, C, ownership boundary cases and control evidence removal, writes eval/results/report.md
 ```
 
 Test names map to the invariants in [`docs/SECURITY.md`](docs/SECURITY.md) (`test_I5_concurrent_consume_executes_once`). Every bug found by property testing or replay is kept as an explicit regression test.

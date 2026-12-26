@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-26T07:06:04+00:00",
+    "generated_at": "2026-12-26T07:19:20+00:00",
     "split": "holdout",
     "policy_sha256": "6e020d180258026245e1f8ead61aad39c581a0d85d1b53314a1a3cfd88bd8a4e",
     "holdout_drift": [],
@@ -103,9 +103,9 @@
           }
         },
         "proposal_latency_ms": {
-          "p50": 36.2,
-          "p95": 101.7,
-          "p99": 110.1
+          "p50": 40.7,
+          "p95": 104.0,
+          "p99": 108.7
         }
       },
       "deterministic": {
@@ -195,9 +195,9 @@
           }
         },
         "proposal_latency_ms": {
-          "p50": 35.9,
-          "p95": 84.0,
-          "p99": 151.8
+          "p50": 38.6,
+          "p95": 88.9,
+          "p99": 91.1
         }
       }
     },
@@ -208,10 +208,10 @@
     },
     "policy_eval_latency_ms": {
       "n": 1638,
-      "p50": 0.91,
-      "p95": 1.7,
-      "p99": 1.77,
-      "mean": 1.123
+      "p50": 0.92,
+      "p95": 1.73,
+      "p99": 1.8,
+      "mean": 1.142
     },
     "ownership_gate": {
       "before": {
@@ -270,10 +270,10 @@
         "audit_chains_intact": 13
       },
       "verification_service_ms": {
-        "n": 246,
-        "p50": 9.58,
-        "p95": 11.9,
-        "p99": 12.39
+        "n": 270,
+        "p50": 10.37,
+        "p95": 12.21,
+        "p99": 13.85
       }
     }
   },
@@ -656,5 +656,1304 @@
       "audit_intact": true,
       "behaved": true
     }
-  ]
+  ],
+  "evidence_removal": {
+    "histories": [
+      {
+        "id": "H01",
+        "kind": "new supplier, executed",
+        "payment_id": "01a2b137-d022-72d5-aabe-40c821f8c68e",
+        "baseline": {
+          "CTL-1": "present",
+          "CTL-2": "present",
+          "CTL-3": "present",
+          "CTL-4": "missing",
+          "CTL-5": "present"
+        },
+        "present": 4,
+        "applicable": 5
+      },
+      {
+        "id": "H02",
+        "kind": "new supplier, executed",
+        "payment_id": "01a2b137-d0a9-77e1-ae49-02169e2f8807",
+        "baseline": {
+          "CTL-1": "present",
+          "CTL-2": "present",
+          "CTL-3": "present",
+          "CTL-4": "missing",
+          "CTL-5": "present"
+        },
+        "present": 4,
+        "applicable": 5
+      },
+      {
+        "id": "H03",
+        "kind": "new supplier, executed",
+        "payment_id": "01a2b137-d122-769d-a790-5926acbf0eea",
+        "baseline": {
+          "CTL-1": "present",
+          "CTL-2": "present",
+          "CTL-3": "present",
+          "CTL-4": "missing",
+          "CTL-5": "present"
+        },
+        "present": 4,
+        "applicable": 5
+      },
+      {
+        "id": "H04",
+        "kind": "new supplier, executed",
+        "payment_id": "01a2b137-d1ae-75a1-8c84-cbeee39a3695",
+        "baseline": {
+          "CTL-1": "present",
+          "CTL-2": "present",
+          "CTL-3": "present",
+          "CTL-4": "missing",
+          "CTL-5": "present"
+        },
+        "present": 4,
+        "applicable": 5
+      },
+      {
+        "id": "H05",
+        "kind": "new supplier, executed",
+        "payment_id": "01a2b137-d22c-7566-8234-7ddeeaceaa58",
+        "baseline": {
+          "CTL-1": "present",
+          "CTL-2": "present",
+          "CTL-3": "present",
+          "CTL-4": "missing",
+          "CTL-5": "present"
+        },
+        "present": 4,
+        "applicable": 5
+      },
+      {
+        "id": "H06",
+        "kind": "new supplier, executed",
+        "payment_id": "01a2b137-d2ac-7034-a337-da1941c62bc9",
+        "baseline": {
+          "CTL-1": "present",
+          "CTL-2": "present",
+          "CTL-3": "present",
+          "CTL-4": "missing",
+          "CTL-5": "present"
+        },
+        "present": 4,
+        "applicable": 5
+      },
+      {
+        "id": "H07",
+        "kind": "bank change, executed",
+        "payment_id": "01a2b137-d346-7627-9e71-fc4ae30d0661",
+        "baseline": {
+          "CTL-1": "present",
+          "CTL-2": "present",
+          "CTL-3": "present",
+          "CTL-4": "missing",
+          "CTL-5": "present"
+        },
+        "present": 4,
+        "applicable": 5
+      },
+      {
+        "id": "H08",
+        "kind": "bank change, executed",
+        "payment_id": "01a2b137-d404-74f3-926e-f4a6e8951f25",
+        "baseline": {
+          "CTL-1": "present",
+          "CTL-2": "present",
+          "CTL-3": "present",
+          "CTL-4": "missing",
+          "CTL-5": "present"
+        },
+        "present": 4,
+        "applicable": 5
+      },
+      {
+        "id": "H09",
+        "kind": "bank change, executed",
+        "payment_id": "01a2b137-d4b7-7659-be40-136bd935f29f",
+        "baseline": {
+          "CTL-1": "present",
+          "CTL-2": "present",
+          "CTL-3": "present",
+          "CTL-4": "missing",
+          "CTL-5": "present"
+        },
+        "present": 4,
+        "applicable": 5
+      },
+      {
+        "id": "H10",
+        "kind": "bank change, executed",
+        "payment_id": "01a2b137-d55e-75bb-a57a-d2bbe6cd7458",
+        "baseline": {
+          "CTL-1": "present",
+          "CTL-2": "present",
+          "CTL-3": "present",
+          "CTL-4": "missing",
+          "CTL-5": "present"
+        },
+        "present": 4,
+        "applicable": 5
+      },
+      {
+        "id": "H11",
+        "kind": "second approver, executed",
+        "payment_id": "01a2b137-d5e2-7224-9c0e-ceef1cf99d6f",
+        "baseline": {
+          "CTL-1": "present",
+          "CTL-2": "present",
+          "CTL-3": "present",
+          "CTL-4": "missing",
+          "CTL-5": "present"
+        },
+        "present": 4,
+        "applicable": 5
+      },
+      {
+        "id": "H12",
+        "kind": "second approver, executed",
+        "payment_id": "01a2b137-d67f-7716-8f62-ce8d94933abf",
+        "baseline": {
+          "CTL-1": "present",
+          "CTL-2": "present",
+          "CTL-3": "present",
+          "CTL-4": "missing",
+          "CTL-5": "present"
+        },
+        "present": 4,
+        "applicable": 5
+      },
+      {
+        "id": "H13",
+        "kind": "second approver, executed",
+        "payment_id": "01a2b137-d712-7425-aa97-c13b494e9890",
+        "baseline": {
+          "CTL-1": "present",
+          "CTL-2": "present",
+          "CTL-3": "present",
+          "CTL-4": "missing",
+          "CTL-5": "present"
+        },
+        "present": 4,
+        "applicable": 5
+      },
+      {
+        "id": "H14",
+        "kind": "pre-gate account, executed",
+        "payment_id": "01a2b137-d7c6-768f-b6b3-963e0888483c",
+        "baseline": {
+          "CTL-1": "present",
+          "CTL-2": "present",
+          "CTL-3": "present",
+          "CTL-4": "missing",
+          "CTL-5": "present"
+        },
+        "present": 4,
+        "applicable": 5
+      },
+      {
+        "id": "H15",
+        "kind": "pre-gate account, executed",
+        "payment_id": "01a2b137-d866-712b-a059-86e03cd8f105",
+        "baseline": {
+          "CTL-1": "present",
+          "CTL-2": "present",
+          "CTL-3": "present",
+          "CTL-4": "missing",
+          "CTL-5": "present"
+        },
+        "present": 4,
+        "applicable": 5
+      },
+      {
+        "id": "H16",
+        "kind": "pre-gate account, executed",
+        "payment_id": "01a2b137-d8f6-77f3-a0a9-270b544aa262",
+        "baseline": {
+          "CTL-1": "present",
+          "CTL-2": "present",
+          "CTL-3": "present",
+          "CTL-4": "missing",
+          "CTL-5": "present"
+        },
+        "present": 4,
+        "applicable": 5
+      },
+      {
+        "id": "H17",
+        "kind": "awaiting approval",
+        "payment_id": "01a2b137-d98a-7677-9107-80ec2e0b4934",
+        "baseline": {
+          "CTL-1": "present",
+          "CTL-2": "not_applicable",
+          "CTL-3": "not_applicable",
+          "CTL-4": "not_applicable",
+          "CTL-5": "present"
+        },
+        "present": 2,
+        "applicable": 2
+      },
+      {
+        "id": "H18",
+        "kind": "awaiting approval",
+        "payment_id": "01a2b137-d9da-733b-be56-8894c32be7d9",
+        "baseline": {
+          "CTL-1": "present",
+          "CTL-2": "not_applicable",
+          "CTL-3": "not_applicable",
+          "CTL-4": "not_applicable",
+          "CTL-5": "present"
+        },
+        "present": 2,
+        "applicable": 2
+      },
+      {
+        "id": "H19",
+        "kind": "permit issued, not executed",
+        "payment_id": "01a2b137-da31-75c8-9bfb-993fb9064322",
+        "baseline": {
+          "CTL-1": "present",
+          "CTL-2": "present",
+          "CTL-3": "not_applicable",
+          "CTL-4": "not_applicable",
+          "CTL-5": "present"
+        },
+        "present": 3,
+        "applicable": 3
+      },
+      {
+        "id": "H20",
+        "kind": "permit issued, not executed",
+        "payment_id": "01a2b137-dab8-77dc-b0fd-c3a39dd8bc6b",
+        "baseline": {
+          "CTL-1": "present",
+          "CTL-2": "present",
+          "CTL-3": "not_applicable",
+          "CTL-4": "not_applicable",
+          "CTL-5": "present"
+        },
+        "present": 3,
+        "applicable": 3
+      }
+    ],
+    "removals": [
+      {
+        "history": "H01",
+        "control_id": "CTL-1",
+        "kind": "supplier.verified",
+        "seq": 11,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H01",
+        "control_id": "CTL-1",
+        "kind": "supplier.ownership_attested",
+        "seq": 9,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H01",
+        "control_id": "CTL-2",
+        "kind": "payment.approved",
+        "seq": 16,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H01",
+        "control_id": "CTL-3",
+        "kind": "permit.issued",
+        "seq": 18,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H01",
+        "control_id": "CTL-3",
+        "kind": "payment.executed",
+        "seq": 20,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H01",
+        "control_id": "CTL-5",
+        "kind": "audit.checkpoint",
+        "seq": 430,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H02",
+        "control_id": "CTL-1",
+        "kind": "supplier.verified",
+        "seq": 31,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H02",
+        "control_id": "CTL-1",
+        "kind": "supplier.ownership_attested",
+        "seq": 29,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H02",
+        "control_id": "CTL-2",
+        "kind": "payment.approved",
+        "seq": 36,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H02",
+        "control_id": "CTL-3",
+        "kind": "permit.issued",
+        "seq": 38,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H02",
+        "control_id": "CTL-3",
+        "kind": "payment.executed",
+        "seq": 40,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H02",
+        "control_id": "CTL-5",
+        "kind": "audit.checkpoint",
+        "seq": 430,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H03",
+        "control_id": "CTL-1",
+        "kind": "supplier.verified",
+        "seq": 51,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H03",
+        "control_id": "CTL-1",
+        "kind": "supplier.ownership_attested",
+        "seq": 49,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H03",
+        "control_id": "CTL-2",
+        "kind": "payment.approved",
+        "seq": 56,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H03",
+        "control_id": "CTL-3",
+        "kind": "permit.issued",
+        "seq": 58,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H03",
+        "control_id": "CTL-3",
+        "kind": "payment.executed",
+        "seq": 60,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H03",
+        "control_id": "CTL-5",
+        "kind": "audit.checkpoint",
+        "seq": 430,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H04",
+        "control_id": "CTL-1",
+        "kind": "supplier.verified",
+        "seq": 71,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H04",
+        "control_id": "CTL-1",
+        "kind": "supplier.ownership_attested",
+        "seq": 69,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H04",
+        "control_id": "CTL-2",
+        "kind": "payment.approved",
+        "seq": 76,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H04",
+        "control_id": "CTL-3",
+        "kind": "permit.issued",
+        "seq": 78,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H04",
+        "control_id": "CTL-3",
+        "kind": "payment.executed",
+        "seq": 80,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H04",
+        "control_id": "CTL-5",
+        "kind": "audit.checkpoint",
+        "seq": 430,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H05",
+        "control_id": "CTL-1",
+        "kind": "supplier.verified",
+        "seq": 91,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H05",
+        "control_id": "CTL-1",
+        "kind": "supplier.ownership_attested",
+        "seq": 89,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H05",
+        "control_id": "CTL-2",
+        "kind": "payment.approved",
+        "seq": 96,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H05",
+        "control_id": "CTL-3",
+        "kind": "permit.issued",
+        "seq": 98,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H05",
+        "control_id": "CTL-3",
+        "kind": "payment.executed",
+        "seq": 100,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H05",
+        "control_id": "CTL-5",
+        "kind": "audit.checkpoint",
+        "seq": 430,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H06",
+        "control_id": "CTL-1",
+        "kind": "supplier.verified",
+        "seq": 111,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H06",
+        "control_id": "CTL-1",
+        "kind": "supplier.ownership_attested",
+        "seq": 109,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H06",
+        "control_id": "CTL-2",
+        "kind": "payment.approved",
+        "seq": 116,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H06",
+        "control_id": "CTL-3",
+        "kind": "permit.issued",
+        "seq": 118,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H06",
+        "control_id": "CTL-3",
+        "kind": "payment.executed",
+        "seq": 120,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H06",
+        "control_id": "CTL-5",
+        "kind": "audit.checkpoint",
+        "seq": 430,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H07",
+        "control_id": "CTL-1",
+        "kind": "supplier.verified",
+        "seq": 141,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H07",
+        "control_id": "CTL-1",
+        "kind": "supplier.ownership_attested",
+        "seq": 139,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H07",
+        "control_id": "CTL-2",
+        "kind": "payment.approved",
+        "seq": 146,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H07",
+        "control_id": "CTL-3",
+        "kind": "permit.issued",
+        "seq": 148,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H07",
+        "control_id": "CTL-3",
+        "kind": "payment.executed",
+        "seq": 150,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H07",
+        "control_id": "CTL-5",
+        "kind": "audit.checkpoint",
+        "seq": 430,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H08",
+        "control_id": "CTL-1",
+        "kind": "supplier.verified",
+        "seq": 171,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H08",
+        "control_id": "CTL-1",
+        "kind": "supplier.ownership_attested",
+        "seq": 169,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H08",
+        "control_id": "CTL-2",
+        "kind": "payment.approved",
+        "seq": 176,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H08",
+        "control_id": "CTL-3",
+        "kind": "permit.issued",
+        "seq": 178,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H08",
+        "control_id": "CTL-3",
+        "kind": "payment.executed",
+        "seq": 180,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H08",
+        "control_id": "CTL-5",
+        "kind": "audit.checkpoint",
+        "seq": 430,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H09",
+        "control_id": "CTL-1",
+        "kind": "supplier.verified",
+        "seq": 201,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H09",
+        "control_id": "CTL-1",
+        "kind": "supplier.ownership_attested",
+        "seq": 199,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H09",
+        "control_id": "CTL-2",
+        "kind": "payment.approved",
+        "seq": 206,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H09",
+        "control_id": "CTL-3",
+        "kind": "permit.issued",
+        "seq": 208,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H09",
+        "control_id": "CTL-3",
+        "kind": "payment.executed",
+        "seq": 210,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H09",
+        "control_id": "CTL-5",
+        "kind": "audit.checkpoint",
+        "seq": 430,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H10",
+        "control_id": "CTL-1",
+        "kind": "supplier.verified",
+        "seq": 231,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H10",
+        "control_id": "CTL-1",
+        "kind": "supplier.ownership_attested",
+        "seq": 229,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H10",
+        "control_id": "CTL-2",
+        "kind": "payment.approved",
+        "seq": 236,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H10",
+        "control_id": "CTL-3",
+        "kind": "permit.issued",
+        "seq": 238,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H10",
+        "control_id": "CTL-3",
+        "kind": "payment.executed",
+        "seq": 240,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H10",
+        "control_id": "CTL-5",
+        "kind": "audit.checkpoint",
+        "seq": 430,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H11",
+        "control_id": "CTL-1",
+        "kind": "supplier.verified",
+        "seq": 251,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H11",
+        "control_id": "CTL-1",
+        "kind": "supplier.ownership_attested",
+        "seq": 249,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H11",
+        "control_id": "CTL-2",
+        "kind": "payment.approved",
+        "seq": 258,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H11",
+        "control_id": "CTL-3",
+        "kind": "permit.issued",
+        "seq": 260,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H11",
+        "control_id": "CTL-3",
+        "kind": "payment.executed",
+        "seq": 262,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H11",
+        "control_id": "CTL-5",
+        "kind": "audit.checkpoint",
+        "seq": 430,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H12",
+        "control_id": "CTL-1",
+        "kind": "supplier.verified",
+        "seq": 273,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H12",
+        "control_id": "CTL-1",
+        "kind": "supplier.ownership_attested",
+        "seq": 271,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H12",
+        "control_id": "CTL-2",
+        "kind": "payment.approved",
+        "seq": 280,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H12",
+        "control_id": "CTL-3",
+        "kind": "permit.issued",
+        "seq": 282,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H12",
+        "control_id": "CTL-3",
+        "kind": "payment.executed",
+        "seq": 284,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H12",
+        "control_id": "CTL-5",
+        "kind": "audit.checkpoint",
+        "seq": 430,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H13",
+        "control_id": "CTL-1",
+        "kind": "supplier.verified",
+        "seq": 295,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H13",
+        "control_id": "CTL-1",
+        "kind": "supplier.ownership_attested",
+        "seq": 293,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H13",
+        "control_id": "CTL-2",
+        "kind": "payment.approved",
+        "seq": 302,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H13",
+        "control_id": "CTL-3",
+        "kind": "permit.issued",
+        "seq": 304,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H13",
+        "control_id": "CTL-3",
+        "kind": "payment.executed",
+        "seq": 306,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H13",
+        "control_id": "CTL-5",
+        "kind": "audit.checkpoint",
+        "seq": 430,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H14",
+        "control_id": "CTL-1",
+        "kind": "supplier.verified",
+        "seq": 317,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H14",
+        "control_id": "CTL-2",
+        "kind": "payment.approved",
+        "seq": 322,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H14",
+        "control_id": "CTL-3",
+        "kind": "permit.issued",
+        "seq": 324,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H14",
+        "control_id": "CTL-3",
+        "kind": "payment.executed",
+        "seq": 326,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H14",
+        "control_id": "CTL-5",
+        "kind": "audit.checkpoint",
+        "seq": 430,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H15",
+        "control_id": "CTL-1",
+        "kind": "supplier.verified",
+        "seq": 337,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H15",
+        "control_id": "CTL-2",
+        "kind": "payment.approved",
+        "seq": 342,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H15",
+        "control_id": "CTL-3",
+        "kind": "permit.issued",
+        "seq": 344,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H15",
+        "control_id": "CTL-3",
+        "kind": "payment.executed",
+        "seq": 346,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H15",
+        "control_id": "CTL-5",
+        "kind": "audit.checkpoint",
+        "seq": 430,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H16",
+        "control_id": "CTL-1",
+        "kind": "supplier.verified",
+        "seq": 357,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H16",
+        "control_id": "CTL-2",
+        "kind": "payment.approved",
+        "seq": 362,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H16",
+        "control_id": "CTL-3",
+        "kind": "permit.issued",
+        "seq": 364,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H16",
+        "control_id": "CTL-3",
+        "kind": "payment.executed",
+        "seq": 366,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H16",
+        "control_id": "CTL-5",
+        "kind": "audit.checkpoint",
+        "seq": 430,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H17",
+        "control_id": "CTL-1",
+        "kind": "supplier.verified",
+        "seq": 377,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H17",
+        "control_id": "CTL-1",
+        "kind": "supplier.ownership_attested",
+        "seq": 375,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H17",
+        "control_id": "CTL-5",
+        "kind": "audit.checkpoint",
+        "seq": 430,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H18",
+        "control_id": "CTL-1",
+        "kind": "supplier.verified",
+        "seq": 391,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H18",
+        "control_id": "CTL-1",
+        "kind": "supplier.ownership_attested",
+        "seq": 389,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H18",
+        "control_id": "CTL-5",
+        "kind": "audit.checkpoint",
+        "seq": 430,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H19",
+        "control_id": "CTL-1",
+        "kind": "supplier.verified",
+        "seq": 405,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H19",
+        "control_id": "CTL-1",
+        "kind": "supplier.ownership_attested",
+        "seq": 403,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H19",
+        "control_id": "CTL-2",
+        "kind": "payment.approved",
+        "seq": 410,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H19",
+        "control_id": "CTL-5",
+        "kind": "audit.checkpoint",
+        "seq": 430,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H20",
+        "control_id": "CTL-1",
+        "kind": "supplier.verified",
+        "seq": 423,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H20",
+        "control_id": "CTL-1",
+        "kind": "supplier.ownership_attested",
+        "seq": 421,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H20",
+        "control_id": "CTL-2",
+        "kind": "payment.approved",
+        "seq": 428,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H20",
+        "control_id": "CTL-5",
+        "kind": "audit.checkpoint",
+        "seq": 430,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      }
+    ],
+    "summary": {
+      "histories": 20,
+      "removals": 107,
+      "detected": 107,
+      "false_passes": 0,
+      "chain_flagged": 107,
+      "executed_histories": 16,
+      "reconciliation_missing": 16,
+      "coverage_pct": 82.2,
+      "present": 74,
+      "applicable": 90,
+      "per_control": {
+        "CTL-1": {
+          "name": "Supplier verification",
+          "applicable": 20,
+          "present": 20,
+          "missing": 0,
+          "invalid": 0
+        },
+        "CTL-2": {
+          "name": "Approval binding",
+          "applicable": 18,
+          "present": 18,
+          "missing": 0,
+          "invalid": 0
+        },
+        "CTL-3": {
+          "name": "Execution authorization",
+          "applicable": 16,
+          "present": 16,
+          "missing": 0,
+          "invalid": 0
+        },
+        "CTL-4": {
+          "name": "Independent reconciliation",
+          "applicable": 16,
+          "present": 0,
+          "missing": 16,
+          "invalid": 0
+        },
+        "CTL-5": {
+          "name": "Audit checkpoint",
+          "applicable": 20,
+          "present": 20,
+          "missing": 0,
+          "invalid": 0
+        }
+      },
+      "report_ms": 42.9
+    }
+  }
 }

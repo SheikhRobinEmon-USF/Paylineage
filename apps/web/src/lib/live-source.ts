@@ -1,5 +1,6 @@
 import { startAuthentication, startRegistration } from "@simplewebauthn/browser";
-import { ApiError, type AuditView, type DataSource, type Me } from "@paylineage/ui";
+import { ApiError, type AuditView,
+  type ControlEvidenceReport, type DataSource, type Me } from "@paylineage/ui";
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(path, {
@@ -63,4 +64,5 @@ export const liveSource: DataSource = {
     await post("/v1/auth/passkey/register/finish", { challenge_id: b.challenge_id, credential: cred });
   },
   audit: () => call<AuditView>("/v1/audit/events"),
+  controlEvidence: () => call<ControlEvidenceReport>("/v1/audit/control-evidence"),
 };

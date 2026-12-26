@@ -14,6 +14,7 @@ import {
   ApiError,
   type ActionResult,
   type AuditView,
+  type ControlEvidenceReport,
   type DataSource,
   type Decision,
   type DuplicateDisposition,
@@ -45,6 +46,7 @@ interface Fixtures {
   policy_sha256: string;
   payments: { detail: PaymentDetail; input: Entry["input"]; replacement_replay?: ReplacementReplay }[];
   suppliers: SupplierView[];
+  control_evidence: ControlEvidenceReport;
   agents: { id: string; mandates: { revoked_at: string | null }[] }[];
   personas: (Me & { handle: string })[];
 }
@@ -499,6 +501,9 @@ export class DemoEngine implements DataSource {
   async audit(): Promise<AuditView> {
     await this.ready;
     return this.chain.verify();
+  }
+  async controlEvidence(): Promise<ControlEvidenceReport> {
+    return clone(F.control_evidence);
   }
   tamperChain(): void {
     this.chain.tamper();

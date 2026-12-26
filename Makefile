@@ -8,7 +8,7 @@ PYTEST := $(UV) run pytest
 , := ,
 TEST_DATABASE_URL ?= postgresql+psycopg://paylineage:paylineage_dev@localhost:5432/paylineage_test
 
-.PHONY: help setup keys images stack screenshots db-up db-down migrate policy-build policy-test policy-mutants parity vectors test-fast test-deep \
+.PHONY: help setup keys images stack screenshots db-up db-down migrate policy-build policy-test policy-mutants parity vectors test-fast test-deep evidence-eval \
         mutation lint dev demo eval web-test e2e seed clean
 
 help: ## Show targets
@@ -70,8 +70,11 @@ lint: ## ruff, mypy --strict, eslint, tsc --noEmit
 	pnpm -r --if-present lint
 	pnpm -r --if-present typecheck
 
-eval: ## Tracks B, C and ownership boundary cases, all layers, writes eval/results
-	$(PY) -m paylineage.eval.run --tracks B C O
+eval: ## Tracks B, C, ownership boundary cases and control evidence removal, writes eval/results
+	$(PY) -m paylineage.eval.run --tracks B C O E
+
+evidence-eval: ## Control evidence coverage only: 20 histories, every cited control event removed once
+	$(PY) -m paylineage.eval.run --tracks E --gate --out var/evidence-eval
 
 seed: ## Seed fictional demo data into DATABASE_URL
 	$(PY) -m paylineage.db.seed

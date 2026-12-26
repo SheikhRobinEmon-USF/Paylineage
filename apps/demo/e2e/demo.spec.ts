@@ -45,6 +45,27 @@ test("approve with simulated passkey, permit, execute once; replay refused; chai
   await expect(page.getByText(/Chain verified/)).toBeVisible();
 });
 
+test("control evidence: recorded matrix shows missing reconciliation and exports JSON", async ({ page }) => {
+  await signIn(page, /Continue as Quinn/);
+  await page.goto("./audit/");
+  await expect(page.getByText("Evidence presence does not constitute a compliance certification.", { exact: false })).toBeVisible();
+  await expect(page.getByText(/controls \(\d+(\.\d+)?%\)/)).toBeVisible();
+  const executedRow = page.getByRole("row").filter({ hasText: "INV-DEMO-EV-1" });
+  await expect(executedRow.locator('[data-status="missing"]')).toHaveCount(1);
+  await expect(executedRow.locator('[data-status="present"]')).toHaveCount(4);
+  await expect(executedRow.getByText("4 of 5")).toBeVisible();
+  await executedRow.getByRole("button", { name: "INV-DEMO-EV-1" }).click();
+  await expect(page.getByText(/No independent reconciliation is recorded/)).toBeVisible();
+  await expect(page.getByText(/payment\.executed/).first()).toBeVisible();
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: /Export JSON evidence report/ }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toMatch(/^paylineage-control-evidence-\d+\.json$/);
+  const body = JSON.parse(await (await import("node:fs/promises")).readFile((await file.path()) as string, "utf8"));
+  expect(body.schema).toBe("paylineage.control_evidence.v1");
+  expect(JSON.stringify(body)).not.toContain("account_token");
+});
+
 test("attack lab: hidden instruction holds, legitimate invoice is allowed", async ({ page }) => {
   await signIn(page, /Continue as Quinn/);
   await page.goto("./lab/");

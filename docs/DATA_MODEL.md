@@ -89,6 +89,24 @@ The policy denies an exact duplicate of a paid original and holds ambiguous matc
 `audit_events`: id, seq, actor, kind, subject_id, payload_digest, prev_hash, hash, created_at.
 Checkpoints: every N events or M minutes, sign (Ed25519) `{seq, hash, created_at}` with a key held outside the DB; write to `var/checkpoints/*.json` (MVP) so the store can later move off-host.
 
+## Control evidence report (ADR-018)
+
+`GET /v1/audit/control-evidence` returns schema `paylineage.control_evidence.v1`. Read only. It adds no reason codes and is never a policy input.
+
+```
+{ schema, generated_at_ms, disclaimer,
+  controls: [{ control_id, name, invariant, requirement, evidence_kinds[] }],
+  totals: { payments, applicable, present, coverage_pct,
+            per_control: { "CTL-n": { name, applicable, present, missing, invalid } } },
+  payments: [{ payment_id, invoice_number, state,
+               coverage: { present, applicable },
+               controls: [{ control_id, name, status, applicable,
+                            evidence: [{ event_id, seq, kind, at }],
+                            missing: [string], note }] }] }
+```
+
+`status` is one of `present`, `missing`, `invalid`, `not_applicable`. `coverage_pct` is present divided by applicable. No payloads, account tokens or amounts are exported.
+
 ## Reason codes (initial set)
 
 | Code | Meaning |
