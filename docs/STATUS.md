@@ -29,7 +29,7 @@ Snapshot of what is built against `docs/ROADMAP.md`. Evidence is in tests and `e
 | Recorded model attack traces (Attack Lab mode A) | P1; needs local model runs | Record Qwen3.5 4B runs with model id, digest and date |
 | Analyst minutes per case | Needs a user study | Time a small set of tasks with and without the investigation workspace |
 | Semgrep not run locally | The build sandbox cannot reach the Semgrep rule registry | Runs in the CI security job; ruff's `S` (bandit) rules run locally |
-| Verification turnaround | The ownership source is a local table and the evaluation clock is frozen | Measure against a source with real latency, still simulated |
+| Verification turnaround | Only the service time of the local simulated source is measured (p95 11.9 ms over 246 requests). Calendar time to payable is not, because the clock is frozen | Measure against a simulated source with realistic latency |
 | ADR-010 to ADR-016 | Proposed, owner decides. ADR-016 replaces mutmut with hand planted Python mutants | Review `docs/DECISIONS.md` |
 
 ## Hardening pass (bug fixes)

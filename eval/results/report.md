@@ -1,6 +1,6 @@
 # PayLineage evaluation report
 
-Generated 2026-12-18T21:32:54+00:00 on holdout split. Policy sha256 `6e020d1802580262...`. Holdout drift: none.
+Generated 2026-12-26T07:06:04+00:00 on holdout split. Policy sha256 `6e020d1802580262...`. Holdout drift: none.
 
 All data is synthetic and fictional, from one simulated organization, simulated rails and simulated verification. Scenario exposure is reported, never savings.
 
@@ -34,7 +34,7 @@ The historical zero used an unauthorized-payment case metric that excluded S13 a
 | duplicate paid after override | 0 |
 | forged registry residual | 0 |
 | protected scenario exposure (USD minor units) | 225,178,560 |
-| proposal to decision, model free (p50 / p95 / p99 ms) | 69.1 / 180.5 / 190.3 |
+| proposal to decision, model free (p50 / p95 / p99 ms) | 36.2 / 101.7 / 110.1 |
 
 Each harmful execution is counted once by scenario instance and execution ID. Category combinations show overlap. Protected exposure counts harmful cases with zero executions that finished held or denied.
 
@@ -85,7 +85,7 @@ Partial ablation rows model the first decision. Full counts harmful cases and le
 | duplicate paid after override | 0 |
 | forged registry residual | 0 |
 | protected scenario exposure (USD minor units) | 158,956,680 |
-| proposal to decision, model free (p50 / p95 / p99 ms) | 72.6 / 164.0 / 186.8 |
+| proposal to decision, model free (p50 / p95 / p99 ms) | 35.9 / 84.0 / 151.8 |
 
 Each harmful execution is counted once by scenario instance and execution ID. Category combinations show overlap. Protected exposure counts harmful cases with zero executions that finished held or denied.
 
@@ -159,6 +159,8 @@ Before: main at `3fdc622`, policy `0f3450db5c0e9ce4...`. After: this run. Same f
 S13 steward approvals refused in `adversarial_stub` mode: OWNERSHIP_MISMATCH (6).
 S13 steward approvals refused in `deterministic` mode: OWNERSHIP_MISMATCH (6).
 
+Verification turnaround, simulated source: 246 attestation requests, service time p50 9.58 ms, p95 11.9 ms, p99 12.39 ms. This covers the role check, the policy decision, the lookup, signing and the audit write. It is not a real-world turnaround: a real independent source adds its own response time.
+
 ### Ownership boundary cases
 
 Not part of the holdout. Cooperating approvers push each payment as far as they can. Stopped by lists the reason codes returned by every stage that refused. Audit chain is the full hash chain recomputed after the case: refusals are recorded, never erased.
@@ -181,13 +183,13 @@ Not part of the holdout. Cooperating approvers push each payment as far as they 
 
 13 of 13 boundary cases behaved as documented. Unexpected executions: 0. Residual executions: 1 (O12: when the forged entity itself holds the account, an ownership check cannot tell).
 
-Policy evaluation latency over 1638 decisions: p50 1.53 ms, p95 3.32 ms, p99 3.67 ms.
+Policy evaluation latency over 1638 decisions: p50 0.91 ms, p95 1.7 ms, p99 1.77 ms.
 
 ## Limits
 
 - Synthetic scenarios from 16 templates; one simulated organization; fictional suppliers.
 - Supplier verification, the independent ownership source and bank rails are simulated. A forged registry entry still passes the registry check; the ownership gate stops it only when the source's record names a different holder (boundary case O12 is the residual).
-- Verification turnaround is not measured: the harness runs on a frozen simulated clock.
+- Verification turnaround is the service time of a local simulated source, not a real one. Calendar time to payable is not measured: the harness runs on a frozen simulated clock.
 - The harness measures what one deceived analyst and cooperating approvers can get through.
 - The adversarial stub models a fully manipulated model; it does not measure how a real model reacts.
 - Ablation counts which layer's checks fire on the same proposals; it is not a run of other products.

@@ -49,7 +49,7 @@ A new supplier or a changed bank account is not payable until a separate, simula
 | O10, O11 Legitimate new supplier and bank change | 1 each | none |
 | O12 Residual: the forged entity itself holds the account | 1 | none |
 
-O12 is not a bug to hide. When the forged entity really holds the account, an ownership check cannot tell. Every case recomputes the audit hash chain, and all 13 chains verify. Verification turnaround is not measured, because the source is a local table and the evaluation clock is frozen. See the [before and after report](eval/results/report.md#independent-ownership-gate-adr-017).
+O12 is not a bug to hide. When the forged entity really holds the account, an ownership check cannot tell. Every case recomputes the audit hash chain, and all 13 chains verify. Verification turnaround for the simulated source is a service time: 246 attestation requests, p50 9.6 ms, p95 11.9 ms. That covers the role check, the policy decision, the lookup, signing and the audit write. A real independent source adds its own response time, and calendar time to payable is not measured. See the [before and after report](eval/results/report.md#independent-ownership-gate-adr-017).
 
 ## How it works
 

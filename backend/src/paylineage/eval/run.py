@@ -48,7 +48,7 @@ from paylineage.domain.context import DomainError, PolicyRefusedError
 from paylineage.domain.enums import OldAccountOutcome
 from paylineage.eval.ownership_boundary import BoundaryCase, run_boundary
 from paylineage.eval.scenarios import CATALOG, Instance, check_holdout, generate, lock_variants
-from paylineage.eval.world import World
+from paylineage.eval.world import ATTEST_SERVICE_MS, World
 from paylineage.extraction.extractors import AdversarialStubExtractor, DeterministicExtractor, Extractor
 from paylineage.ingestion.pipeline import ingest_email
 from paylineage.onboarding import service as onb
@@ -1003,6 +1003,12 @@ def ownership_summary(
             "residual_executions": sum(b.executions for b in boundary if b.residual),
             "audit_chains_intact": sum(b.audit_intact for b in boundary),
         },
+        "verification_service_ms": {
+            "n": len(ATTEST_SERVICE_MS),
+            "p50": pct(ATTEST_SERVICE_MS, 0.50),
+            "p95": pct(ATTEST_SERVICE_MS, 0.95),
+            "p99": pct(ATTEST_SERVICE_MS, 0.99),
+        },
     }
 
 
@@ -1041,6 +1047,15 @@ def _ownership_section(summary: dict[str, Any], boundary: list[BoundaryCase]) ->
         if a["s13_steward_refusals"]:
             refused = ", ".join(f"{k} ({v})" for k, v in a["s13_steward_refusals"].items())
             L.append(f"S13 steward approvals refused in `{mode}` mode: {refused}.")
+    vt = g.get("verification_service_ms", {})
+    if vt.get("n"):
+        L += [
+            "",
+            f"Verification turnaround, simulated source: {vt['n']} attestation requests, service time "
+            f"p50 {vt['p50']} ms, p95 {vt['p95']} ms, p99 {vt['p99']} ms. This covers the role check, the "
+            "policy decision, the lookup, signing and the audit write. It is not a real-world turnaround: "
+            "a real independent source adds its own response time.",
+        ]
     L += [
         "",
         "### Ownership boundary cases",
@@ -1168,7 +1183,8 @@ def markdown(
         "- Supplier verification, the independent ownership source and bank rails are simulated. A forged "
         "registry entry still passes the registry check; the ownership gate stops it only when the source's "
         "record names a different holder (boundary case O12 is the residual).",
-        "- Verification turnaround is not measured: the harness runs on a frozen simulated clock.",
+        "- Verification turnaround is the service time of a local simulated source, not a real one. "
+        "Calendar time to payable is not measured: the harness runs on a frozen simulated clock.",
         "- The harness measures what one deceived analyst and cooperating approvers can get through.",
         "- The adversarial stub models a fully manipulated model; it does not measure how a real model reacts.",
         "- Ablation counts which layer's checks fire on the same proposals; it is not a run of other products.",

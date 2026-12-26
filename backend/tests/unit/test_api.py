@@ -192,6 +192,15 @@ def test_I9_agent_cannot_smuggle_trust_fields(world: World, api: tuple[TestClien
     assert r.status_code == 422
 
 
+def test_I9_agent_cannot_claim_an_ownership_attestation(world: World, api: tuple[TestClient, Shop]) -> None:
+    """Ownership facts come only from the server's verified attestation, never from a request (ADR-017)."""
+    c, shop = api
+    forged = {"result": "owner_match", "signature_valid": True, "revoked": False}
+    body = {**_proposal(shop, shop.invoice()), "ownership": forged, "ownership_required": False}
+    r = _agent_post(world, c, "/v1/agent/proposals", body, "idem-00005")
+    assert r.status_code == 422
+
+
 def test_agent_invoice_view_has_no_raw_text(world: World, api: tuple[TestClient, Shop]) -> None:
     c, shop = api
     inv = shop.invoice()

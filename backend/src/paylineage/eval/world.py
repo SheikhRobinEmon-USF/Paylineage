@@ -6,6 +6,7 @@ its own transaction, like an API call, through the same services the API uses.
 
 from __future__ import annotations
 
+import time
 from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
@@ -92,6 +93,12 @@ class InMemoryBank:
             )
         )
         return out.bank_reference
+
+
+# Wall-clock service time of each attestation request to the SIMULATED ownership source:
+# role check, policy decision, source lookup, Ed25519 signing, row and audit writes.
+# Not a real-world verification turnaround (ADR-017).
+ATTEST_SERVICE_MS: list[float] = []
 
 
 @dataclass
@@ -276,8 +283,11 @@ class World:
             ownership_source.register_owner(ctx.session, account, owner_entity_id, now=ctx.now())
 
     def attest_ownership(self, account_id: str, *, by: str = "ver1") -> str:
+        start = time.perf_counter()
         with self.tx() as ctx:
-            return ownership.request_attestation(ctx, self.actor(by), account_id).result
+            result = ownership.request_attestation(ctx, self.actor(by), account_id).result
+        ATTEST_SERVICE_MS.append((time.perf_counter() - start) * 1000)
+        return result
 
     def revoke_ownership(
         self, account_id: str, *, by: str = "stw1", reason: str = "source withdrew it"
