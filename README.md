@@ -77,7 +77,7 @@ Six independent checks, each with a clear limit:
 | Evidence Investigation | Why was it held? Each field linked to its source line, hidden text exposed, master diff, lineage graph, AI explanation as text |
 | Approval Center | Am I approving exactly this? Full canonical record, digest, passkey, receipt, permit, execution |
 | Supplier Master | Is the supplier real? Accounts, bank changes, requester, verifier and steward as three people |
-| Agent Authority | What can each agent do? Keys, versioned mandates with diffs, revocation |
+| Agent Authority | What can each agent do? Keys, versioned mandates with diffs, revocation and a read-only mandate impact preview |
 | Attack Lab | Does it hold up? Build an attack, watch the real `policy.wasm` decide in the browser, and reconcile exposure across three control profiles |
 | Audit Trail | Can I prove what happened? Hash chain verification |
 

@@ -4,9 +4,11 @@ import { Bot, KeyRound, UserCheck, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Dialog, Heading, Modal, ModalOverlay } from "react-aria-components";
 import { compactMoney, when } from "./format";
+import { MandateImpactPreview } from "./mandate-preview";
 import { Banner, Button, Empty, Panel, Pill, cx } from "./primitives";
 import { PageHeader, useEnv } from "./shell";
 import type { AgentView, MandateView, SupplierView } from "./types";
+import { useBrowserPolicy } from "./use-browser-policy";
 
 export function SupplierMaster() {
   const { source, version } = useEnv();
@@ -93,6 +95,7 @@ export function AgentAuthority() {
     void source.agents().then(setAgents);
   }, [source, version]);
   const canRevoke = me?.roles.some((r) => r === "platform_engineer" || r === "admin") ?? false;
+  const browserPolicy = useBrowserPolicy(canRevoke);
   return (
     <div>
       <PageHeader title="Agent Authority" question="What can each agent do? Keys, versioned mandates and revocation." />
@@ -135,6 +138,7 @@ export function AgentAuthority() {
                 <p className="mt-2 text-[11.5px] text-muted">Loaded only from the trusted store by agent and version. A mandate in a request body is ignored. Agents can never change bank details, approve, execute or edit mandates.</p>
               </div>
             </div>
+            {canRevoke && cur && <MandateImpactPreview key={`${a.id}-${cur.version}-${cur.revoked_at}`} agent={a} current={cur} policy={browserPolicy.rt} policyError={browserPolicy.error} />}
           </Panel>
         );
       })}
