@@ -91,7 +91,7 @@ test("ownership gate: S13 and a revoked attestation are refused in the lab", asy
 test("supplier master: simulated ownership status, mismatch shown, steward can revoke", async ({ page }) => {
   await signIn(page, /Continue as Sam/);
   await page.goto("./suppliers/");
-  await expect(page.getByText(/including the independent ownership source/)).toBeVisible();
+  await expect(page.getByText(/Verification and the ownership source are simulated/)).toBeVisible();
   await expect(page.getByText("Ownership mismatch")).toBeVisible();
   await expect(page.getByText("Ownership attested (simulated)").first()).toBeVisible();
   await page.getByRole("button", { name: "Revoke attestation" }).first().click();

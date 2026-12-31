@@ -127,7 +127,7 @@ export function ControlEvidencePanel() {
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-[11.5px] text-muted">Whether a control applies comes from the payment and execution records, never from the audit events, so a deleted event cannot hide a control. Missing or inconsistent evidence is never counted as passed.</p>
+      <p className="mt-2 text-[11.5px] text-muted">Applicability comes from the payment and execution records, not from audit events. Missing or inconsistent evidence never counts as passed.</p>
     </Panel>
   );
 }

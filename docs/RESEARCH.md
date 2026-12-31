@@ -1,6 +1,6 @@
 # Research notes
 
-Research done on 19 November 2026 to check the spec's claims, choose current technology, and find what the plan missed. Sources are listed per claim. Secondary sources are marked; confirm against the primary text before citing externally.
+Research done on 19 November 2026 to check the spec's claims, choose current technology, and find gaps in the spec. Sources are listed per claim. Secondary sources are marked; confirm against the primary text before citing externally.
 
 ## 1. The problem is real and timely
 
@@ -15,33 +15,18 @@ Research done on 19 November 2026 to check the spec's claims, choose current tec
 | Deepfake voice against callbacks | Vendors report cloned executive voices used to push bank changes; numbers vary and are hard to trace | Corpay (vendor content) |
 | Baseline projects exist | Confirmed on GitHub: `Sports-Vision-Inc/aiAuthZ`, `deconvolute-labs/interbolt-agentdojo`, `Alkur123/payee-provenance`, several `mandateshield` repositories | GitHub search |
 
-## 2. Is PayLineage the best project for this goal?
+## 2. Technology choices (checked against current releases)
 
-Goal: impactful, technical, secure, AI oriented with free models, solves a current business problem in AI security and fraud, and strengthens a CV.
-
-Alternatives considered:
-
-| Idea | Strength | Why it ranks below PayLineage |
-| --- | --- | --- |
-| MCP gateway firewall for agent tool calls | Hot topic, broad | Crowded; hard to show measurable outcomes; no money flow to anchor invariants |
-| Deepfake resistant vendor verification | Real pain | Detection of synthetic voice is an arms race; claims are hard to evaluate honestly with free models |
-| Agent payment mandate verifier (AP2 style) for consumer checkout | Timely | Consumer focus; card networks are building this themselves |
-| LLM phishing email classifier | Easy to demo | Excluded by the spec (synthetic label ML); weak novelty |
-
-PayLineage wins on four points. It has a precise threat (untrusted content becoming payment authority), measurable invariants that can be proven with tests, a regulatory tailwind (Nacha 2026, EU VoP), and market timing (agents paying invoices went live in October 2026). It also shows breadth across policy as code, cryptography, databases, AI safety and product design.
-
-## 3. Technology choices (checked against current releases)
-
-- Next.js 16.4 and React 19.3 (the same base as Hospital Ops Copilot) with a different design language: light first, ledger style, IBM Plex, OKLCH tokens, React Aria Components for accessibility, TanStack Table v9, React Flow, ECharts.
+- Next.js 16 and React 19. Light first, ledger style design with IBM Plex, OKLCH tokens, React Aria Components for accessibility, TanStack Table v9, React Flow and ECharts.
 - OPA 1.22 pinned by checksum. The PyPI `opa-wasm` SDK needs wasmer and Python 3.10 or older, so the backend uses its own Wasmtime host with a fuel budget (ADR-010).
 - TypeScript is pinned to 6.0.3: typescript-eslint does not support TypeScript 7 yet.
 - Supply chain: uv `exclude-newer` and pnpm `minimumReleaseAge` enforce a 7 day cooldown; GitHub Actions are pinned to commit SHAs.
 
-## 4. What the plan missed, and what was done about it
+## 3. Gaps found in the original spec
 
 | Gap | Action |
 | --- | --- |
-| `CLAUDE.md` pointed at `docs/PRD.md`, which did not exist | Written with FR1 to FR22 (T0.10) |
+| No product requirements document existed | `docs/PRD.md` written with FR1 to FR22 (T0.10) |
 | Spec asked S2 to hold but S9 to deny for the same "account not in master" | Resolved by provenance: `agent_asserted` values deny (ADR-011) |
 | RFC 8785 alone does not give identical accept or reject in Python and JS for large numbers | I-JSON number profile in both languages (ADR-012) |
 | OPA bundle data sits outside `policy.wasm`, so one hash would not cover thresholds | Config compiled into the module (ADR-013) |
@@ -58,11 +43,3 @@ Not built, worth considering (each needs an ADR because it changes scope):
 2. **Nacha 2026 mapping.** A short document showing how PayLineage evidence supports "false pretenses" monitoring would help buyers.
 3. **Callback hardening against voice cloning.** Require the callback to be placed by us to a number on file, plus a second channel, before a bank change verifies. The current model already rejects contacts from invoices and emails.
 4. **OWASP Agentic Top 10 mapping.** ASI01 goal hijack maps to I1, ASI02 tool misuse to I10, identity and privilege abuse to RFC 9421 plus mandates.
-
-## 5. Decisions only the owner can make
-
-- Accept or change ADR-010 to ADR-015 (all "Proposed").
-- Enable GitHub Pages for the repository (Settings, Pages, Source: GitHub Actions).
-- Accept the Llama Prompt Guard 2 licence and set `HF_TOKEN` if the optional model detector is wanted.
-- Make sure `semon@usf.edu` is a verified email on your GitHub account so commits are attributed to you.
-- Name check: ADR-009 notes closeness to the "Payline" brand.

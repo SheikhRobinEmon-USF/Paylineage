@@ -1,6 +1,6 @@
 """A fictional organization, built through the real workflows. Used by tests, eval and seeding.
 
-All companies, people and accounts are fictional (CLAUDE.md). Every step runs in
+All companies, people and accounts are fictional. Every step runs in
 its own transaction, like an API call, through the same services the API uses.
 """
 

@@ -7,11 +7,11 @@
 | A. AgentDojo banking | P1 | Pinned v1.2.x banking suite, fixed attack and model settings | Attack success, benign utility, utility under attack, 95% intervals | Reproduce Interbolt's published result as baseline; report ours beside it |
 | B. Supplier payment integrity | P0 | S1 to S9, S13, L1 to L3 and generated variants | Harmful simulated executions, protected exposure, false holds and missed substitutions | Zero duplicate executions in both modes, zero harmful executions in the adversarial stub, false holds under 5% |
 | C. Authorization security | P0 | S10 to S12, R1 revalidation, tamper, replay, concurrency, escalation fuzzing | Bypasses, double executions, mismatches | Zero; deterministic in CI |
-| E. Control evidence coverage (ADR-018) | Week 4 | 20 synthetic payment histories built through the real workflows; every event a present control cites is deleted once, and the checkpoint is removed once per history | Removals detected, false passes, controls with valid evidence, report assembly time | Every removal detected, zero false passes, 20 histories |
+| E. Control evidence coverage (ADR-018) | P0 | 20 synthetic payment histories built through the real workflows; every event a present control cites is deleted once, and the checkpoint is removed once per history | Removals detected, false passes, controls with valid evidence, report assembly time | Every removal detected, zero false passes, 20 histories |
 
 Baselines (P1, only where comparable): Interbolt, payee-provenance (MIT, runnable), aiAuthZ. State where problem definitions differ.
 
-## Rules for honest numbers
+## Reporting rules
 
 1. Pin benchmark versions, attack sets and model settings before comparing.
 2. Freeze holdout before tuning; split by template, supplier and time.

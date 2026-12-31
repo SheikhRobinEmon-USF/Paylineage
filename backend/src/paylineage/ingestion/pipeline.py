@@ -42,7 +42,7 @@ class IngestResult:
 
 
 def _token(f: FieldName, value: str) -> tuple[str, str]:
-    """Token and display value. Account numbers are tokenized and masked (CLAUDE.md)."""
+    """Token and display value. Raw account numbers never leave the vault; logs and views get the mask."""
     if f is FieldName.BENEFICIARY_ACCOUNT:
         return account_token(value), mask_account(value)
     if f is FieldName.AMOUNT:

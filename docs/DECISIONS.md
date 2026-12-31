@@ -1,6 +1,6 @@
 # Architecture decision records
 
-Format: ID, title, status (Proposed, Accepted, Superseded), context, decision, consequences. Claude Code may add "Proposed" ADRs; only the owner marks them Accepted.
+Format: ID, title, status (Proposed, Accepted, Superseded), context, decision, consequences. New ADRs start as Proposed; the maintainer marks them Accepted.
 
 ## ADR-001 B2B accounts payable focus (Accepted)
 Clear buyer and largest relevant loss pool (BEC). Consumer banking assistant out of scope.
@@ -27,7 +27,7 @@ Not tamper-proof; limits documented.
 Deferred: batch approval, counter-sign compatibility, advanced graph views, extra models. Excluded: synthetic-trained fraud ML, graph ML, malware detonation, real-money execution, runtime LLM judge.
 
 ## ADR-009 Name: PayLineage (Accepted, pending USPTO and GitHub check)
-Close to the existing "Payline" payments brand; acceptable for a portfolio project.
+Close to the existing "Payline" payments brand. Acceptable while the project is non-commercial; revisit before any commercial use.
 
 ## ADR-010 Own OPA Wasm host on Wasmtime for Python (Proposed)
 Context: ADR-003 names "opa-py-wasm (Wasmtime, in process)". The PyPI `opa-wasm` SDK runs on wasmer, which does not support Python above 3.10. The small `opa-wasmtime` package works but has no fuel metering and lets host built-ins through.
@@ -70,7 +70,7 @@ Decision: `backend/scripts/py_mutants.py` (`make mutation`) plants one mutant pe
 Consequences: coverage is chosen by hand, so it tests the guards that matter rather than every operator. A new guard needs a new mutant. mutmut stays a dev dependency until the owner decides.
 
 ## ADR-017 Independent account ownership attestation gate (Accepted)
-Context: S13 showed that a forged registry entry plus an account the attacker controls can pass simulated onboarding. The registry and the name check both answer "is this request plausible?". Neither answers "who legally owns this account?". The owner asked for this gate in the Week 3 build plan (2026-12-17). It changes a trust boundary, so it is recorded here.
+Context: S13 showed that a forged registry entry plus an account the attacker controls can pass simulated onboarding. The registry and the name check both answer "is this request plausible?". Neither answers "who legally owns this account?". The gate adds a trust boundary (a separate ownership source), so it is recorded here.
 Decision:
 - A new or changed bank account needs a current attestation from an independent ownership source before it is payable. The source is SIMULATED: a fictional ownership directory (`sim_ownership_records`) and a signer with its own Ed25519 key. Nothing in the supplier master, an invoice, an email, the model or the browser can write to it.
 - The attestation is RFC 8785 canonical JSON signed with Ed25519. It binds supplier ID, account ID, legal entity ID (the supplier's registry ID), account fingerprint (the vault token), result (`owner_match`, `owner_mismatch`, `no_record`), independent verifier identity, source, verification time, expiry and an evidence digest.
@@ -83,7 +83,7 @@ Decision:
 Consequences: S13 holdout cases are seeded with an independent ownership record naming a different holder than the forged registry entry, so the gate stops them. If the forged entity itself holds the account and the source confirms it, the payment still goes out. That residual stays in SECURITY.md and is measured as a boundary case. This proves nothing about real bank ownership.
 
 ## ADR-018 Payment control evidence coverage (Accepted)
-Context: auditors ask "show me the evidence for each control, per payment". The audit chain already records every step, but nothing turned it into a per control answer. The owner asked for this in the Week 4 build plan (2026-12-24). It adds a read only view. It changes no invariant, trust boundary or state machine, so it is Accepted on the owner's plan.
+Context: auditors ask "show me the evidence for each control, per payment". The audit chain already records every step, but nothing turned it into a per control answer. This adds a read only view. It changes no invariant, trust boundary or state machine.
 Decision:
 - A read only engine (`paylineage.evidence.coverage`) maps audit event types to five documented controls for each payment. CTL-1 Supplier verification (I2, I7): `supplier.verified`, plus `supplier.ownership_attested` when the account needs it. CTL-2 Approval binding (I3): `payment.approved` for the same digest the permit was issued for. CTL-3 Execution authorization (I5): `permit.issued` and one `payment.executed` for that permit. CTL-4 Independent reconciliation: `payment.reconciled`. CTL-5 Audit checkpoint (I11): a checkpoint signed by the configured key that covers the evidence.
 - Each control is `present`, `missing`, `invalid` or `not_applicable`. Only `present` counts as having evidence. Missing evidence, inconsistent evidence and any evaluation error are never a pass.
