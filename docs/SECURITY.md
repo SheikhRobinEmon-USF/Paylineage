@@ -44,6 +44,20 @@ Every invariant has tests named with its ID (for example `test_I5_concurrent_con
 | I10 | No action outside the agent's current mandate version executes | Excess agency | Mandate fuzzing |
 | I11 | Every supplier-master change is attributable and tamper-evident relative to signed checkpoints outside the database | Compromised master (detection only) | Modified, deleted, reordered, truncated events |
 
+## Control evidence coverage (ADR-018)
+
+The coverage report maps audit events to five controls per payment. It is a read only view of the evidence, not a control itself and not a compliance certification.
+
+| Control | Invariants | Evidence events | Applies when |
+| --- | --- | --- | --- |
+| CTL-1 Supplier verification | I2, I7 | `supplier.verified` with three distinct people; `supplier.ownership_attested` with `owner_match` and not revoked, when the account needs it | always |
+| CTL-2 Approval binding | I3 | `payment.approved` with the digest the permit was issued for | the payment is approved or later, or an execution exists |
+| CTL-3 Execution authorization | I5 | `permit.issued` and exactly one `payment.executed` for that permit, before expiry | an execution row exists |
+| CTL-4 Independent reconciliation | none yet | `payment.reconciled` matching bank reference and amount | an execution row exists |
+| CTL-5 Audit checkpoint | I11 | a checkpoint signed by the configured key at or after the evidence, whose hash matches the chain | always |
+
+Rules: applicability comes from the payment, execution and account rows, never from audit events. Missing, inconsistent or unreadable evidence is never a pass (I8). The report exports event IDs and timestamps only, no payloads. Tests: `backend/tests/unit/test_control_evidence.py` (`test_I11_removed_control_event_is_detected` and others) and eval track E.
+
 ## Residual risks (state, do not hide)
 
 - A well-prepared fake supplier can pass simulated registry checks (scenario S13). With the ownership gate it is stopped only when the independent source names a different holder. If the forged entity itself holds the account, the source confirms it and the payment can execute (boundary case O12). An ownership check cannot detect that.
@@ -52,6 +66,7 @@ Every invariant has tests named with its ID (for example `test_I5_concurrent_con
 - An attacker who also controls a contact already on file.
 - Compromised approver device, administrator, or checkpoint signing key (I11 no longer holds).
 - Tamper-evident is not tamper-proof: the log proves integrity of what was recorded, not that facts were true.
+- Control evidence coverage (ADR-018) shows that events were recorded, not that the facts in them were true. Independent reconciliation is always missing today because no statement feed exists. An administrator who rewrites events and the checkpoint key together defeats it.
 
 ## Application security requirements
 

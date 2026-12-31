@@ -293,6 +293,51 @@ export interface DataSource {
   /** Enroll a passkey for the signed in person. */
   registerPasskey(): Promise<void>;
   audit(): Promise<AuditView>;
+  /** Live: computed by the backend now. Demo: recorded from the backend at export time. */
+  controlEvidence(): Promise<ControlEvidenceReport>;
+}
+
+/** Control evidence coverage (ADR-018). Read only; evidence presence is not a compliance certification. */
+export type EvidenceStatus = "present" | "missing" | "invalid" | "not_applicable";
+
+export interface EvidenceRef {
+  event_id: string;
+  seq: number;
+  kind: string;
+  at: string;
+}
+
+export interface ControlEvidence {
+  control_id: string;
+  name: string;
+  status: EvidenceStatus;
+  applicable: boolean;
+  evidence: EvidenceRef[];
+  missing: string[];
+  note: string;
+}
+
+export interface PaymentEvidence {
+  payment_id: string;
+  invoice_number: string | null;
+  state: string;
+  coverage: { present: number; applicable: number };
+  controls: ControlEvidence[];
+}
+
+export interface ControlEvidenceReport {
+  schema: string;
+  generated_at_ms: number;
+  disclaimer: string;
+  controls: { control_id: string; name: string; invariant: string; requirement: string; evidence_kinds: string[] }[];
+  totals: {
+    payments: number;
+    applicable: number;
+    present: number;
+    coverage_pct: number;
+    per_control: Record<string, { name: string; applicable: number; present: number; missing: number; invalid: number }>;
+  };
+  payments: PaymentEvidence[];
 }
 
 export interface AuditView {

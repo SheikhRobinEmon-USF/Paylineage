@@ -13,16 +13,22 @@ from __future__ import annotations
 import argparse
 import json
 import os
+from datetime import UTC, datetime
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any
 
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from paylineage.api import views
+from paylineage.audit.checkpoint import CheckpointStore, checkpoint_now
 from paylineage.db.models import Payment, Supplier, User
 from paylineage.domain.clock import FrozenClock
 from paylineage.domain.context import Actor, Ctx
 from paylineage.eval.run import eval_engine, migrate
+from paylineage.evidence import coverage
 from paylineage.payments.service import review_duplicate
 from paylineage.policy.engine import build_engine, read_expected_sha
 from paylineage.policy.input_builder import build_payment_input
@@ -95,6 +101,15 @@ def main() -> None:
             for x in s.execute(select(Supplier).order_by(Supplier.legal_name)).scalars()
         ]
         out["agents"] = views.agents_view(s)
+        # Control evidence coverage (ADR-018), recorded at export time. The checkpoint is signed
+        # with an ephemeral export key; the demo labels the report as recorded, not live.
+        export_key = Ed25519PrivateKey.generate()
+        with TemporaryDirectory() as tmp:
+            store = CheckpointStore(Path(tmp))
+            checkpoint_now(s, export_key, store, datetime.now(UTC))
+            out["control_evidence"] = coverage.report(
+                s, checkpoints=store.all(), public_key=export_key.public_key(), now=datetime.now(UTC)
+            )
         out["personas"] = [
             {"handle": u.email.split("@")[0], "name": u.display_name, "roles": u.roles, "id": u.id}
             for u in s.execute(select(User).order_by(User.email)).scalars()

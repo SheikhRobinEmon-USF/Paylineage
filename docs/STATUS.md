@@ -10,6 +10,7 @@ Snapshot of what is built against `docs/ROADMAP.md`. Evidence is in tests and `e
 | M3 Approval and UI | Done | WebAuthn approvals proven in a real browser with a virtual authenticator; seven workspaces; Playwright and axe green on the demo |
 | M4 Demo and evaluation | Done except the items below | Static demo with in-browser replay parity, GitHub Pages workflow, evaluation report, README |
 | Week 3: independent ownership gate (ADR-017) | Done | Signed, simulated ownership attestations checked at steward approval, proposal, permit and execution; S13 0 of 6 executed in both modes; boundary cases O1 to O13 as documented with intact audit chains; `backend/tests/unit/test_ownership_attestation.py`, `policy/tests/ownership_test.rego` |
+| Week 4: payment control evidence coverage (ADR-018) | Done, reconciliation honestly missing | Read only matrix of five controls per payment with event IDs, timestamps and missing evidence; JSON export; `GET /v1/audit/control-evidence`; eval track E detects 107 of 107 removed control events across 20 histories with 0 false passes; `backend/tests/unit/test_control_evidence.py` |
 
 ## Numbers (frozen holdout)
 
@@ -30,6 +31,8 @@ Snapshot of what is built against `docs/ROADMAP.md`. Evidence is in tests and `e
 | Analyst minutes per case | Needs a user study | Time a small set of tasks with and without the investigation workspace |
 | Semgrep not run locally | The build sandbox cannot reach the Semgrep rule registry | Runs in the CI security job; ruff's `S` (bandit) rules run locally |
 | Verification turnaround | Only the service time of the local simulated source is measured (p95 11.9 ms over 246 requests). Calendar time to payable is not, because the clock is frozen | Measure against a simulated source with realistic latency |
+| Independent reconciliation (CTL-4) | No reconciler or bank statement feed exists, so the control is missing for every executed payment | Propose an ADR for a simulated statement feed; it adds a trust boundary |
+| Audit preparation time | Only machine assembly time of the report is measured | Time a small set of auditor tasks with and without the matrix |
 | ADR-010 to ADR-016 | Proposed, owner decides. ADR-016 replaces mutmut with hand planted Python mutants | Review `docs/DECISIONS.md` |
 
 ## Hardening pass (bug fixes)

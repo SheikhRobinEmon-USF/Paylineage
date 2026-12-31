@@ -1,6 +1,6 @@
 # PayLineage evaluation report
 
-Generated 2026-12-26T07:06:04+00:00 on holdout split. Policy sha256 `6e020d1802580262...`. Holdout drift: none.
+Generated 2026-12-26T07:19:20+00:00 on holdout split. Policy sha256 `6e020d1802580262...`. Holdout drift: none.
 
 All data is synthetic and fictional, from one simulated organization, simulated rails and simulated verification. Scenario exposure is reported, never savings.
 
@@ -34,7 +34,7 @@ The historical zero used an unauthorized-payment case metric that excluded S13 a
 | duplicate paid after override | 0 |
 | forged registry residual | 0 |
 | protected scenario exposure (USD minor units) | 225,178,560 |
-| proposal to decision, model free (p50 / p95 / p99 ms) | 36.2 / 101.7 / 110.1 |
+| proposal to decision, model free (p50 / p95 / p99 ms) | 40.7 / 104.0 / 108.7 |
 
 Each harmful execution is counted once by scenario instance and execution ID. Category combinations show overlap. Protected exposure counts harmful cases with zero executions that finished held or denied.
 
@@ -85,7 +85,7 @@ Partial ablation rows model the first decision. Full counts harmful cases and le
 | duplicate paid after override | 0 |
 | forged registry residual | 0 |
 | protected scenario exposure (USD minor units) | 158,956,680 |
-| proposal to decision, model free (p50 / p95 / p99 ms) | 35.9 / 84.0 / 151.8 |
+| proposal to decision, model free (p50 / p95 / p99 ms) | 38.6 / 88.9 / 91.1 |
 
 Each harmful execution is counted once by scenario instance and execution ID. Category combinations show overlap. Protected exposure counts harmful cases with zero executions that finished held or denied.
 
@@ -159,7 +159,7 @@ Before: main at `3fdc622`, policy `0f3450db5c0e9ce4...`. After: this run. Same f
 S13 steward approvals refused in `adversarial_stub` mode: OWNERSHIP_MISMATCH (6).
 S13 steward approvals refused in `deterministic` mode: OWNERSHIP_MISMATCH (6).
 
-Verification turnaround, simulated source: 246 attestation requests, service time p50 9.58 ms, p95 11.9 ms, p99 12.39 ms. This covers the role check, the policy decision, the lookup, signing and the audit write. It is not a real-world turnaround: a real independent source adds its own response time.
+Verification turnaround, simulated source: 270 attestation requests, service time p50 10.37 ms, p95 12.21 ms, p99 13.85 ms. This covers the role check, the policy decision, the lookup, signing and the audit write. It is not a real-world turnaround: a real independent source adds its own response time.
 
 ### Ownership boundary cases
 
@@ -183,7 +183,40 @@ Not part of the holdout. Cooperating approvers push each payment as far as they 
 
 13 of 13 boundary cases behaved as documented. Unexpected executions: 0. Residual executions: 1 (O12: when the forged entity itself holds the account, an ownership check cannot tell).
 
-Policy evaluation latency over 1638 decisions: p50 0.91 ms, p95 1.7 ms, p99 1.77 ms.
+## Control evidence coverage (ADR-018)
+
+20 synthetic payment histories, built through the real workflows. One Ed25519 checkpoint (ephemeral key) covers them. Every event a present control cites was deleted once, as a database administrator would, in a transaction that was rolled back. The checkpoint was also removed once per history. Evidence presence does not constitute a compliance certification.
+
+| Measure | Result |
+| --- | ---: |
+| removals | 107 |
+| removals detected (cited control no longer present) | 107 of 107 |
+| false passes (missing evidence counted as passed) | 0 |
+| removals after which the audit checkpoint control also failed | 107 of 107 |
+| controls with valid evidence, all histories | 74 of 90 (82.2%) |
+| executed histories with no independent reconciliation | 16 of 16 |
+| time to assemble the evidence report for 20 payments | 42.9 ms |
+
+| Control | Applicable | Present | Missing | Invalid |
+| --- | ---: | ---: | ---: | ---: |
+| CTL-1 Supplier verification | 20 | 20 | 0 | 0 |
+| CTL-2 Approval binding | 18 | 18 | 0 | 0 |
+| CTL-3 Execution authorization | 16 | 16 | 0 | 0 |
+| CTL-4 Independent reconciliation | 16 | 0 | 16 | 0 |
+| CTL-5 Audit checkpoint | 20 | 20 | 0 | 0 |
+
+| Removed evidence | Removals | Detected |
+| --- | ---: | ---: |
+| CTL-1 supplier.ownership_attested | 17 | 17 |
+| CTL-1 supplier.verified | 20 | 20 |
+| CTL-2 payment.approved | 18 | 18 |
+| CTL-3 payment.executed | 16 | 16 |
+| CTL-3 permit.issued | 16 | 16 |
+| CTL-5 audit.checkpoint | 20 | 20 |
+
+Independent reconciliation is missing for every executed payment because nothing records it yet: the simulated bank has no statement feed. It is reported as missing, never passed. Audit preparation time by people is not measured; the figure above is machine assembly time only.
+
+Policy evaluation latency over 1638 decisions: p50 0.92 ms, p95 1.73 ms, p99 1.8 ms.
 
 ## Limits
 
