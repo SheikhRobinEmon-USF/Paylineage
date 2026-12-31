@@ -26,12 +26,20 @@ def b64u_dec(s: str) -> bytes:
     return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
 
 
+def _es256_key() -> ec.EllipticCurvePrivateKey:
+    # WebAuthn ES256 (COSE alg -7) is defined as ECDSA on P-256 with SHA-256, and real
+    # passkeys use it. This test authenticator must produce exactly that, or the server's
+    # ES256 verification path goes untested. P-384 would be ES384, a different algorithm.
+    # Suppresses python.cryptography.security.insufficient-ec-key-size on the next line.
+    return ec.generate_private_key(ec.SECP256R1())  # nosemgrep
+
+
 @dataclass
 class SoftAuthenticator:
     rp_id: str = "localhost"
     origin: str = "http://localhost:3000"
     user_verified: bool = True
-    key: ec.EllipticCurvePrivateKey = field(default_factory=lambda: ec.generate_private_key(ec.SECP256R1()))
+    key: ec.EllipticCurvePrivateKey = field(default_factory=_es256_key)
     credential_id: bytes = field(default_factory=lambda: secrets.token_bytes(32))
     sign_count: int = 0
 
