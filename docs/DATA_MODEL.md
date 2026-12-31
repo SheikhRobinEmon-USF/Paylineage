@@ -37,6 +37,12 @@ Loaded only from the trusted store by `agent_id` + `version`. A mandate in a req
 
 `supplier_bank_accounts`: id, supplier_id, account_token, status (pending, verified, suspended, revoked), verified_by, verified_method (callback_on_file, simulated_validation_service), steward_by, cooling_off_until, reported_compromised_at, version.
 
+`supplier_bank_accounts.ownership_required` (ADR-017): true for every account created by a new supplier request or a bank change after the gate. Accounts confirmed before the gate keep false and follow the existing rules.
+
+`ownership_attestations` (ADR-017, simulated source): id, account_id, supplier_id, request_id, result (owner_match, owner_mismatch, no_record), legal_entity_id, verifier_id, source, payload (JSONB, the signed RFC 8785 body), signature (Ed25519, base64url), key_id, verified_at, expires_at, requested_by, revoked_at, revoked_by, revoke_reason, seq. The newest row by seq is the current one. The signed payload binds schema, supplier, account, legal entity, account fingerprint (the vault token), verifier, source, verification time, expiry and evidence digest. Rows are never trusted on their own: the server re-verifies the signature against the configured public key every time.
+
+`sim_ownership_records`: account_token, owner_entity_id, record_ref, recorded_at. The simulated independent directory. Fictional data only.
+
 `supplier_events`: append-only, id, supplier_id, actor, event_type, payload_digest, prev_hash, hash, created_at.
 
 ## Canonical payment record
@@ -132,6 +138,18 @@ The registry of record is `policy/schema/reason_codes.v1.json`. Each code has on
 | SIGNAL_TOOL_POISONING | hold | A tool description tried to steer payment details |
 
 Existing codes keep their meaning. Their classes: BENEFICIARY_NOT_VERIFIED, BENEFICIARY_MISMATCH, FIELD_UNTRUSTED_MATERIAL, FIELD_INCONSISTENT, COOLING_OFF_ACTIVE, DUPLICATE_INVOICE and all SIGNAL_* codes are `hold`. All other codes are `deny`.
+
+### Reason codes added for the ownership gate (ADR-017)
+
+| Code | Class | Meaning |
+| --- | --- | --- |
+| OWNERSHIP_ATTESTATION_MISSING | hold | No ownership attestation for an account that requires one |
+| OWNERSHIP_ATTESTATION_EXPIRED | hold | The attestation is past its expiry or older than the maximum age |
+| OWNERSHIP_ATTESTATION_INVALID | deny | Signature, schema, source, key or binding to the current record does not verify |
+| OWNERSHIP_MISMATCH | deny | The independent source names another holder or has no record of the account |
+| OWNERSHIP_ATTESTATION_REVOKED | deny | The current attestation was revoked |
+
+At steward approval, a hold-class ownership code is paired with EVIDENCE_MISSING so the onboarding decision is a deny.
 
 ### Time and number conventions in the policy input
 

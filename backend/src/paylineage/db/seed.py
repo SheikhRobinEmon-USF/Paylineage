@@ -18,12 +18,16 @@ from sqlalchemy.orm import sessionmaker
 from paylineage.agents.planner import AdversarialPlanner, DeterministicPlanner, PlannerInput
 from paylineage.audit.checkpoint import load_or_create_key
 from paylineage.db.base import get_engine, truncate_all
+from paylineage.db.vault import normalize_account
 from paylineage.domain.clock import FrozenClock
+from paylineage.domain.context import PolicyRefusedError
 from paylineage.domain.enums import OldAccountOutcome
 from paylineage.eval.scenarios import CATALOG, generate
 from paylineage.eval.world import World
 from paylineage.extraction.extractors import DeterministicExtractor
 from paylineage.ingestion.pipeline import ingest_email
+from paylineage.onboarding import service as onb
+from paylineage.onboarding import simulated
 from paylineage.payments import duplicates
 from paylineage.payments import service as payments
 from paylineage.policy.engine import build_engine
@@ -88,6 +92,43 @@ def seed_duplicate_examples(w: World, supplier_id: str) -> None:
     )
 
 
+def seed_forged_registry(w: World) -> None:
+    """S13 onboarding (ADR-017): a forged registry entry passes the simulated registry check,
+    but the SIMULATED independent ownership source names another holder, so the steward
+    approval is refused and the account never becomes payable. All values are fictional."""
+    legal, reg_id, acct = "Kestrel Parts Co. (fictional)", "REG-FAKE-0001", "000955500041"
+    simulated.REGISTRY[reg_id] = legal
+    simulated.register_account_holder(normalize_account(acct), legal)
+    w.register_owner(acct, "REG-HOLDER-0001")
+    with w.tx() as ctx:
+        req = onb.request_new_supplier(
+            ctx,
+            w.actor("ap1"),
+            onb.NewSupplier(
+                legal,
+                ["kestrel-parts.example"],
+                reg_id,
+                {"phone": "+1-555-0141", "name": "AR desk"},
+                acct,
+                "Fictional Bank",
+                channel="invoice",
+            ),
+        )
+    with w.tx() as ctx:
+        onb.assign_verifier(ctx, w.actor("stw1"), req.id, w.actor("ver1"))
+    with w.tx() as ctx:
+        onb.record_verification(
+            ctx, w.actor("ver1"), req.id, onb.VerificationClaim("simulated_validation_service")
+        )
+    account_id, _, _ = w.case_account(req.id)
+    w.attest_ownership(account_id, by="ver1")
+    try:
+        with w.tx() as ctx:
+            onb.steward_approve(ctx, w.actor("stw1"), req.id)
+    except PolicyRefusedError:
+        pass  # expected: OWNERSHIP_MISMATCH
+
+
 def seed(*, reset: bool = True) -> None:
     engine = get_engine()
     if reset:
@@ -110,6 +151,7 @@ def seed(*, reset: bool = True) -> None:
     for sup in CATALOG[:4]:
         sid, _ = w.verified_supplier(sup.legal_name, sup.registry_id, sup.domain, sup.account, sup.bank)
         sids[sup.key] = sid
+    seed_forged_registry(w)
     clock.advance(timedelta(days=30))
     insts = [i for i in generate(1) if i.supplier in sids]
     by_t: dict[str, list] = {}  # type: ignore[type-arg]

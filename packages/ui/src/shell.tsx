@@ -133,7 +133,7 @@ export function ModeBanner() {
       <span className="font-medium text-ink">Public demo, no backend.</span>
       <Badge kind="live" /> policy.wasm, RFC 8785 digests, permits and hash chain run in your browser.
       <Badge kind="replayed" /> extraction outputs and agent runs were recorded from the Python system.
-      <Badge kind="simulated" /> rails, verification and passkeys.
+      <Badge kind="simulated" /> rails, verification, the ownership source and passkeys.
     </div>
   );
 }

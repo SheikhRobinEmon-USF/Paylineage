@@ -70,8 +70,8 @@ lint: ## ruff, mypy --strict, eslint, tsc --noEmit
 	pnpm -r --if-present lint
 	pnpm -r --if-present typecheck
 
-eval: ## Tracks B and C, all layers, writes eval/results
-	$(PY) -m paylineage.eval.run --tracks B C
+eval: ## Tracks B, C and ownership boundary cases, all layers, writes eval/results
+	$(PY) -m paylineage.eval.run --tracks B C O
 
 seed: ## Seed fictional demo data into DATABASE_URL
 	$(PY) -m paylineage.db.seed

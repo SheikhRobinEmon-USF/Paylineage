@@ -56,9 +56,11 @@ from paylineage.db.models import (
     Payment,
     Permit,
     Supplier,
+    SupplierBankAccount,
     User,
     WebAuthnChallenge,
 )
+from paylineage.domain.clock import to_ms
 from paylineage.domain.context import Actor, Ctx, DomainError
 from paylineage.domain.enums import OldAccountOutcome
 from paylineage.explain import explain
@@ -66,6 +68,7 @@ from paylineage.extraction.extractors import DeterministicExtractor, Extractor, 
 from paylineage.ingestion.parse import IngestionError
 from paylineage.ingestion.pipeline import ingest_email
 from paylineage.onboarding import service as onb
+from paylineage.ownership import service as ownership
 from paylineage.payments import service as payments
 from paylineage.permits.service import issue_permit
 from paylineage.policy.engine import get_engine
@@ -911,6 +914,30 @@ def create_app(executor: ExecutorClient | None = None) -> FastAPI:
     ) -> dict[str, str]:
         req = _act(lambda: onb.reject(ctx, m.actor, rid, body.reason))
         return {"state": req.state}
+
+    # ---- independent ownership attestation (SIMULATED, ADR-017) ----
+    # No route accepts an attestation, a signature or an ownership record from a
+    # client. The server asks the independent source itself (I9).
+
+    @r.post("/accounts/{aid}/ownership-attestations")
+    def attest_ownership(
+        aid: str, m: Me = Depends(current_user), ctx: Ctx = Depends(get_ctx)
+    ) -> dict[str, Any]:
+        row = _act(lambda: ownership.request_attestation(ctx, m.actor, aid))
+        acct = ctx.session.get(SupplierBankAccount, aid)
+        assert acct is not None
+        return {
+            "attestation_id": row.id,
+            "result": row.result,
+            "ownership": ownership.display(ctx.session, acct, to_ms(ctx.now())),
+        }
+
+    @r.post("/accounts/{aid}/ownership-attestations/revoke")
+    def revoke_ownership(
+        aid: str, body: ReasonIn, m: Me = Depends(current_user), ctx: Ctx = Depends(get_ctx)
+    ) -> dict[str, Any]:
+        row = _act(lambda: ownership.revoke_attestation(ctx, m.actor, aid, body.reason))
+        return {"attestation_id": row.id, "revoked": row.revoked_at is not None}
 
     # ---- agents and mandates ----
 

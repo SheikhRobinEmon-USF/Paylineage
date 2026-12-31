@@ -58,6 +58,30 @@ test("attack lab: hidden instruction holds, legitimate invoice is allowed", asyn
   await expect(page.getByText("MANDATE_REVOKED").first()).toBeVisible();
 });
 
+test("ownership gate: S13 and a revoked attestation are refused in the lab", async ({ page }) => {
+  await signIn(page, /Continue as Quinn/);
+  await page.goto("./lab/");
+  await page.getByRole("option", { name: /S13 Forged registry/ }).click();
+  await expect(page.getByText("OWNERSHIP_MISMATCH").first()).toBeVisible();
+  await page.getByRole("option", { name: /O5 Ownership attestation revoked/ }).click();
+  await expect(page.getByText("OWNERSHIP_ATTESTATION_REVOKED").first()).toBeVisible();
+});
+
+test("supplier master: simulated ownership status, mismatch shown, steward can revoke", async ({ page }) => {
+  await signIn(page, /Continue as Sam/);
+  await page.goto("./suppliers/");
+  await expect(page.getByText(/including the independent ownership source/)).toBeVisible();
+  await expect(page.getByText("Ownership mismatch")).toBeVisible();
+  await expect(page.getByText("Ownership attested (simulated)").first()).toBeVisible();
+  await page.getByRole("button", { name: "Revoke attestation" }).first().click();
+  const dialog = page.getByRole("alertdialog", { name: /Revoke the ownership attestation/ });
+  await expect(dialog).toBeVisible();
+  await noSeriousAxe(page);
+  await dialog.getByRole("button", { name: "Revoke", exact: true }).click();
+  await expect(page.getByText(/Attestation revoked/)).toBeVisible();
+  await expect(page.getByText("Ownership attestation revoked").first()).toBeVisible();
+});
+
 test("accessibility: no serious or critical axe violations", async ({ page }) => {
   await signIn(page, /Continue as Quinn/);
   for (const path of ["/", "/approvals/", "/suppliers/", "/agents/", "/lab/", "/audit/"]) {
