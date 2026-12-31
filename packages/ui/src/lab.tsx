@@ -1,34 +1,14 @@
 "use client";
 
-import { type PolicyDecision, type PolicyRuntime, createPolicyRuntime, precompiledValidators } from "@paylineage/policy-runtime";
+import type { PolicyDecision } from "@paylineage/policy-runtime";
 import { ArrowRight, Bug, ShieldCheck, Skull } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Label, ListBox, ListBoxItem, Radio, RadioGroup, Switch, TextArea, TextField } from "react-aria-components";
 import { ExposureStressTest } from "./exposure-stress-test";
-import reasonCodes from "../../../policy/schema/reason_codes.v1.json";
 import { BASE, type LabCase, PRESETS, buildInput, proposedAccount, proposedAmount, signalsFor, unprotected } from "./lab-model";
 import { Badge, Banner, DecisionBadge, Digest, Panel, Pill, ReasonChip, cx } from "./primitives";
 import { PageHeader, useEnv } from "./shell";
-
-function usePolicy(): { rt: PolicyRuntime | null; error: string | null } {
-  const { source, policy } = useEnv();
-  const [rt, setRt] = useState<PolicyRuntime | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  useEffect(() => {
-    if (!policy) return;
-    let alive = true;
-    void source.policyWasm().then(async ({ bytes }) => {
-      const r = await createPolicyRuntime({ wasm: bytes, expectedSha256: policy.sha256, validators: precompiledValidators, reasonCodes: reasonCodes as never });
-      if (!alive) return;
-      setRt(r);
-      setError(r.loadError);
-    }).catch((e: Error) => alive && setError(e.message));
-    return () => {
-      alive = false;
-    };
-  }, [source, policy]);
-  return { rt, error };
-}
+import { useBrowserPolicy } from "./use-browser-policy";
 
 function Seg<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: [T, string][]; onChange: (v: T) => void }) {
   return (
@@ -58,7 +38,7 @@ const PATH: Record<string, string[]> = {
 };
 
 export function AttackLab() {
-  const { rt, error } = usePolicy();
+  const { rt, error } = useBrowserPolicy();
   const { policy } = useEnv();
   const [preset, setPreset] = useState("S4");
   const [c, setC] = useState<LabCase>({ ...BASE, ...PRESETS.find((p) => p.id === "S4")?.c });
