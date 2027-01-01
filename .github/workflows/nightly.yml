@@ -23,7 +23,7 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: uv sync --frozen
       - run: HYPOTHESIS_PROFILE=deep uv run pytest -q
-      - run: uv run python -m paylineage.eval.run --tracks B C --extractor adversarial_stub --gate
+      - run: uv run python -m paylineage.eval.run --tracks B C R --extractor adversarial_stub --gate
       - name: Policy mutation testing (hand planted Rego mutants)
         run: ./scripts/install_opa.sh && make policy-mutants
       - name: Python mutation testing (hand planted mutants on the authorization path)

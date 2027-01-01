@@ -112,6 +112,10 @@ class World:
     agent_id: str = "AP-Agent-001"
     bank: InMemoryBank = field(default_factory=InMemoryBank)
 
+    def __post_init__(self) -> None:
+        # The simulated bank dates its settlements on the same clock as the workflows.
+        self.bank.ledger.clock = self.clock.now
+
     @contextmanager
     def tx(self) -> Iterator[Ctx]:
         session = self.maker()

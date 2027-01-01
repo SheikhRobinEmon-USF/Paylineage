@@ -1,0 +1,1082 @@
+{
+ "$comment": "Independent payment reconciliation fixtures (ADR-019). Fictional data. Days are relative to the first execution day. The bank is simulated: 'alter', 'omit', 'duplicate' and 'extra' stand in for bank errors and unauthorized debits, applied to the simulated bank's own ledger lines.",
+ "fixtures": [
+  {
+   "id": "R01",
+   "title": "One payment settled exactly",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "expect": {
+      "recorded": 1
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "matched"
+    },
+    "lines": {}
+   }
+  },
+  {
+   "id": "R02",
+   "title": "Three payments settled exactly",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    },
+    {
+     "name": "B",
+     "amount_minor": 820000
+    },
+    {
+     "name": "C",
+     "amount_minor": 210000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "expect": {
+      "recorded": 3
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "matched",
+     "B": "matched",
+     "C": "matched"
+    },
+    "lines": {}
+   }
+  },
+  {
+   "id": "R03",
+   "title": "Matched, mismatched, pending and unrecognized in one statement",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    },
+    {
+     "name": "B",
+     "amount_minor": 820000
+    },
+    {
+     "name": "C",
+     "amount_minor": 210000,
+     "on_day": 2
+    },
+    {
+     "name": "D",
+     "amount_minor": 180000,
+     "execute": false
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "omit": [
+      "C"
+     ],
+     "alter": {
+      "B": {
+       "amount_minor": 850000
+      }
+     },
+     "extra": [
+      {
+       "amount_minor": 180000,
+       "e2e_of": "D"
+      }
+     ],
+     "expect": {
+      "recorded": 3
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "matched",
+     "B": "mismatch",
+     "C": "pending"
+    },
+    "lines": {
+     "unrecognized": 1,
+     "mismatch": 1
+    }
+   }
+  },
+  {
+   "id": "R04",
+   "title": "Bank settled more than authorized",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "alter": {
+      "A": {
+       "amount_minor": 450100
+      }
+     },
+     "expect": {
+      "recorded": 1
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "mismatch"
+    },
+    "lines": {
+     "mismatch": 1
+    }
+   }
+  },
+  {
+   "id": "R05",
+   "title": "Bank settled less than authorized",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "alter": {
+      "A": {
+       "amount_minor": 449900
+      }
+     },
+     "expect": {
+      "recorded": 1
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "mismatch"
+    },
+    "lines": {
+     "mismatch": 1
+    }
+   }
+  },
+  {
+   "id": "R06",
+   "title": "Settled in another currency",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "alter": {
+      "A": {
+       "currency": "EUR"
+      }
+     },
+     "expect": {
+      "recorded": 1
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "mismatch"
+    },
+    "lines": {
+     "mismatch": 1
+    }
+   }
+  },
+  {
+   "id": "R07",
+   "title": "Settled to another beneficiary",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "alter": {
+      "A": {
+       "beneficiary_fingerprint": "other"
+      }
+     },
+     "expect": {
+      "recorded": 1
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "mismatch"
+    },
+    "lines": {
+     "mismatch": 1
+    }
+   }
+  },
+  {
+   "id": "R08",
+   "title": "Bank reference differs, end-to-end reference matches",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "alter": {
+      "A": {
+       "bank_reference": "other"
+      }
+     },
+     "expect": {
+      "recorded": 1
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "mismatch"
+    },
+    "lines": {
+     "mismatch": 1
+    }
+   }
+  },
+  {
+   "id": "R09",
+   "title": "End-to-end reference dropped by the bank",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "alter": {
+      "A": {
+       "end_to_end_reference": ""
+      }
+     },
+     "expect": {
+      "recorded": 1
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "mismatch"
+    },
+    "lines": {
+     "mismatch": 1
+    }
+   }
+  },
+  {
+   "id": "R10",
+   "title": "Value date before the execution",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      -1,
+      3
+     ],
+     "alter": {
+      "A": {
+       "value_date_offset": -1
+      }
+     },
+     "expect": {
+      "recorded": 1
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "mismatch"
+    },
+    "lines": {
+     "mismatch": 1
+    }
+   }
+  },
+  {
+   "id": "R11",
+   "title": "Settlement missing after the window closed",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "omit": [
+      "A"
+     ],
+     "expect": {
+      "recorded": 1
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "missing"
+    },
+    "lines": {}
+   }
+  },
+  {
+   "id": "R12",
+   "title": "Settlement not yet due",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      1
+     ],
+     "omit": [
+      "A"
+     ],
+     "expect": {
+      "recorded": 0
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "pending"
+    },
+    "lines": {}
+   }
+  },
+  {
+   "id": "R13",
+   "title": "A gap in statement coverage keeps the payment pending",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      0
+     ],
+     "omit": [
+      "A"
+     ],
+     "expect": {
+      "recorded": 0
+     }
+    },
+    {
+     "days": [
+      2,
+      3
+     ],
+     "expect": {
+      "recorded": 0
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "pending"
+    },
+    "lines": {}
+   }
+  },
+  {
+   "id": "R14",
+   "title": "Duplicate settlement on the same day",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "duplicate": [
+      {
+       "of": "A",
+       "day_offset": 0
+      }
+     ],
+     "expect": {
+      "recorded": 1
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "duplicate"
+    },
+    "lines": {
+     "duplicate": 1
+    }
+   }
+  },
+  {
+   "id": "R15",
+   "title": "Duplicate settlement on the next day",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "duplicate": [
+      {
+       "of": "A",
+       "day_offset": 1
+      }
+     ],
+     "expect": {
+      "recorded": 1
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "duplicate"
+    },
+    "lines": {
+     "duplicate": 1
+    }
+   }
+  },
+  {
+   "id": "R16",
+   "title": "Settled three times",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "duplicate": [
+      {
+       "of": "A",
+       "day_offset": 0
+      },
+      {
+       "of": "A",
+       "day_offset": 1
+      }
+     ],
+     "expect": {
+      "recorded": 1
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "duplicate"
+    },
+    "lines": {
+     "duplicate": 2
+    }
+   }
+  },
+  {
+   "id": "R17",
+   "title": "Debit with no reference and no authorized execution",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "extra": [
+      {
+       "amount_minor": 99000
+      }
+     ],
+     "expect": {
+      "recorded": 2
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "matched"
+    },
+    "lines": {
+     "unrecognized": 1
+    }
+   }
+  },
+  {
+   "id": "R18",
+   "title": "Debit for a payment that was permitted but never executed",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    },
+    {
+     "name": "D",
+     "amount_minor": 180000,
+     "execute": false
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "extra": [
+      {
+       "amount_minor": 180000,
+       "e2e_of": "D"
+      }
+     ],
+     "expect": {
+      "recorded": 2
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "matched"
+    },
+    "lines": {
+     "unrecognized": 1
+    }
+   }
+  },
+  {
+   "id": "R19",
+   "title": "Debit with a PayLineage-style reference that matches no payment",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "extra": [
+      {
+       "amount_minor": 450000,
+       "e2e": "PL-00000000"
+      }
+     ],
+     "expect": {
+      "recorded": 2
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "matched"
+    },
+    "lines": {
+     "unrecognized": 1
+    }
+   }
+  },
+  {
+   "id": "R20",
+   "title": "Reimporting the same statement adds no evidence",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    },
+    {
+     "name": "B",
+     "amount_minor": 820000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "expect": {
+      "recorded": 2
+     }
+    },
+    {
+     "repeat": true,
+     "expect": {
+      "replayed": true,
+      "recorded": 0
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "matched",
+     "B": "matched"
+    },
+    "lines": {}
+   }
+  },
+  {
+   "id": "R21",
+   "title": "Overlapping statements repeat lines without duplicating evidence",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    },
+    {
+     "name": "B",
+     "amount_minor": 820000,
+     "on_day": 2
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      1
+     ],
+     "expect": {
+      "recorded": 1
+     }
+    },
+    {
+     "days": [
+      0,
+      3
+     ],
+     "expect": {
+      "recorded": 1,
+      "new_lines": 1
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "matched",
+     "B": "matched"
+    },
+    "lines": {}
+   }
+  },
+  {
+   "id": "R22",
+   "title": "Missing settlement later arrives late and matches",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "omit": [
+      "A"
+     ],
+     "expect": {
+      "recorded": 1
+     }
+    },
+    {
+     "days": [
+      4,
+      5
+     ],
+     "lines_of": [
+      "A"
+     ],
+     "alter": {
+      "A": {
+       "value_date_offset": 4
+      }
+     },
+     "expect": {
+      "recorded": 1
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "matched"
+    },
+    "lines": {}
+   }
+  },
+  {
+   "id": "R23",
+   "title": "A later statement shows a second settlement",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      1
+     ],
+     "expect": {
+      "recorded": 1
+     }
+    },
+    {
+     "days": [
+      2,
+      3
+     ],
+     "duplicate": [
+      {
+       "of": "A",
+       "day_offset": 2
+      }
+     ],
+     "expect": {
+      "recorded": 1
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "duplicate"
+    },
+    "lines": {
+     "duplicate": 1
+    }
+   }
+  },
+  {
+   "id": "R24",
+   "title": "CSV altered after the bank signed it",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "tamper": "csv",
+     "expect": {
+      "rejected": "STATEMENT_DIGEST_MISMATCH"
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "pending"
+    },
+    "lines": {}
+   }
+  },
+  {
+   "id": "R25",
+   "title": "Statement signed with a key the importer does not trust",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "key": "untrusted",
+     "expect": {
+      "rejected": "STATEMENT_SIGNATURE_INVALID"
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "pending"
+    },
+    "lines": {}
+   }
+  },
+  {
+   "id": "R26",
+   "title": "Statement generated from PayLineage's own execution records",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "source": "own_records",
+     "key": "paylineage",
+     "expect": {
+      "rejected": "STATEMENT_SIGNATURE_INVALID"
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "pending"
+    },
+    "lines": {}
+   }
+  },
+  {
+   "id": "R27",
+   "title": "Manifest period changed after signing",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "tamper": "manifest",
+     "expect": {
+      "rejected": "STATEMENT_SIGNATURE_INVALID"
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "pending"
+    },
+    "lines": {}
+   }
+  },
+  {
+   "id": "R28",
+   "title": "Bank-signed file with a decimal amount",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "tamper": "decimal_amount",
+     "expect": {
+      "rejected": "STATEMENT_MALFORMED"
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "pending"
+    },
+    "lines": {}
+   }
+  },
+  {
+   "id": "R29",
+   "title": "Statement ID reused with different content",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      3
+     ],
+     "statement_id": "STMT-FIXED-0029",
+     "expect": {
+      "recorded": 1
+     }
+    },
+    {
+     "days": [
+      0,
+      3
+     ],
+     "statement_id": "STMT-FIXED-0029",
+     "alter": {
+      "A": {
+       "amount_minor": 1
+      }
+     },
+     "expect": {
+      "rejected": "STATEMENT_CONFLICT"
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "matched"
+    },
+    "lines": {}
+   }
+  },
+  {
+   "id": "R30",
+   "title": "A re-delivered line with a different amount",
+   "payments": [
+    {
+     "name": "A",
+     "amount_minor": 450000
+    }
+   ],
+   "steps": [
+    {
+     "days": [
+      0,
+      1
+     ],
+     "expect": {
+      "recorded": 1
+     }
+    },
+    {
+     "days": [
+      0,
+      2
+     ],
+     "alter": {
+      "A": {
+       "amount_minor": 450001
+      }
+     },
+     "expect": {
+      "rejected": "STATEMENT_LINE_CONFLICT"
+     }
+    }
+   ],
+   "expect": {
+    "payments": {
+     "A": "matched"
+    },
+    "lines": {}
+   }
+  }
+ ]
+}

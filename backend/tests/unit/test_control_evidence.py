@@ -25,6 +25,7 @@ from paylineage.eval.world import World
 from paylineage.evidence import coverage as cov
 from paylineage.evidence.coverage import Status
 
+from .. import recon_support as rs
 from ..payment_support import make_shop
 
 KEY = Ed25519PrivateKey.generate()
@@ -66,7 +67,13 @@ def _executed(world: World) -> str:
 def _one(
     s: Session, pid: str, cps: list[Checkpoint], key: Ed25519PrivateKey | None = KEY
 ) -> cov.PaymentCoverage:
-    (row,) = cov.coverage(s, checkpoints=cps, public_key=key.public_key() if key else None, payment_ids=[pid])
+    (row,) = cov.coverage(
+        s,
+        checkpoints=cps,
+        public_key=key.public_key() if key else None,
+        payment_ids=[pid],
+        statement_trust=rs.TRUST,
+    )
     return row
 
 
@@ -257,10 +264,12 @@ def test_I2_revoked_attestation_before_the_evaluation_point_is_invalid(world: Wo
     assert row.result("CTL-1").status is Status.INVALID
 
 
-# ---------- reconciliation path ----------
+# ---------- reconciliation path (ADR-019) ----------
 
 
-def _reconcile(world: World, pid: str, *, amount_delta: int = 0) -> None:
+def test_reconciled_event_without_a_signed_statement_is_not_present(world: World, tmp_path: Path) -> None:
+    """PayLineage cannot reconcile against its own records: an event alone proves nothing."""
+    pid = _executed(world)
     with world.tx() as ctx:
         ex = ctx.session.scalars(select(Execution).where(Execution.payment_id == pid)).one()
         chain.append(
@@ -268,27 +277,55 @@ def _reconcile(world: World, pid: str, *, amount_delta: int = 0) -> None:
             actor="test-reconciler",
             kind="payment.reconciled",
             subject_id=pid,
-            payload={"bank_reference": ex.bank_reference, "amount_minor": ex.amount_minor + amount_delta},
+            payload={"bank_reference": ex.bank_reference, "amount_minor": ex.amount_minor},
             now=world.clock.now(),
         )
+    cps = _checkpoint(world, tmp_path)
+    with _rolled_back(world) as s:
+        row = _one(s, pid, cps)
+    assert row.result("CTL-4").status is Status.MISSING
 
 
-def test_reconciliation_record_matching_the_execution_is_present(world: World, tmp_path: Path) -> None:
+def test_reconciliation_against_the_signed_statement_is_present(world: World, tmp_path: Path) -> None:
     pid = _executed(world)
-    _reconcile(world, pid)
+    rs.load(world, rs.statement(world))
     cps = _checkpoint(world, tmp_path)
     with _rolled_back(world) as s:
         row = _one(s, pid, cps)
     assert (row.present, row.applicable) == (5, 5)
+    assert row.result("CTL-4").evidence[0].kind == "payment.reconciled"
 
 
 def test_reconciliation_with_a_different_amount_is_invalid(world: World, tmp_path: Path) -> None:
     pid = _executed(world)
-    _reconcile(world, pid, amount_delta=1)
+    with world.tx() as ctx:
+        ex = ctx.session.scalars(select(Execution).where(Execution.payment_id == pid)).one()
+        ref, amount = ex.bank_reference, ex.amount_minor
+    rs.load(world, rs.statement(world, alter={ref: {"amount_minor": amount + 1}}))
     cps = _checkpoint(world, tmp_path)
     with _rolled_back(world) as s:
         row = _one(s, pid, cps)
-    assert row.result("CTL-4").status is Status.INVALID
+    ctl4 = row.result("CTL-4")
+    assert ctl4.status is Status.INVALID
+    assert "amount_minor" in ctl4.note
+    assert ctl4.evidence[0].kind == "reconciliation.exception"
+
+
+def test_deleting_the_exception_event_cannot_make_a_mismatch_pass(world: World, tmp_path: Path) -> None:
+    """The expected outcome comes from the signed statement, not from the chain."""
+    pid = _executed(world)
+    with world.tx() as ctx:
+        ex = ctx.session.scalars(select(Execution).where(Execution.payment_id == pid)).one()
+        ref = ex.bank_reference
+    rs.load(world, rs.statement(world, alter={ref: {"currency": "EUR"}}))
+    cps = _checkpoint(world, tmp_path)
+    with _rolled_back(world) as s:
+        ev = s.scalars(select(AuditEvent).where(AuditEvent.kind == "reconciliation.exception")).one()
+        _delete_as_admin(s, ev.id)
+        row = _one(s, pid, cps)
+        ctl4 = row.result("CTL-4")
+        assert ctl4.status is Status.INVALID
+        assert ctl4.missing == ["reconciliation.exception"]
 
 
 # ---------- fail closed and read only ----------

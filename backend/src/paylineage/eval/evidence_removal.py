@@ -1,7 +1,8 @@
 """Control evidence coverage: 20 synthetic payment histories, every control event removed once (ADR-018).
 
 Each history is built through the real workflows (onboarding, ownership attestation,
-proposal, passkey approval, permit, execution). One Ed25519 checkpoint, signed with
+proposal, passkey approval, permit, execution). Executed payments are then reconciled
+against statements signed by the SIMULATED bank (ADR-019). One Ed25519 checkpoint, signed with
 an ephemeral key, covers all of them. Then every event that a present control cites
 is deleted, one at a time, as a database administrator would, inside a transaction
 that is always rolled back. A removal counts as detected only when the control that
@@ -33,8 +34,12 @@ from paylineage.domain.clock import FrozenClock
 from paylineage.eval.world import World
 from paylineage.evidence import coverage as cov
 from paylineage.evidence.coverage import Status
+from paylineage.mockbank.statement import StatementIssuer, ledger_lines
 from paylineage.onboarding import simulated
+from paylineage.ownership.trust import TrustStore
 from paylineage.policy.engine import PolicyEngine
+from paylineage.reconciliation import service as recon
+from paylineage.reconciliation.format import key_id
 
 AMOUNT = 1_250_000
 LARGE = 3_000_000  # above the second-approver threshold below
@@ -165,9 +170,33 @@ def build_histories(w: World) -> list[History]:
     return out
 
 
-def _coverage(s: Session, pid: str, cps: list[Checkpoint], key: Ed25519PrivateKey) -> cov.PaymentCoverage:
-    (row,) = cov.coverage(s, checkpoints=cps, public_key=key.public_key(), payment_ids=[pid])
+def _coverage(
+    s: Session, pid: str, cps: list[Checkpoint], key: Ed25519PrivateKey, trust: TrustStore
+) -> cov.PaymentCoverage:
+    (row,) = cov.coverage(
+        s, checkpoints=cps, public_key=key.public_key(), payment_ids=[pid], statement_trust=trust
+    )
     return row
+
+
+def reconcile_all(w: World, bank: StatementIssuer, trust: TrustStore) -> int:
+    """Import signed statements for everything the simulated bank settled, in 60 day periods."""
+    settled = w.bank.ledger.settlements()
+    if not settled:
+        return 0
+    start = min(x.settled_at for x in settled).date()
+    end = max(x.settled_at for x in settled).date() + timedelta(days=3)
+    n = 0
+    while start <= end:
+        stop = min(start + timedelta(days=59), end)
+        st = bank.issue(
+            ledger_lines(settled, start, stop), period_from=start, period_to=stop, issued_at=w.clock.now()
+        )
+        with w.tx() as ctx:
+            recon.import_statement(ctx, w.actor("ap1"), st.manifest, st.signature, st.csv, trust=trust)
+        n += 1
+        start = stop + timedelta(days=1)
+    return n
 
 
 def run_removals(engine: Engine, policy: PolicyEngine, reset: Callable[[Engine], None]) -> dict[str, Any]:
@@ -184,6 +213,10 @@ def run_removals(engine: Engine, policy: PolicyEngine, reset: Callable[[Engine],
         expires_in=timedelta(days=400),
     )
     histories = build_histories(w)
+    bank = StatementIssuer(Ed25519PrivateKey.generate())  # ephemeral: this run's simulated bank
+    trust = TrustStore([bank.public_key()], kid=key_id)
+    clock.advance(timedelta(days=4))
+    reconcile_all(w, bank, trust)
     key = Ed25519PrivateKey.generate()  # ephemeral: this run's checkpoint only
     with TemporaryDirectory() as tmp:
         store = CheckpointStore(Path(tmp))
@@ -193,14 +226,16 @@ def run_removals(engine: Engine, policy: PolicyEngine, reset: Callable[[Engine],
 
     start = time.perf_counter()
     with maker() as s:
-        report = cov.report(s, checkpoints=cps, public_key=key.public_key(), now=clock.now())
+        report = cov.report(
+            s, checkpoints=cps, public_key=key.public_key(), now=clock.now(), statement_trust=trust
+        )
     report_ms = round((time.perf_counter() - start) * 1000, 1)
 
     removals: list[Removal] = []
     false_passes = 0
     for h in histories:
         with maker() as s:
-            base = _coverage(s, h.payment_id, cps, key)
+            base = _coverage(s, h.payment_id, cps, key, trust)
         h.baseline = {c.control_id: c.status.value for c in base.controls}
         h.present, h.applicable = base.present, base.applicable
         for c in base.controls:
@@ -209,13 +244,13 @@ def run_removals(engine: Engine, policy: PolicyEngine, reset: Callable[[Engine],
             for ev in c.evidence:
                 if ev.kind == "audit.checkpoint":
                     with maker() as s:
-                        after = _coverage(s, h.payment_id, [], key)
+                        after = _coverage(s, h.payment_id, [], key, trust)
                 else:
                     s = maker()
                     try:
                         s.execute(text("ALTER TABLE audit_events DISABLE TRIGGER USER"))
                         s.execute(text("DELETE FROM audit_events WHERE id = :i"), {"i": ev.event_id})
-                        after = _coverage(s, h.payment_id, cps, key)
+                        after = _coverage(s, h.payment_id, cps, key, trust)
                     finally:
                         s.rollback()
                         s.close()
@@ -244,7 +279,7 @@ def run_removals(engine: Engine, policy: PolicyEngine, reset: Callable[[Engine],
             "false_passes": false_passes,
             "chain_flagged": sum(r.chain_flagged for r in removals),
             "executed_histories": len(executed),
-            "reconciliation_missing": sum(1 for h in executed if h.baseline["CTL-4"] == Status.MISSING.value),
+            "reconciled": sum(1 for h in executed if h.baseline["CTL-4"] == Status.PRESENT.value),
             "coverage_pct": report["totals"]["coverage_pct"],
             "present": report["totals"]["present"],
             "applicable": report["totals"]["applicable"],

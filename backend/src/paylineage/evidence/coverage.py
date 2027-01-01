@@ -27,11 +27,14 @@ from paylineage.audit.checkpoint import Checkpoint
 from paylineage.canonical import canonical_bytes
 from paylineage.db.models import AuditEvent, Execution, Invoice, Payment, SupplierBankAccount
 from paylineage.domain.clock import from_ms, to_ms
+from paylineage.ownership.trust import TrustStore
+from paylineage.reconciliation import service as reconciliation
+from paylineage.reconciliation.engine import Outcome, Reconciliation
 
 SCHEMA = "paylineage.control_evidence.v1"
 DISCLAIMER = (
     "Evidence presence does not constitute a compliance certification. "
-    "All data is synthetic and the rails, verification and ownership source are simulated."
+    "All data is synthetic and the rails, bank statements, verification and ownership source are simulated."
 )
 APPROVED_STATES = frozenset({"approved", "permit_issued", "executed"})
 
@@ -80,8 +83,10 @@ CONTROLS: tuple[Control, ...] = (
         "CTL-4",
         "Independent reconciliation",
         "none (detection)",
-        "A record from outside the executor confirms the bank reference and amount.",
-        ("payment.reconciled",),
+        "A bank statement signed with the bank's key shows exactly one settlement that agrees with the "
+        "execution on bank reference, end-to-end reference, amount, currency and beneficiary, and the "
+        "match is recorded.",
+        ("payment.reconciled", "reconciliation.exception"),
     ),
     Control(
         "CTL-5",
@@ -332,25 +337,47 @@ def _execution_authorization(f: _Facts, ix: _Index) -> ControlResult:
     return r
 
 
-def _reconciliation(f: _Facts, ix: _Index) -> ControlResult:
+def _reconciliation(f: _Facts, ix: _Index, rec: Reconciliation | None) -> ControlResult:
+    """Expected outcome from the signed statements, evidence from the chain (ADR-019)."""
     if f.execution is None:
         return ControlResult("CTL-4", Status.NOT_APPLICABLE, note="no execution on record")
     r = ControlResult("CTL-4", Status.MISSING)
-    rec = ix.payment(f.payment.id, "payment.reconciled")
-    if not rec:
-        r.missing.append("payment.reconciled")
-        r.note = "No independent reconciliation is recorded. The simulated bank has no statement feed yet."
-        return r
-    last = rec[-1]
-    r.evidence.append(_ref(last))
-    if (
-        _p(last).get("bank_reference") != f.execution.bank_reference
-        or _p(last).get("amount_minor") != f.execution.amount_minor
-    ):
+    if rec is None:
         r.status = Status.INVALID
-        r.note = "reconciliation record does not match the execution"
+        r.note = "reconciliation could not be computed"
         return r
-    r.status = Status.PRESENT
+    pr = rec.payments.get(f.payment.id)
+    if pr is None or pr.outcome is Outcome.PENDING:
+        r.missing.append("payment.reconciled")
+        r.note = "The settlement window is still open and no verified statement shows this payment yet."
+        return r
+    exceptions = ix.payment(f.payment.id, "reconciliation.exception")
+    if pr.outcome is Outcome.MATCHED:
+        line = pr.line_ids[0]
+        hits = [
+            e
+            for e in ix.payment(f.payment.id, "payment.reconciled")
+            if _p(e).get("line_id") == line
+            and _p(e).get("bank_reference") == f.execution.bank_reference
+            and _p(e).get("amount_minor") == f.execution.amount_minor
+        ]
+        if not hits:
+            r.missing.append("payment.reconciled")
+            r.note = "A verified statement matches this payment, but no reconciliation is recorded."
+            return r
+        r.evidence.append(_ref(hits[-1]))
+        r.status = Status.PRESENT
+        return r
+    current = [e for e in exceptions if _p(e).get("outcome") == pr.outcome.value]
+    r.evidence.extend(_ref(e) for e in current[-1:])
+    if not current:
+        r.missing.append("reconciliation.exception")
+    if pr.outcome is Outcome.MISSING:
+        r.note = "The verified statements cover the settlement window and show no settlement."
+        return r
+    r.status = Status.INVALID
+    detail = f": {', '.join(pr.differences)}" if pr.differences else ""
+    r.note = f"The signed statement shows a {pr.outcome.value} settlement{detail}."
     return r
 
 
@@ -427,13 +454,14 @@ def _one(
     public_key: Ed25519PublicKey | None,
     problems: Sequence[ChainProblem],
     by_seq: Mapping[int, AuditEvent],
+    rec: Reconciliation | None,
 ) -> PaymentCoverage:
     cut = _cut(f, ix)
     steps: tuple[tuple[str, Callable[[], ControlResult]], ...] = (
         ("CTL-1", lambda: _supplier_verification(f, ix, cut)),
         ("CTL-2", lambda: _approval_binding(f, ix)),
         ("CTL-3", lambda: _execution_authorization(f, ix)),
-        ("CTL-4", lambda: _reconciliation(f, ix)),
+        ("CTL-4", lambda: _reconciliation(f, ix, rec)),
         ("CTL-5", lambda: _checkpoint(_evidence_tip(f, ix, cut), checkpoints, public_key, problems, by_seq)),
     )
     results: list[ControlResult] = []
@@ -451,8 +479,13 @@ def coverage(
     checkpoints: Sequence[Checkpoint],
     public_key: Ed25519PublicKey | None,
     payment_ids: Sequence[str] | None = None,
+    statement_trust: TrustStore | None = None,
 ) -> list[PaymentCoverage]:
     """Coverage for every payment (or the given ones). Reads only."""
+    try:
+        rec: Reconciliation | None = reconciliation.current(session, statement_trust).result
+    except Exception:  # noqa: BLE001 - fail closed: CTL-4 becomes invalid, never a pass
+        rec = None
     events = list(session.execute(select(AuditEvent).order_by(AuditEvent.seq)).scalars())
     problems, _, _ = verify_events(events)
     by_seq = {e.seq: e for e in events}
@@ -472,7 +505,7 @@ def coverage(
         acct = (
             session.get(SupplierBankAccount, p.beneficiary_account_id) if p.beneficiary_account_id else None
         )
-        row = _one(_Facts(p, acct, execs.get(p.id)), ix, checkpoints, public_key, problems, by_seq)
+        row = _one(_Facts(p, acct, execs.get(p.id)), ix, checkpoints, public_key, problems, by_seq, rec)
         inv = session.get(Invoice, p.invoice_id)
         row.invoice_number = inv.invoice_number if inv is not None else None
         out.append(row)
@@ -486,9 +519,16 @@ def report(
     public_key: Ed25519PublicKey | None,
     now: datetime,
     payment_ids: Sequence[str] | None = None,
+    statement_trust: TrustStore | None = None,
 ) -> dict[str, Any]:
     """The exportable JSON evidence report."""
-    rows = coverage(session, checkpoints=checkpoints, public_key=public_key, payment_ids=payment_ids)
+    rows = coverage(
+        session,
+        checkpoints=checkpoints,
+        public_key=public_key,
+        payment_ids=payment_ids,
+        statement_trust=statement_trust,
+    )
     per_control = {}
     for c in CONTROLS:
         results = [r.result(c.id) for r in rows]
