@@ -170,6 +170,49 @@ MUTANTS: list[tuple[str, str, str, str]] = [
         '    idempotency_lock(ctx.session, f"agent:{agent.id}", prop.idempotency_key)\n',
         "",
     ),
+    # ---- independent ownership attestation (ADR-017) ----
+    (
+        "attestation signature not checked",
+        "ownership/trust.py",
+        "            key.verify(sig, canonical_bytes(payload))\n",
+        "            pass\n",
+    ),
+    (
+        "attestation key id not bound",
+        "ownership/trust.py",
+        '        if key is None or payload.get("key_id") != kid:',
+        "        if key is None:",
+    ),
+    (
+        "revocation not passed to policy",
+        "ownership/service.py",
+        '        "revoked": row.revoked_at is not None,',
+        '        "revoked": False,',
+    ),
+    (
+        "expected entity from the attestation",
+        "ownership/service.py",
+        "            _id(supplier.registry_id) if supplier is not None and supplier.registry_id else None",
+        '            _id(payload.get("legal_entity_id"))',
+    ),
+    (
+        "oldest attestation wins",
+        "ownership/service.py",
+        "            .order_by(OwnershipAttestation.seq.desc())",
+        "            .order_by(OwnershipAttestation.seq.asc())",
+    ),
+    (
+        "new accounts skip the gate",
+        "onboarding/service.py",
+        "        ownership_required=True,\n        created_at=now,\n    )\n    ctx.session.add(acct)\n    ctx.session.flush()\n    req = OnboardingRequest(\n        supplier_id=supplier.id,",
+        "        ownership_required=False,\n        created_at=now,\n    )\n    ctx.session.add(acct)\n    ctx.session.flush()\n    req = OnboardingRequest(\n        supplier_id=supplier.id,",
+    ),
+    (
+        "payment input omits ownership facts",
+        "policy/input_builder.py",
+        '                "ownership": ownership_facts(session, acct),',
+        '                "ownership": None,',
+    ),
 ]
 
 

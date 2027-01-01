@@ -72,6 +72,28 @@ def approval(aid: str, who: str, **kw: Any) -> dict[str, Any]:
     return a
 
 
+def ownership(**kw: Any) -> dict[str, Any]:
+    """A current signed attestation binding sup-acme and acct-acme-1 (ADR-017)."""
+    o: dict[str, Any] = {
+        "attestation_id": "att-1",
+        "schema": "paylineage.ownership_attestation.v1",
+        "source": "simulated_ownership_directory",
+        "signature_valid": True,
+        "result": "owner_match",
+        "supplier_id": "sup-acme",
+        "account_id": "acct-acme-1",
+        "legal_entity_id": "REG-ACME-0001",
+        "expected_legal_entity_id": "REG-ACME-0001",
+        "account_fingerprint": "acct_fp_1",
+        "expected_account_fingerprint": "acct_fp_1",
+        "verified_at_ms": NOW - 10 * DAY,
+        "expires_at_ms": NOW + 170 * DAY,
+        "revoked": False,
+    }
+    o.update(kw)
+    return o
+
+
 def base() -> dict[str, Any]:
     return {
         "schema_version": "1",
@@ -103,6 +125,8 @@ def base() -> dict[str, Any]:
                 "supplier_id": "sup-acme",
                 "status": "verified",
                 "cooling_off_until_ms": None,
+                "ownership_required": True,
+                "ownership": ownership(),
             },
             "duplicate_invoice": False,
             "signals": [],
@@ -151,6 +175,9 @@ def onboarding(**kw: Any) -> dict[str, Any]:
             "registry_match": True,
             "bank_confirmed": True,
         },
+        "account_id": "acct-acme-1",
+        "ownership_required": True,
+        "ownership": ownership(),
     }
     o.update(kw)
     return {"schema_version": "1", "request_kind": "onboarding", "now_ms": NOW, "onboarding": o}
@@ -363,6 +390,97 @@ def build() -> None:
     p(b)["duplicate_invoice"] = True
     p(b)["duplicate_resolution"] = "replacement"
     vec("duplicate_reviewed_replacement", b, "allow", [])
+
+    # ---- independent ownership attestation (ADR-017) ----
+    def own(
+        name: str, decision: str, reasons: list[str], inp: dict[str, Any] | None = None, **kw: Any
+    ) -> None:
+        b = inp or base()
+        p(b)["beneficiary"]["ownership"] = ownership(**kw)
+        vec(name, b, decision, reasons)
+
+    b = base()
+    p(b)["beneficiary"]["ownership"] = None
+    vec("ownership_missing", b, "hold", ["OWNERSHIP_ATTESTATION_MISSING"])
+    own("ownership_owner_mismatch", "deny", ["OWNERSHIP_MISMATCH"], result="owner_mismatch")
+    own("ownership_no_record", "deny", ["OWNERSHIP_MISMATCH"], result="no_record")
+    own("ownership_bad_signature", "deny", ["OWNERSHIP_ATTESTATION_INVALID"], signature_valid=False)
+    own("ownership_other_account", "deny", ["OWNERSHIP_ATTESTATION_INVALID"], account_id="acct-other")
+    own(
+        "ownership_entity_changed",
+        "deny",
+        ["OWNERSHIP_ATTESTATION_INVALID"],
+        expected_legal_entity_id="REG-OTHER-0009",
+    )
+    own(
+        "ownership_fingerprint_changed",
+        "deny",
+        ["OWNERSHIP_ATTESTATION_INVALID"],
+        expected_account_fingerprint="acct_fp_2",
+    )
+    own("ownership_expired_boundary", "hold", ["OWNERSHIP_ATTESTATION_EXPIRED"], expires_at_ms=NOW)
+    own("ownership_valid_one_ms_before_expiry", "allow", [], expires_at_ms=NOW + 1)
+    own(
+        "ownership_older_than_max_age",
+        "hold",
+        ["OWNERSHIP_ATTESTATION_EXPIRED"],
+        verified_at_ms=NOW - 181 * DAY,
+        expires_at_ms=NOW + DAY,
+    )
+    own("ownership_revoked", "deny", ["OWNERSHIP_ATTESTATION_REVOKED"], revoked=True)
+    own(
+        "ownership_revoked_at_permit",
+        "deny",
+        ["OWNERSHIP_ATTESTATION_REVOKED"],
+        inp=permit_stage(),
+        revoked=True,
+    )
+    own(
+        "ownership_expired_at_execute",
+        "hold",
+        ["OWNERSHIP_ATTESTATION_EXPIRED"],
+        inp=execute_stage(),
+        expires_at_ms=NOW - 1,
+    )
+    b = base()
+    p(b)["beneficiary"]["ownership_required"] = False
+    p(b)["beneficiary"]["ownership"] = None
+    vec("ownership_pre_gate_account", b, "allow", [])
+    b = base()
+    del p(b)["beneficiary"]["ownership_required"]
+    vec("ownership_flag_missing", b, "deny", ["INPUT_INVALID"])
+    b = base()
+    p(b)["beneficiary"]["ownership"]["result"] = "probably_fine"
+    vec("ownership_unknown_result_enum", b, "deny", ["INPUT_INVALID"])
+    vec(
+        "onboarding_steward_with_attestation",
+        onboarding(action="steward_approve", actor_id="u-stw-1", actor_roles=["steward"]),
+        "allow",
+        [],
+    )
+    vec(
+        "onboarding_steward_without_attestation",
+        onboarding(action="steward_approve", actor_id="u-stw-1", actor_roles=["steward"], ownership=None),
+        "deny",
+        ["EVIDENCE_MISSING", "OWNERSHIP_ATTESTATION_MISSING"],
+    )
+    vec(
+        "onboarding_steward_owner_mismatch",
+        onboarding(
+            action="steward_approve",
+            actor_id="u-stw-1",
+            actor_roles=["steward"],
+            ownership=ownership(result="owner_mismatch"),
+        ),
+        "deny",
+        ["OWNERSHIP_MISMATCH"],
+    )
+    vec(
+        "onboarding_requester_requests_attestation",
+        onboarding(action="request_ownership_attestation", actor_id="u-ap-1", verification=None),
+        "deny",
+        ["SOD_VIOLATION"],
+    )
 
 
 RAW_VECTORS: list[tuple[str, str]] = [

@@ -1,4 +1,4 @@
-"""SIMULATED verification services. Fictional data only (CLAUDE.md rule 9).
+"""Simulated verification services backed by fictional data.
 
 PayLineage enforces verification decisions; it does not prove real bank account
 ownership. These stand in for a business registry and a bank account validation

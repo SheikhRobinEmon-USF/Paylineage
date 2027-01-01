@@ -2,6 +2,7 @@
 
 import { ShieldCheck, ShieldX } from "lucide-react";
 import { useEffect, useState } from "react";
+import { ControlEvidencePanel } from "./evidence";
 import { when } from "./format";
 import { Banner, Button, Digest, Panel, Pill } from "./primitives";
 import { PageHeader, useEnv } from "./shell";
@@ -14,7 +15,7 @@ export function AuditTrail() {
   useEffect(load, [source, version]);
   return (
     <div>
-      <PageHeader title="Audit Trail" question="Can I prove what happened? A hash chain with signed checkpoints outside the database." actions={<Button onPress={load}>Verify again</Button>} />
+      <PageHeader title="Audit Trail" question="Can I prove what happened? Control evidence, a hash chain and signed checkpoints outside the database." actions={<Button onPress={load}>Verify again</Button>} />
       {a && (
         <div className="mb-3">
           {a.verified ? (
@@ -25,6 +26,7 @@ export function AuditTrail() {
           <div className="mt-2 text-[12px] text-muted">Head <Digest value={a.head} short /></div>
         </div>
       )}
+      <ControlEvidencePanel />
       <Panel dense title="Events, newest first">
         <table className="w-full text-[12.5px]">
           <thead>
