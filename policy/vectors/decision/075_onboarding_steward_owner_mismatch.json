@@ -1,0 +1,52 @@
+{
+  "expected": {
+    "decision": "deny",
+    "reasons": [
+      "OWNERSHIP_MISMATCH"
+    ]
+  },
+  "input": {
+    "now_ms": 1800000000000,
+    "onboarding": {
+      "account_id": "acct-acme-1",
+      "action": "steward_approve",
+      "actor_id": "u-stw-1",
+      "actor_roles": [
+        "steward"
+      ],
+      "assignee_id": null,
+      "kind": "bank_change",
+      "ownership": {
+        "account_fingerprint": "acct_fp_1",
+        "account_id": "acct-acme-1",
+        "attestation_id": "att-1",
+        "expected_account_fingerprint": "acct_fp_1",
+        "expected_legal_entity_id": "REG-ACME-0001",
+        "expires_at_ms": 1814688000000,
+        "legal_entity_id": "REG-ACME-0001",
+        "result": "owner_mismatch",
+        "revoked": false,
+        "schema": "paylineage.ownership_attestation.v1",
+        "signature_valid": true,
+        "source": "simulated_ownership_directory",
+        "supplier_id": "sup-acme",
+        "verified_at_ms": 1799136000000
+      },
+      "ownership_required": true,
+      "requester_id": "u-ap-1",
+      "supplier_id": "sup-acme",
+      "verification": {
+        "bank_confirmed": true,
+        "contact_recorded_at_ms": 1792224000000,
+        "contact_source": "on_file",
+        "method": "callback_on_file",
+        "registry_match": true,
+        "request_created_at_ms": 1799913600000
+      },
+      "verifier_id": "u-ver-1"
+    },
+    "request_kind": "onboarding",
+    "schema_version": "1"
+  },
+  "name": "onboarding_steward_owner_mismatch"
+}

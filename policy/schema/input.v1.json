@@ -411,7 +411,9 @@
                 "account_id",
                 "supplier_id",
                 "status",
-                "cooling_off_until_ms"
+                "cooling_off_until_ms",
+                "ownership_required",
+                "ownership"
               ],
               "properties": {
                 "account_id": {
@@ -441,13 +443,23 @@
                   ],
                   "minimum": 0,
                   "maximum": 9007199254740991
+                },
+                "ownership_required": {
+                  "type": "boolean"
+                },
+                "ownership": {
+                  "$ref": "#/$defs/ownership"
                 }
               }
             }
           ]
         },
         "duplicate_resolution": {
-          "enum": [null, "blocked", "replacement"]
+          "enum": [
+            null,
+            "blocked",
+            "replacement"
+          ]
         },
         "duplicate_invoice": {
           "type": "boolean"
@@ -681,7 +693,10 @@
         "requester_id",
         "verifier_id",
         "assignee_id",
-        "verification"
+        "verification",
+        "account_id",
+        "ownership_required",
+        "ownership"
       ],
       "properties": {
         "action": {
@@ -691,7 +706,9 @@
             "assign_verifier",
             "record_verification",
             "steward_approve",
-            "reject"
+            "reject",
+            "request_ownership_attestation",
+            "revoke_ownership_attestation"
           ]
         },
         "kind": {
@@ -807,6 +824,21 @@
               }
             }
           ]
+        },
+        "account_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "ownership_required": {
+          "type": "boolean"
+        },
+        "ownership": {
+          "$ref": "#/$defs/ownership"
         }
       }
     }
@@ -850,5 +882,116 @@
         }
       }
     }
-  ]
+  ],
+  "$defs": {
+    "ownership": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attestation_id",
+            "schema",
+            "source",
+            "signature_valid",
+            "result",
+            "supplier_id",
+            "account_id",
+            "legal_entity_id",
+            "expected_legal_entity_id",
+            "account_fingerprint",
+            "expected_account_fingerprint",
+            "verified_at_ms",
+            "expires_at_ms",
+            "revoked"
+          ],
+          "properties": {
+            "attestation_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            },
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            },
+            "signature_valid": {
+              "type": "boolean"
+            },
+            "result": {
+              "enum": [
+                "owner_match",
+                "owner_mismatch",
+                "no_record"
+              ]
+            },
+            "supplier_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            },
+            "account_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            },
+            "legal_entity_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            },
+            "expected_legal_entity_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            },
+            "account_fingerprint": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            },
+            "expected_account_fingerprint": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            },
+            "verified_at_ms": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "expires_at_ms": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "revoked": {
+              "type": "boolean"
+            }
+          }
+        }
+      ]
+    }
+  }
 }
