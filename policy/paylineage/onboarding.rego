@@ -20,7 +20,7 @@ onboarding_deny contains "ROLE_REQUIRED" if {
 
 # The requester can never verify, assign, approve or reject their own request.
 onboarding_deny contains "SOD_VIOLATION" if {
-	o.action in {"assign_verifier", "record_verification", "steward_approve", "reject"}
+	o.action in {"assign_verifier", "record_verification", "steward_approve", "reject", "request_ownership_attestation"}
 	o.requester_id != null
 	o.actor_id == o.requester_id
 }
@@ -118,6 +118,7 @@ default onboarding_allow_gate := false
 onboarding_allow_gate if {
 	actor_has_role
 	verification_gate
+	ownership_gate
 }
 
 # Onboarding never produces holds; it is permitted or not.

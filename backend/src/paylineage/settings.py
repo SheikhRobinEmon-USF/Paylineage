@@ -55,6 +55,15 @@ class Settings(BaseSettings):
     audit_checkpoint_key_path: Path | None = None
     audit_checkpoint_every: int = 50
 
+    # ADR-017. The trust anchor for ownership attestations: a public key the server
+    # reads from its own configuration and never derives from the signer.
+    ownership_attestor_public_key_path: Path = (
+        REPO_ROOT / "var" / "keys" / "ownership_attestor_ed25519.pub.pem"
+    )
+    # The SIMULATED independent source's signing key. A real deployment would have no
+    # such file on this host; the attestor would be a separate service.
+    ownership_attestor_key_path: Path = REPO_ROOT / "var" / "keys" / "ownership_attestor_ed25519.pem"
+
     ollama_url: str = "http://localhost:11434"
     ollama_model: str = "qwen3.5:4b"
     extractor: Literal["deterministic", "ollama", "adversarial_stub"] = "deterministic"

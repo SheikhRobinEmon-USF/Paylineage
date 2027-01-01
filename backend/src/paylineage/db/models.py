@@ -185,6 +185,10 @@ class SupplierBankAccount(Base):
     verified_at: Mapped[datetime | None] = mapped_column(TS)
     cooling_off_until: Mapped[datetime | None] = mapped_column(TS)
     reported_compromised_at: Mapped[datetime | None] = mapped_column(TS)
+    # ADR-017: accounts from a new supplier or bank change case need an independent
+    # ownership attestation. Rows that existed before migration 0004 are false.
+    # New rows default to true so a forgotten flag fails closed.
+    ownership_required: Mapped[bool] = mapped_column(Boolean, default=True, server_default=text("false"))
     row_version: Mapped[int] = mapped_column(Integer, default=1)
     created_at: Mapped[datetime] = mapped_column(TS, server_default=_ts_now())
     __mapper_args__ = {"version_id_col": row_version}  # noqa: RUF012
@@ -233,6 +237,55 @@ class OnboardingRequest(Base):
         ),
         Index("ix_onboarding_supplier", "supplier_id"),
     )
+
+
+class OwnershipAttestation(Base):
+    """A signed statement from the independent ownership source (ADR-017, SIMULATED).
+
+    `payload` is the exact signed document. The other columns copy it for queries
+    and display only: policy facts are always read from the payload after the
+    signature is verified again, so editing a column changes nothing. Only
+    `revoked_*` is local state, and revoking only ever removes eligibility.
+    """
+
+    __tablename__ = "ownership_attestations"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    account_id: Mapped[str] = mapped_column(ForeignKey("supplier_bank_accounts.id"))
+    supplier_id: Mapped[str] = mapped_column(ForeignKey("suppliers.id"))
+    request_id: Mapped[str | None] = mapped_column(ForeignKey("onboarding_requests.id"))
+    result: Mapped[str] = mapped_column(String(16))
+    legal_entity_id: Mapped[str] = mapped_column(String(64))
+    verifier_id: Mapped[str] = mapped_column(String(64))
+    source: Mapped[str] = mapped_column(String(64))
+    payload: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    signature: Mapped[str] = mapped_column(String(128))
+    key_id: Mapped[str] = mapped_column(String(64))
+    verified_at: Mapped[datetime] = mapped_column(TS)
+    expires_at: Mapped[datetime] = mapped_column(TS)
+    requested_by: Mapped[str] = mapped_column(String(36))
+    revoked_at: Mapped[datetime | None] = mapped_column(TS)
+    revoked_by: Mapped[str | None] = mapped_column(String(36))
+    revoke_reason: Mapped[str | None] = mapped_column(Text)
+    seq: Mapped[int] = mapped_column(BigInteger, server_default=text("nextval('ownership_attestation_seq')"))
+    __table_args__ = (
+        CheckConstraint("result IN ('owner_match', 'owner_mismatch', 'no_record')", name="result_known"),
+        Index("ix_ownership_account", "account_id", "seq"),
+    )
+
+
+class SimOwnershipRecord(Base):
+    """SIMULATED records of the independent ownership source, not the supplier master.
+
+    Stands in for an account-holding bank's own record of who owns an account.
+    Written only by simulation setup (seed and evaluation), never by an API route,
+    an invoice, an email or the model (threat model: the attacker does not control it).
+    """
+
+    __tablename__ = "sim_ownership_records"
+    account_token: Mapped[str] = mapped_column(String(80), primary_key=True)
+    owner_entity_id: Mapped[str] = mapped_column(String(64))
+    record_ref: Mapped[str] = mapped_column(String(64))
+    recorded_at: Mapped[datetime] = mapped_column(TS)
 
 
 class PurchaseOrder(Base):

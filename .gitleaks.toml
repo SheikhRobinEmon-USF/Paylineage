@@ -14,4 +14,6 @@ paths = [
 regexTarget = "line"
 regexes = [
   '''^\s*(self\.)?\w*key\w*:\s*Ed25519PrivateKey(\s*\|\s*None)?(\s*=\s*None)?,?\s*$''',
+  # A parameter typed as a key whose default is a module constant name (never a literal value).
+  '''\b\w*key\w*:\s*Ed25519PrivateKey(\s*\|\s*None)?\s*=\s*[A-Z][A-Z0-9_]*\s*\)?\s*(->.*)?$''',
 ]

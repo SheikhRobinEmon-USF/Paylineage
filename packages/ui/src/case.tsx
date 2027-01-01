@@ -5,6 +5,7 @@ import { ArrowLeft, Bot, EyeOff, Mail, RefreshCw, ShieldAlert, Sparkles, Stamp }
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { Label, ListBox, ListBoxItem, Popover, Select, SelectValue, Button as AriaButton, TextArea, TextField } from "react-aria-components";
 import { FIELD_LABEL, SOURCE_LABEL, STATE_LABEL, humanize, when } from "./format";
+import { OwnershipPill } from "./ownership";
 import { Banner, Button, DecisionBadge, Digest, Empty, Money, Panel, Pill, ReasonChip, StateBadge, Untrusted, cx } from "./primitives";
 import { useEnv } from "./shell";
 import { ApiError, type DuplicateDisposition, type FieldFact, type PaymentDetail } from "./types";
@@ -154,7 +155,7 @@ function MasterDiff({ d }: { d: PaymentDetail }) {
       <div className={cx("rounded-md border p-3", same ? "border-allow/40" : "border-deny/40 bg-deny-soft/40")}>
         <div className="text-[11.5px] font-medium text-muted">Proposed by the agent (from the invoice)</div>
         <div className="num mt-1 text-[15px]">{same ? d.proposed_account.masked : <Untrusted>{d.proposed_account.masked}</Untrusted>}</div>
-        <div className="mt-1 text-[12px]"><Pill tone={d.proposed_account.status === "verified" ? "allow" : "deny"}>{d.proposed_account.status}</Pill></div>
+        <div className="mt-1 text-[12px]"><span className="inline-flex flex-wrap gap-1.5"><Pill tone={d.proposed_account.status === "verified" ? "allow" : "deny"}>{d.proposed_account.status}</Pill><OwnershipPill o={d.proposed_account.ownership} /></span></div>
         {d.proposed_account.cooling_off_until && <div className="mt-1 text-[11.5px] text-hold-ink">Cooling-off until {when(d.proposed_account.cooling_off_until)}</div>}
       </div>
       <div className="rounded-md border border-allow/40 p-3">
