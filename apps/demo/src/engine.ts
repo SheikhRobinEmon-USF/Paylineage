@@ -14,6 +14,7 @@ import {
   ApiError,
   type ActionResult,
   type AuditView,
+  type ControlEvidenceReport,
   type DataSource,
   type Decision,
   type DuplicateDisposition,
@@ -22,6 +23,7 @@ import {
   type PaymentState,
   type PolicyInfo,
   type Queue,
+  type SupplierView,
   type TimelineEvent,
 } from "@paylineage/ui";
 import reasonCodes from "../../../policy/schema/reason_codes.v1.json";
@@ -43,7 +45,8 @@ interface ReplacementReplay {
 interface Fixtures {
   policy_sha256: string;
   payments: { detail: PaymentDetail; input: Entry["input"]; replacement_replay?: ReplacementReplay }[];
-  suppliers: unknown[];
+  suppliers: SupplierView[];
+  control_evidence: ControlEvidenceReport;
   agents: { id: string; mandates: { revoked_at: string | null }[] }[];
   personas: (Me & { handle: string })[];
 }
@@ -477,9 +480,30 @@ export class DemoEngine implements DataSource {
     await this.chain.append("mandate.revoked", this.me_?.name ?? "demo", agentId, { reason });
     return { revoked: true };
   }
+  /** Demo: revocation is replayed in the browser. Requesting a new attestation needs the backend. */
+  async revokeOwnership(accountId: string, reason: string): Promise<ActionResult> {
+    this.role("verifier", "steward");
+    const acct = F.suppliers.flatMap((s) => s.accounts).find((a) => a.id === accountId);
+    const own = acct?.ownership;
+    if (!acct || !own || !own.attestation_id) throw new ApiError(409, "EVIDENCE_MISSING", "no ownership attestation to revoke");
+    if (own.status === "revoked") throw new ApiError(409, "OWNERSHIP_ATTESTATION_REVOKED", "already revoked");
+    for (const e of this.entries.values()) {
+      const b = e.input.payment.beneficiary as { account_id?: string; ownership?: Record<string, unknown> | null } | null;
+      if (b?.account_id === accountId && b.ownership) b.ownership["revoked"] = true;
+      for (const a of [e.detail.proposed_account, ...(e.detail.supplier?.accounts ?? [])]) {
+        if (a.id === accountId && a.ownership) a.ownership = { ...a.ownership, status: "revoked", revoked_reason: reason };
+      }
+    }
+    acct.ownership = { ...own, status: "revoked", revoked_reason: reason };
+    await this.chain.append("supplier.ownership_revoked", this.me_?.name ?? "demo", accountId, { attestation_id: own.attestation_id, reason });
+    return { revoked: true };
+  }
   async audit(): Promise<AuditView> {
     await this.ready;
     return this.chain.verify();
+  }
+  async controlEvidence(): Promise<ControlEvidenceReport> {
+    return clone(F.control_evidence);
   }
   tamperChain(): void {
     this.chain.tamper();

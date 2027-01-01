@@ -134,6 +134,7 @@ beneficiary_payable if {
 	p.beneficiary.supplier_id == p.record.supplier_id
 	p.beneficiary.account_id == p.record.beneficiary_account_id
 	not _cooling_off(p.beneficiary)
+	beneficiary_ownership_ok
 }
 
 _cooling_off(b) if {

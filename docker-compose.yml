@@ -32,7 +32,10 @@ services:
       DATABASE_URL: postgresql+psycopg://paylineage:paylineage_dev@postgres:5432/paylineage
       VAULT_PEPPER: ${VAULT_PEPPER:-change-me-vault}
       AGENT_KEY_PATH: /run/secrets/agent_key
-    secrets: [agent_key]
+      # SIMULATED independent ownership source signs the seeded attestations (ADR-017).
+      OWNERSHIP_ATTESTOR_KEY_PATH: /run/secrets/ownership_attestor_key
+      OWNERSHIP_ATTESTOR_PUBLIC_KEY_PATH: /run/secrets/ownership_attestor_pub
+    secrets: [agent_key, ownership_attestor_key, ownership_attestor_pub]
     group_add: ["${KEYS_GID:-1000}"]
     depends_on: { postgres: { condition: service_healthy } }
     networks: [data]
@@ -55,7 +58,9 @@ services:
       EXTRACTOR: ${EXTRACTOR:-deterministic}
       AUDIT_CHECKPOINT_KEY_PATH: /run/secrets/checkpoint_key
       AUDIT_CHECKPOINT_DIR: /app/var/checkpoints
-    secrets: [checkpoint_key]
+      OWNERSHIP_ATTESTOR_KEY_PATH: /run/secrets/ownership_attestor_key
+      OWNERSHIP_ATTESTOR_PUBLIC_KEY_PATH: /run/secrets/ownership_attestor_pub
+    secrets: [checkpoint_key, ownership_attestor_key, ownership_attestor_pub]
     # File secrets are bind mounts (mode 0640): join the key files' group to read them.
     group_add: ["${KEYS_GID:-1000}"]
     volumes: ["checkpoints:/app/var/checkpoints"]
@@ -126,3 +131,7 @@ secrets:
     file: ./var/keys/checkpoint_ed25519.pem
   agent_key:
     file: ./var/keys/agent_ed25519.pem
+  ownership_attestor_key:
+    file: ./var/keys/ownership_attestor_ed25519.pem
+  ownership_attestor_pub:
+    file: ./var/keys/ownership_attestor_ed25519.pub.pem

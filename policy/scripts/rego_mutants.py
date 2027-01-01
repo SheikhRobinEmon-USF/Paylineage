@@ -110,6 +110,50 @@ MUTANTS: list[tuple[str, str, str, str]] = [
         '\to.action == "steward_approve"\n\to.actor_id == o.verifier_id',
         "\tfalse",
     ),
+    ("ownership gate skipped", "provenance.rego", "\tbeneficiary_ownership_ok\n", ""),
+    (
+        "pre-gate flag misread",
+        "ownership.rego",
+        "\tp.beneficiary.ownership_required == false\n",
+        "\tp.beneficiary.ownership_required != true\n",
+    ),
+    ("ownership signature ignored", "ownership.rego", "\tw.signature_valid == true\n", ""),
+    ("ownership source ignored", "ownership.rego", "\tw.source in cfg.ownership_sources\n", ""),
+    ("ownership account binding ignored", "ownership.rego", "\tw.account_id == account_id\n", ""),
+    ("ownership supplier binding ignored", "ownership.rego", "\tw.supplier_id == supplier_id\n", ""),
+    (
+        "ownership entity binding ignored",
+        "ownership.rego",
+        "\tw.legal_entity_id == w.expected_legal_entity_id\n",
+        "",
+    ),
+    (
+        "ownership fingerprint ignored",
+        "ownership.rego",
+        "\tw.account_fingerprint == w.expected_account_fingerprint\n",
+        "",
+    ),
+    (
+        "ownership from the future",
+        "ownership.rego",
+        "\tw.verified_at_ms <= now + cfg.ownership_clock_skew_ms\n",
+        "",
+    ),
+    ("ownership expiry boundary", "ownership.rego", "now < w.expires_at_ms", "now <= w.expires_at_ms"),
+    (
+        "ownership max age ignored",
+        "ownership.rego",
+        "\tnow - w.verified_at_ms <= cfg.ownership_attestation_max_age_ms\n",
+        "",
+    ),
+    (
+        "ownership mismatch accepted",
+        "ownership.rego",
+        '\tw.result == "owner_match"\n',
+        '\tw.result != "no_record"\n',
+    ),
+    ("ownership revocation ignored", "ownership.rego", "\tw.revoked == false\n", "\ttrue\n"),
+    ("steward skips ownership", "onboarding.rego", "\townership_gate\n}", "}"),
 ]
 
 
