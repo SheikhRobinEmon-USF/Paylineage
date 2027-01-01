@@ -190,6 +190,36 @@ def test_I11_checkpoint_written_and_verified(
     assert c.get("/v1/audit/verify").json()["problems"] == []
 
 
+def test_I11_control_evidence_over_http(
+    world: World, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """ADR-018: read-only coverage report; nothing is a pass without a checkpoint key."""
+    shop = make_shop(world)
+    shop.ready_payment("cov")
+    monkeypatch.setenv("AUDIT_CHECKPOINT_KEY_PATH", str(tmp_path / "key.pem"))
+    monkeypatch.setenv("AUDIT_CHECKPOINT_DIR", str(tmp_path / "checkpoints"))
+    c = client_for(world, TEST_DB)
+    _login(c, "ap1")
+    assert c.get("/v1/audit/control-evidence").status_code == 403
+    _login(c, "ana1")
+    before = c.get("/v1/audit/control-evidence").json()
+    assert before["payments"][0]["controls"][4]["status"] == "missing"  # no checkpoint yet
+    assert c.post("/v1/audit/checkpoint").json()["written"] is True
+    rep = c.get("/v1/audit/control-evidence").json()
+    assert rep["schema"] == "paylineage.control_evidence.v1"
+    assert "not constitute a compliance certification" in rep["disclaimer"]
+    row = rep["payments"][0]
+    assert row["coverage"] == {"present": 2, "applicable": 2}
+    assert [x["status"] for x in row["controls"]] == [
+        "present",
+        "not_applicable",
+        "not_applicable",
+        "not_applicable",
+        "present",
+    ]
+    assert c.get("/v1/audit/verify").json()["problems"] == []
+
+
 def test_checkpoint_needs_admin_or_analyst(api: tuple[TestClient, Shop]) -> None:
     c, _ = api
     _login(c, "ap1")
@@ -271,7 +301,13 @@ def test_devkeys_creates_group_readable_keys_and_keeps_existing(tmp_path: Path) 
     from paylineage.devkeys import ensure_keys
 
     made = ensure_keys(tmp_path)
-    assert len(made) == 2
+    # checkpoint, agent, and the simulated ownership source's key pair (ADR-017)
+    assert sorted(p.name for p in made) == [
+        "agent_ed25519.pem",
+        "checkpoint_ed25519.pem",
+        "ownership_attestor_ed25519.pem",
+        "ownership_attestor_ed25519.pub.pem",
+    ]
     before = {p.name: p.read_bytes() for p in made}
     assert all(p.stat().st_mode & 0o777 == 0o640 for p in made)
     assert ensure_keys(tmp_path) == []

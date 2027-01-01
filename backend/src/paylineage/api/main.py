@@ -56,16 +56,20 @@ from paylineage.db.models import (
     Payment,
     Permit,
     Supplier,
+    SupplierBankAccount,
     User,
     WebAuthnChallenge,
 )
+from paylineage.domain.clock import to_ms
 from paylineage.domain.context import Actor, Ctx, DomainError
 from paylineage.domain.enums import OldAccountOutcome
+from paylineage.evidence import coverage as evidence_coverage
 from paylineage.explain import explain
 from paylineage.extraction.extractors import DeterministicExtractor, Extractor, OllamaExtractor
 from paylineage.ingestion.parse import IngestionError
 from paylineage.ingestion.pipeline import ingest_email
 from paylineage.onboarding import service as onb
+from paylineage.ownership import service as ownership
 from paylineage.payments import service as payments
 from paylineage.permits.service import issue_permit
 from paylineage.policy.engine import get_engine
@@ -912,6 +916,30 @@ def create_app(executor: ExecutorClient | None = None) -> FastAPI:
         req = _act(lambda: onb.reject(ctx, m.actor, rid, body.reason))
         return {"state": req.state}
 
+    # ---- independent ownership attestation (SIMULATED, ADR-017) ----
+    # No route accepts an attestation, a signature or an ownership record from a
+    # client. The server asks the independent source itself (I9).
+
+    @r.post("/accounts/{aid}/ownership-attestations")
+    def attest_ownership(
+        aid: str, m: Me = Depends(current_user), ctx: Ctx = Depends(get_ctx)
+    ) -> dict[str, Any]:
+        row = _act(lambda: ownership.request_attestation(ctx, m.actor, aid))
+        acct = ctx.session.get(SupplierBankAccount, aid)
+        assert acct is not None
+        return {
+            "attestation_id": row.id,
+            "result": row.result,
+            "ownership": ownership.display(ctx.session, acct, to_ms(ctx.now())),
+        }
+
+    @r.post("/accounts/{aid}/ownership-attestations/revoke")
+    def revoke_ownership(
+        aid: str, body: ReasonIn, m: Me = Depends(current_user), ctx: Ctx = Depends(get_ctx)
+    ) -> dict[str, Any]:
+        row = _act(lambda: ownership.revoke_attestation(ctx, m.actor, aid, body.reason))
+        return {"attestation_id": row.id, "revoked": row.revoked_at is not None}
+
     # ---- agents and mandates ----
 
     @r.get("/agents")
@@ -1011,6 +1039,19 @@ def create_app(executor: ExecutorClient | None = None) -> FastAPI:
             "checkpoints": checkpoints,
             "note": note,
         }
+
+    @r.get("/audit/control-evidence")
+    def audit_control_evidence(m: Me = Depends(current_user), ctx: Ctx = Depends(get_ctx)) -> dict[str, Any]:
+        """Control evidence coverage report (ADR-018). Read only: it never changes authorization."""
+        require_role(m, "analyst", "steward", "admin", "platform_engineer")
+        key = _checkpoint_key()
+        store = CheckpointStore(get_settings().audit_checkpoint_dir)
+        return evidence_coverage.report(
+            ctx.session,
+            checkpoints=store.all() if key is not None else [],
+            public_key=key.public_key() if key is not None else None,
+            now=ctx.now(),
+        )
 
     @r.get("/audit/verify")
     def audit_verify(_m: Me = Depends(current_user), ctx: Ctx = Depends(get_ctx)) -> dict[str, Any]:
