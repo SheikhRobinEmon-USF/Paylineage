@@ -34,7 +34,7 @@ export function SupplierMaster() {
     <div>
       <PageHeader title="Supplier Master" question="Is the supplier real? Verified records, bank accounts and who changed them." />
       {msg && <div className="mb-3"><Banner tone={msg.tone}>{msg.text}</Banner></div>}
-      <div className="mb-3"><Banner tone="hold">Verification is simulated, including the independent ownership source. PayLineage enforces who may verify, with what evidence, and that a signed ownership attestation matches the current record. It does not prove real bank account ownership.</Banner></div>
+      <div className="mb-3"><Banner tone="hold">Verification and the ownership source are simulated. PayLineage enforces who may verify, with what evidence, and that a signed attestation matches the current record. It does not prove real account ownership.</Banner></div>
       {!rows ? <div className="text-[13px] text-muted">Loading…</div> : rows.length === 0 ? <Empty title="No suppliers" /> : (
         <div className="grid gap-4 xl:grid-cols-2">
           {rows.map((s) => (

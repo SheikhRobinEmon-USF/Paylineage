@@ -58,7 +58,7 @@ The coverage report maps audit events to five controls per payment. It is a read
 
 Rules: applicability comes from the payment, execution and account rows, never from audit events. Missing, inconsistent or unreadable evidence is never a pass (I8). The report exports event IDs and timestamps only, no payloads. Tests: `backend/tests/unit/test_control_evidence.py` (`test_I11_removed_control_event_is_detected` and others) and eval track E.
 
-## Residual risks (state, do not hide)
+## Residual risks
 
 - A well-prepared fake supplier can pass simulated registry checks (scenario S13). With the ownership gate it is stopped only when the independent source names a different holder. If the forged entity itself holds the account, the source confirms it and the payment can execute (boundary case O12). An ownership check cannot detect that.
 - A compromised ownership source or a stolen attestor key defeats the gate. The key is a local test key in this project.

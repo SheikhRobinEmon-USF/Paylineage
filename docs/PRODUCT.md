@@ -10,7 +10,7 @@ Business email compromise caused about $3.05 billion in reported US losses in 20
 
 The gap: existing tools either verify suppliers, or gate agent tool calls, or bind approvals. PayLineage connects the whole lifecycle so untrusted invoice content can never become payment authority.
 
-## What already exists (do not claim these as novel)
+## Related work
 
 | Project | What it covers |
 | --- | --- |
@@ -48,7 +48,7 @@ Harmful simulated executions by mode, protected scenario exposure by currency, f
 
 Evidence Investigation compares the flagged invoice with its linked prior record. An analyst and steward independently review the payment disposition and any trusted correction. Two matching decisions allow a documented replacement to enter the ordinary passkey and permit workflow.
 
-## Honesty rules for all copy
+## Copy rules
 
 - Supplier verification and the independent ownership source are simulated. PayLineage enforces verification decisions; it does not prove real bank-account ownership.
 - Browser demo artifacts are "valid" (math checks out), never "trusted".
