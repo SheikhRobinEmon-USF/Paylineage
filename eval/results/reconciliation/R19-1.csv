@@ -1,0 +1,3 @@
+line_id,value_date,bank_reference,end_to_end_reference,amount_minor,currency,beneficiary_fingerprint
+SIM-B2B8DE597ED8-1,2026-11-10,SIM-B2B8DE597ED8,PL-01a2cfc993e276e2a985253bce5c9cc8,450000,USD,acct_1d75cd6521298d8ecb6e3db07da3c55b
+SIM-XTRA00011110-1,2026-11-10,SIM-XTRA00011110,PL-00000000,450000,USD,acct_5f84a5365c49ddcb639c5b550243eb24

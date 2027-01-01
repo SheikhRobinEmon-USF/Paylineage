@@ -107,6 +107,51 @@ Checkpoints: every N events or M minutes, sign (Ed25519) `{seq, hash, created_at
 
 `status` is one of `present`, `missing`, `invalid`, `not_applicable`. `coverage_pct` is present divided by applicable. No payloads, account tokens or amounts are exported.
 
+## Bank statements and reconciliation (ADR-019)
+
+`bank_statements`: statement_id (from the signed manifest), account_ref, period_from, period_to, line_count, csv_sha256, key_id, manifest (JSON), signature, csv_text, imported_by, imported_at. The CSV is stored byte for byte so every report can verify it again.
+
+`bank_statement_lines`: line_id (PK, unique across statements), statement_id, value_date, bank_reference, end_to_end_reference, amount_minor, currency, beneficiary_fingerprint. A line that arrives again in a later statement must carry the same values.
+
+`reconciliation_records`: id, record_key (unique: `outcome:payment:lines`), outcome, payment_id, line_ids, statement_id, differences, settled_minor, authorized_minor, currency, raised_at, resolved_at, resolved_by, disposition, note. The unique key makes reimports add no evidence.
+
+Statement CSV columns: `line_id, value_date, bank_reference, end_to_end_reference, amount_minor, currency, beneficiary_fingerprint`. Amounts are positive integer minor units. The manifest (schema `paylineage.bank_statement.v1`, source `simulated_bank_statement`) carries statement_id, account_ref, period_from, period_to, line_count, csv_sha256, key_id and issued_at, and is signed over its RFC 8785 form.
+
+`outcome`: `matched`, `mismatch`, `duplicate`, `missing`, `pending`, `unrecognized`. `disposition`: `bank_error_confirmed`, `funds_recovered`, `duplicate_recalled`, `written_off`.
+
+`GET /v1/reconciliation` returns schema `paylineage.reconciliation.v1`:
+
+```
+{ schema, generated_at_ms, disclaimer, settlement_days,
+  statements: [{ statement_id, period_from, period_to, line_count, key_id, verified, imported_at }],
+  integrity: [string],
+  totals: { executed, matched, mismatch, duplicate, missing, pending, unrecognized_lines,
+            coverage_pct, unmatched_settlement_minor: { CUR: int },
+            open_exceptions, resolved_exceptions, median_resolution_minutes },
+  payments: [{ payment_id, invoice_number, outcome, authorized_minor, settled_minor, currency,
+               executed_on, bank_reference, line_ids[], differences[] }],
+  lines: [{ line_id, outcome, payment_id, value_date, amount_minor, currency, bank_reference, differences[], note }],
+  exceptions: [{ record_id, outcome, payment_id, line_ids[], differences[], amount_minor, currency,
+                 statement_id, raised_at, resolved_at, disposition, current }] }
+```
+
+`coverage_pct` is matched divided by executed. Unmatched settlement value sums, by currency, the bank amounts of mismatched, duplicate (beyond the first line) and unrecognized lines.
+
+Reconciliation adds no policy reason codes; it is never a policy input. Import and resolution errors use domain codes:
+
+| Code | HTTP | Meaning |
+| --- | --- | --- |
+| `STATEMENT_SIGNATURE_INVALID` | 422 | Signature does not verify, or the key is not the configured bank key |
+| `STATEMENT_DIGEST_MISMATCH` | 422 | The CSV bytes do not match `csv_sha256` in the manifest |
+| `STATEMENT_MALFORMED` | 422 | Bad header, field, date, amount, line count, period or repeated line ID |
+| `STATEMENT_TOO_LARGE` | 422 | Over 2 MB, over 10,000 lines or a period over 92 days |
+| `STATEMENT_CONFLICT` | 409 | Statement ID already imported with other content |
+| `STATEMENT_LINE_CONFLICT` | 422 | A line ID already imported with other values |
+| `DISPOSITION_UNKNOWN` | 422 | Disposition not in the list |
+| `NOT_AN_EXCEPTION` | 409 | The record is a match |
+| `ALREADY_RESOLVED` | 409 | The exception was already resolved |
+| `SOD_VIOLATION` | 403 | The analyst approved the payment |
+
 ## Reason codes (initial set)
 
 | Code | Meaning |

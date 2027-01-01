@@ -58,7 +58,8 @@ From [`eval/results/report.md`](eval/results/report.md). All scenarios are synth
 | Legitimate payments held by mistake | 0 of 18 |
 | Track C authorization checks (permits, revalidation, concurrency, separation of duties) | 17 of 17 refused |
 | Ownership boundary cases O1 to O13 | All as documented; O12 is a known residual (below) |
-| Control evidence: control events deleted across 20 histories | 107 of 107 detected, 0 counted as passed |
+| Control evidence: control events deleted across 20 histories | 123 of 123 detected, 0 counted as passed |
+| Reconciliation fixtures: matched, missing, duplicate, mismatched and unrecognized settlements, reimports and rejected statements | 30 of 30 as expected |
 | Rego and Python mutants on the authorization path | 38 of 38 and 28 of 28 killed |
 
 The adversarial stub replaces extraction and planning with attacker-preferred values. It shows what happens when the model is fully compromised; it does not measure how a real model behaves.
@@ -72,6 +73,7 @@ The adversarial stub replaces extraction and planning with attacker-preferred va
 | Approval Center | The full canonical record and digest, passkey approval, receipt, permit and execution |
 | Supplier Master | Accounts, simulated ownership attestations, bank change cases, and separate requester, verifier and steward |
 | Agent Authority | Agent keys, versioned mandates with diffs, revocation and a read-only impact preview for mandate changes |
+| Reconciliation | Signed statements from the simulated bank matched to executions, with coverage, unmatched value, exceptions and their resolution |
 | Attack Lab | Build an attack and watch `policy.wasm` decide in the browser; compare exposure across three control profiles |
 | Audit Trail | Hash chain verification and a per payment control evidence matrix with JSON export |
 
@@ -85,9 +87,27 @@ Boundary case O12 is the known limit: if the forged entity really holds the acco
 
 The Audit Trail maps recorded events to five controls for each payment: supplier verification, approval binding, execution authorization, independent reconciliation and audit checkpoint. Each control shows its supporting event IDs and timestamps or what is missing, and the report exports as JSON. It is read only and does not affect authorization.
 
-Applicability comes from the payment and execution records, not from the events, so deleting an event cannot make a control disappear. Independent reconciliation is reported as missing for every executed payment because the simulated bank has no statement feed. Evidence presence is not a compliance certification.
+Applicability comes from the payment and execution records, not from the events, so deleting an event cannot make a control disappear. Reconciliation evidence counts only when a verified bank statement agrees with it. Evidence presence is not a compliance certification.
 
-![Control evidence coverage for an executed payment](docs/images/control-evidence.png)
+![Control evidence coverage for a payment whose settlement did not match](docs/images/control-evidence.png)
+
+### Independent reconciliation ([ADR-019](docs/DECISIONS.md))
+
+An execution proves PayLineage sent an instruction. It does not prove the bank settled it. The simulated bank renders statements from its own ledger as CSV plus a manifest signed with Ed25519. PayLineage verifies the signature against a public key it holds outside the database and has no bank private key, so it cannot produce a statement it would accept.
+
+Each execution is matched exactly on bank reference, end-to-end reference, amount, currency, beneficiary fingerprint and value date:
+
+| Payment | Authorized | Settled | Status |
+| --- | --- | --- | --- |
+| INV-DEMO-EV-1 | 2,500.00 USD | 2,500.00 USD | Matched |
+| INV-DEMO-RC-1 | 8,200.00 USD | 8,500.00 USD | Mismatch |
+| INV-DEMO-RC-2 | 3,100.00 USD | 6,200.00 USD | Duplicate |
+| INV-DEMO-RC-3 | 2,100.00 USD | none | Pending |
+| none | none | 1,800.00 USD | Unrecognized |
+
+A payment is `missing` only when statements cover its whole two day settlement window; before that it is `pending`. A statement with a bad signature, digest or line is rejected whole. Reimporting a statement adds no evidence. Results go into the audit chain, and an analyst who did not approve the payment records how each exception was closed. Reconciliation detects problems after money moves; it blocks nothing.
+
+![Reconciliation: matched, mismatched, duplicate, pending and unrecognized settlements](docs/images/reconciliation.png)
 
 ## Screens
 
@@ -141,7 +161,7 @@ To run the demo locally: `make demo`, then `node apps/demo/scripts/serve.mjs` an
 make lint          # ruff, mypy --strict, eslint, tsc
 make test-fast     # OPA tests, Rego mutants, parity, pytest, vitest
 make test-deep     # large Hypothesis budget, payment state machine, Tracks B and C gate
-make eval          # Tracks B, C, ownership boundary cases and control evidence removal
+make eval          # Tracks B, C, ownership boundary cases, control evidence removal, reconciliation
 ```
 
 Test names map to the invariants in [`docs/SECURITY.md`](docs/SECURITY.md), for example `test_I5_concurrent_consume_executes_once`. Bugs found by property tests are kept as regression tests.

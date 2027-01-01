@@ -10,7 +10,8 @@ Snapshot of what is built against `docs/ROADMAP.md`. Evidence is in tests and `e
 | M3 Approval and UI | Done | WebAuthn approvals proven in a real browser with a virtual authenticator; seven workspaces; Playwright and axe green on the demo |
 | M4 Demo and evaluation | Done except the items below | Static demo with in-browser replay parity, GitHub Pages workflow, evaluation report, README |
 | Independent ownership gate (ADR-017) | Done | Signed, simulated ownership attestations checked at steward approval, proposal, permit and execution; S13 0 of 6 executed in both modes; boundary cases O1 to O13 as documented with intact audit chains; `backend/tests/unit/test_ownership_attestation.py`, `policy/tests/ownership_test.rego` |
-| Control evidence coverage (ADR-018) | Done; reconciliation evidence not yet available | Read only matrix of five controls per payment with event IDs, timestamps and missing evidence; JSON export; `GET /v1/audit/control-evidence`; eval track E detects 107 of 107 removed control events across 20 histories with 0 false passes; `backend/tests/unit/test_control_evidence.py` |
+| Control evidence coverage (ADR-018) | Done | Read only matrix of five controls per payment with event IDs, timestamps and missing evidence; JSON export; `GET /v1/audit/control-evidence`; eval track E detects 123 of 123 removed control events across 20 histories with 0 false passes; `backend/tests/unit/test_control_evidence.py` |
+| Independent reconciliation (ADR-019) | Done | Signed CSV statements from the simulated bank's ledger, verified against a key outside the database; exact matching on reference, amount, currency, beneficiary and value date; matched, mismatch, duplicate, missing, pending and unrecognized outcomes in the audit chain; idempotent reimport; analyst resolution with separation of duties; CTL-4 recomputed from verified statements; eval track R 30 of 30; `backend/tests/unit/test_reconciliation.py`, `backend/tests/concurrency/test_reconciliation_import.py` |
 
 ## Numbers (frozen holdout)
 
@@ -30,7 +31,8 @@ Snapshot of what is built against `docs/ROADMAP.md`. Evidence is in tests and `e
 | Recorded model attack traces (Attack Lab mode A) | P1; needs local model runs | Record Qwen3.5 4B runs with model id, digest and date |
 | Analyst minutes per case | Needs a user study | Time a small set of tasks with and without the investigation workspace |
 | Verification turnaround | Only the service time of the local simulated source is measured (p95 11.9 ms over 246 requests). Calendar time to payable is not, because the clock is frozen | Measure against a simulated source with realistic latency |
-| Independent reconciliation (CTL-4) | No reconciler or bank statement feed exists, so the control is missing for every executed payment | Propose an ADR for a simulated statement feed; it adds a trust boundary |
+| Reconciliation against a real bank format | Statements use a project CSV format from a simulated bank. No camt.053 or BAI2 parser | Map camt.053 entries to the same line model behind the same signature check |
+| Exception resolution time in practice | Only the seeded demo resolution (3 hours) is measured | Time analysts resolving real exception queues |
 | Audit preparation time | Only machine assembly time of the report is measured | Time a small set of auditor tasks with and without the matrix |
 | ADR-010 to ADR-016 | Proposed, awaiting review. ADR-016 replaces mutmut with hand planted Python mutants | Review `docs/DECISIONS.md` |
 
