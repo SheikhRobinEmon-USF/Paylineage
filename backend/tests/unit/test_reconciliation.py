@@ -404,4 +404,3 @@ def test_resolution_is_recorded_once_and_never_becomes_a_match(world: World, sho
     assert rep["payments"][0]["outcome"] == "mismatch"
     assert rep["totals"]["resolved_exceptions"] == 1
     assert rep["totals"]["median_resolution_minutes"] == 90.0
-

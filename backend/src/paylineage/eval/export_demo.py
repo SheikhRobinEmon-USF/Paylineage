@@ -32,6 +32,7 @@ from paylineage.evidence import coverage
 from paylineage.payments.service import review_duplicate
 from paylineage.policy.engine import build_engine, read_expected_sha
 from paylineage.policy.input_builder import build_payment_input
+from paylineage.reconciliation import service as reconciliation
 from paylineage.settings import REPO_ROOT, get_settings
 
 OUT = REPO_ROOT / "apps" / "demo" / "src" / "fixtures" / "demo.json"
@@ -110,6 +111,7 @@ def main() -> None:
             out["control_evidence"] = coverage.report(
                 s, checkpoints=store.all(), public_key=export_key.public_key(), now=datetime.now(UTC)
             )
+        out["reconciliation"] = reconciliation.report(s, now=datetime.now(UTC))
         out["personas"] = [
             {"handle": u.email.split("@")[0], "name": u.display_name, "roles": u.roles, "id": u.id}
             for u in s.execute(select(User).order_by(User.email)).scalars()

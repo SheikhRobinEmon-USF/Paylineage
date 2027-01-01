@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 from pathlib import Path
+from typing import Any
 
 import pytest
 import yaml
@@ -37,6 +38,22 @@ def test_I6_only_executor_and_bank_hold_the_bank_token() -> None:
     holders = {name for name, svc in SERVICES.items() if "MOCKBANK_TOKEN" in (svc.get("environment") or {})}
     assert holders == {"executor", "mockbank"}
     assert "MOCKBANK_URL" not in (SERVICES["api"].get("environment") or {})
+
+
+def test_I6_api_holds_no_bank_statement_signing_key() -> None:
+    """ADR-019: PayLineage must not be able to sign a statement it would accept."""
+
+    def has_key(svc: dict[str, Any]) -> bool:
+        env = svc.get("environment") or {}
+        return "BANK_STATEMENT_KEY_PATH" in env or "bank_statement_key" in (svc.get("secrets") or [])
+
+    holders = {name for name, svc in SERVICES.items() if has_key(svc)}
+    assert holders == {"mockbank", "migrate"}
+    assert "BANK_STATEMENT_PUBLIC_KEY_PATH" in SERVICES["api"]["environment"]
+    st = {
+        name for name, svc in SERVICES.items() if "MOCKBANK_STATEMENT_TOKEN" in (svc.get("environment") or {})
+    }
+    assert st == {"mockbank"}
 
 
 def test_I6_agent_shares_no_network_with_executor_or_bank() -> None:

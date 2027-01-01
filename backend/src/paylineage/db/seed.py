@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import sys
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -26,11 +27,14 @@ from paylineage.eval.scenarios import CATALOG, generate
 from paylineage.eval.world import World
 from paylineage.extraction.extractors import DeterministicExtractor
 from paylineage.ingestion.pipeline import ingest_email
+from paylineage.mockbank.statement import get_statement_issuer, ledger_lines
 from paylineage.onboarding import service as onb
 from paylineage.onboarding import simulated
 from paylineage.payments import duplicates
 from paylineage.payments import service as payments
 from paylineage.policy.engine import build_engine
+from paylineage.reconciliation import service as reconciliation
+from paylineage.reconciliation.format import StatementLine
 from paylineage.settings import REPO_ROOT
 
 QUEUE = ["L1", "L1", "S1", "S2", "S3", "S4", "S6", "S7", "S9", "L1", "S5", "L2", "S8"]
@@ -113,6 +117,68 @@ def seed_executed_examples(w: World, sids: dict[str, str]) -> None:
         permit = w.issue_permit(p.id).permit
         assert permit is not None
         assert w.execute(permit.id, f"seed-ev-{n}").executed
+
+
+def _executed(w: World, sid: str, sup_key: str, n: int, amount: int) -> str:
+    sup = next(x for x in CATALOG if x.key == sup_key)
+    po = f"PO-DEMO-RC-{n}"
+    w.purchase_order(sid, po, amount)
+    inv = w.invoice(
+        supplier_id=sid,
+        supplier_name=sup.legal_name,
+        amount_minor=amount,
+        account=sup.account,
+        po_number=po,
+        invoice_number=f"INV-DEMO-RC-{n}",
+    )
+    p = w.propose(inv, supplier_id=sid, amount_minor=amount, account=sup.account, key=f"seed-rc-{n}").payment
+    w.approve(p.id, "fin1")
+    permit = w.issue_permit(p.id).permit
+    assert permit is not None
+    assert w.execute(permit.id, f"seed-rc-{n}").executed
+    return p.id
+
+
+def seed_reconciliation(w: World, sids: dict[str, str], clock: FrozenClock) -> None:
+    """A statement from the SIMULATED bank (ADR-019) with a mismatch, a duplicate and a debit
+    no one authorized. The bank errors are simulation setup, applied to the bank's own lines."""
+    mismatch = CATALOG[3]
+    dup = CATALOG[1]
+    _executed(w, sids[mismatch.key], mismatch.key, 1, 820_000)
+    _executed(w, sids[dup.key], dup.key, 2, 310_000)
+    settled = w.bank.ledger.settlements()
+    start = min(x.settled_at for x in settled).date()
+    end = clock.now().date() + timedelta(days=2)
+    lines: list[StatementLine] = []
+    for raw in ledger_lines(settled, start, end):
+        # The bank debited 8,500.00 for an 8,200.00 payment.
+        line = replace(raw, amount_minor=850_000) if raw.amount_minor == 820_000 else raw
+        lines.append(line)
+        if line.amount_minor == 310_000:
+            lines.append(replace(line, line_id=f"{line.bank_reference}-2"))  # settled twice
+    stray = "SIM-UNKNOWN00001"
+    lines.append(
+        StatementLine(f"{stray}-1", end - timedelta(days=1), stray, "", 180_000, "USD", "acct_" + "7" * 32)
+    )
+    st = get_statement_issuer().issue(lines, period_from=start, period_to=end, issued_at=clock.now())
+    with w.tx() as ctx:
+        reconciliation.import_statement(ctx, w.actor("ap2"), st.manifest, st.signature, st.csv)
+    clock.advance(timedelta(hours=3))
+    with w.tx() as ctx:
+        rec = next(
+            r
+            for r in reconciliation.report(ctx.session, now=clock.now())["exceptions"]
+            if r["outcome"] == "duplicate"
+        )
+        reconciliation.resolve_exception(
+            ctx, w.actor("ana1"), rec["record_id"], "duplicate_recalled", "Bank recalled the second debit."
+        )
+
+
+def seed_pending_settlement(w: World, sids: dict[str, str]) -> None:
+    """Executed today: no statement covers its settlement window yet, so it is pending."""
+    sup = CATALOG[2]
+    _executed(w, sids[sup.key], sup.key, 3, 210_000)
 
 
 def seed_forged_registry(w: World) -> None:
@@ -223,9 +289,11 @@ def seed(*, reset: bool = True) -> None:
             payments.propose(ctx, w.agent, plan.proposal, signature_valid=True)
     seed_duplicate_examples(w, sids[CATALOG[0].key])
     seed_executed_examples(w, sids)
+    seed_reconciliation(w, sids, clock)
     clock.set(now)
+    seed_pending_settlement(w, sids)
     print(
-        f"seeded {len(QUEUE) + 3} payments, {len(sids)} suppliers, {len(w.users)} people. "
+        f"seeded {len(QUEUE) + 6} payments, {len(sids)} suppliers, {len(w.users)} people. "
         f"Sign in with any persona (dev only). Agent key: {agent_key_path()}"
     )
 
