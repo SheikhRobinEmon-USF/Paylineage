@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from typing import Any
 
 from sqlalchemy import select
@@ -25,7 +26,9 @@ from paylineage.db.models import (
     SupplierBankAccount,
     User,
 )
+from paylineage.domain.clock import to_ms
 from paylineage.domain.reason_codes import meanings
+from paylineage.ownership import service as ownership
 from paylineage.payments.duplicates import evidence as duplicate_evidence
 from paylineage.payments.record import canonical_record, compute_digest
 
@@ -41,7 +44,8 @@ def user_name(s: Session, uid: str | None) -> str | None:
     return u.display_name if u else uid
 
 
-def account_view(a: SupplierBankAccount, s: Session) -> dict[str, Any]:
+def account_view(a: SupplierBankAccount, s: Session, now_ms: int | None = None) -> dict[str, Any]:
+    when = now_ms if now_ms is not None else to_ms(datetime.now(UTC))
     return {
         "id": a.id,
         "masked": f"•••• {a.last4}",
@@ -54,6 +58,8 @@ def account_view(a: SupplierBankAccount, s: Session) -> dict[str, Any]:
         "cooling_off_until": _iso(a.cooling_off_until),
         "reported_compromised_at": _iso(a.reported_compromised_at),
         "token_prefix": a.account_token[:12],
+        # Display only, labeled simulated; the payment decision comes from policy (ADR-017).
+        "ownership": ownership.display(s, a, when),
     }
 
 

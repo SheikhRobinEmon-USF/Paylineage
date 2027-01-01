@@ -51,7 +51,7 @@ def signed(
 
 
 def amount_minor(text: str) -> int:
-    """Major units text to integer minor units. Never a float (CLAUDE.md money rule)."""
+    """Major units text to integer minor units, parsed as a decimal so no float rounding occurs."""
     try:
         value = Decimal(text.replace(",", "").strip() or "0")
     except InvalidOperation as exc:

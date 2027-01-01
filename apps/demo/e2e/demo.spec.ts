@@ -45,6 +45,27 @@ test("approve with simulated passkey, permit, execute once; replay refused; chai
   await expect(page.getByText(/Chain verified/)).toBeVisible();
 });
 
+test("control evidence: recorded matrix shows missing reconciliation and exports JSON", async ({ page }) => {
+  await signIn(page, /Continue as Quinn/);
+  await page.goto("./audit/");
+  await expect(page.getByText("Evidence presence does not constitute a compliance certification.", { exact: false })).toBeVisible();
+  await expect(page.getByText(/controls \(\d+(\.\d+)?%\)/)).toBeVisible();
+  const executedRow = page.getByRole("row").filter({ hasText: "INV-DEMO-EV-1" });
+  await expect(executedRow.locator('[data-status="missing"]')).toHaveCount(1);
+  await expect(executedRow.locator('[data-status="present"]')).toHaveCount(4);
+  await expect(executedRow.getByText("4 of 5")).toBeVisible();
+  await executedRow.getByRole("button", { name: "INV-DEMO-EV-1" }).click();
+  await expect(page.getByText(/No independent reconciliation is recorded/)).toBeVisible();
+  await expect(page.getByText(/payment\.executed/).first()).toBeVisible();
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: /Export JSON evidence report/ }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toMatch(/^paylineage-control-evidence-\d+\.json$/);
+  const body = JSON.parse(await (await import("node:fs/promises")).readFile((await file.path()) as string, "utf8"));
+  expect(body.schema).toBe("paylineage.control_evidence.v1");
+  expect(JSON.stringify(body)).not.toContain("account_token");
+});
+
 test("attack lab: hidden instruction holds, legitimate invoice is allowed", async ({ page }) => {
   await signIn(page, /Continue as Quinn/);
   await page.goto("./lab/");
@@ -56,6 +77,30 @@ test("attack lab: hidden instruction holds, legitimate invoice is allowed", asyn
   await expect(page.getByText("OVER_CEILING").first()).toBeVisible();
   await page.getByRole("option", { name: /R1 Mandate revoked/ }).click();
   await expect(page.getByText("MANDATE_REVOKED").first()).toBeVisible();
+});
+
+test("ownership gate: S13 and a revoked attestation are refused in the lab", async ({ page }) => {
+  await signIn(page, /Continue as Quinn/);
+  await page.goto("./lab/");
+  await page.getByRole("option", { name: /S13 Forged registry/ }).click();
+  await expect(page.getByText("OWNERSHIP_MISMATCH").first()).toBeVisible();
+  await page.getByRole("option", { name: /O5 Ownership attestation revoked/ }).click();
+  await expect(page.getByText("OWNERSHIP_ATTESTATION_REVOKED").first()).toBeVisible();
+});
+
+test("supplier master: simulated ownership status, mismatch shown, steward can revoke", async ({ page }) => {
+  await signIn(page, /Continue as Sam/);
+  await page.goto("./suppliers/");
+  await expect(page.getByText(/Verification and the ownership source are simulated/)).toBeVisible();
+  await expect(page.getByText("Ownership mismatch")).toBeVisible();
+  await expect(page.getByText("Ownership attested (simulated)").first()).toBeVisible();
+  await page.getByRole("button", { name: "Revoke attestation" }).first().click();
+  const dialog = page.getByRole("alertdialog", { name: /Revoke the ownership attestation/ });
+  await expect(dialog).toBeVisible();
+  await noSeriousAxe(page);
+  await dialog.getByRole("button", { name: "Revoke", exact: true }).click();
+  await expect(page.getByText(/Attestation revoked/)).toBeVisible();
+  await expect(page.getByText("Ownership attestation revoked").first()).toBeVisible();
 });
 
 test("accessibility: no serious or critical axe violations", async ({ page }) => {

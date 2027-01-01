@@ -46,6 +46,7 @@ def test_L3_new_supplier_onboarded_by_three_people(world: World) -> None:
         "supplier.record_opened",
         "supplier.verifier_assigned",
         "supplier.verification_recorded",
+        "supplier.ownership_attested",
         "supplier.verified",
     ]
 

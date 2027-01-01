@@ -1,4 +1,4 @@
-"""SIMULATED bank rails. No real money, accounts or networks (CLAUDE.md rule 9).
+"""Simulated bank rails. No real money, accounts or networks.
 
 Separate process on an internal network only the executor joins (I6). Requires
 the executor's bearer token. Transfers are idempotent on the permit id.
