@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",
-    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
     "@paylineage/canonical": "workspace:*",
     "@paylineage/policy-runtime": "workspace:*",
     "@tanstack/react-table": "^9.3.1",
