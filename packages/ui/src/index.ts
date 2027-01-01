@@ -8,5 +8,6 @@ export { ApprovalCenter } from "./approvals";
 export { AgentAuthority, SupplierMaster } from "./directory";
 export { AttackLab } from "./lab";
 export { AuditTrail } from "./audit";
+export { Reconciliation } from "./reconciliation";
 export { PasskeyEnroll, SignIn } from "./signin";
 export * as labModel from "./lab-model";

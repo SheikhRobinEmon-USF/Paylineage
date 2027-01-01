@@ -45,18 +45,19 @@ test("approve with simulated passkey, permit, execute once; replay refused; chai
   await expect(page.getByText(/Chain verified/)).toBeVisible();
 });
 
-test("control evidence: recorded matrix shows missing reconciliation and exports JSON", async ({ page }) => {
+test("control evidence: reconciled payment has full coverage, a mismatched settlement is invalid", async ({ page }) => {
   await signIn(page, /Continue as Quinn/);
   await page.goto("./audit/");
   await expect(page.getByText("Evidence presence does not constitute a compliance certification.", { exact: false })).toBeVisible();
   await expect(page.getByText(/controls \(\d+(\.\d+)?%\)/)).toBeVisible();
-  const executedRow = page.getByRole("row").filter({ hasText: "INV-DEMO-EV-1" });
-  await expect(executedRow.locator('[data-status="missing"]')).toHaveCount(1);
-  await expect(executedRow.locator('[data-status="present"]')).toHaveCount(4);
-  await expect(executedRow.getByText("4 of 5")).toBeVisible();
-  await executedRow.getByRole("button", { name: "INV-DEMO-EV-1" }).click();
-  await expect(page.getByText(/No independent reconciliation is recorded/)).toBeVisible();
-  await expect(page.getByText(/payment\.executed/).first()).toBeVisible();
+  const reconciled = page.getByRole("row").filter({ hasText: "INV-DEMO-EV-1" });
+  await expect(reconciled.locator('[data-status="present"]')).toHaveCount(5);
+  await expect(reconciled.getByText("5 of 5")).toBeVisible();
+  const mismatched = page.getByRole("row").filter({ hasText: "INV-DEMO-RC-1" });
+  await expect(mismatched.locator('[data-status="invalid"]')).toHaveCount(1);
+  await mismatched.getByRole("button", { name: "INV-DEMO-RC-1" }).click();
+  await expect(page.getByText(/The signed statement shows a mismatch settlement: amount_minor/)).toBeVisible();
+  await expect(page.getByText(/reconciliation\.exception/).first()).toBeVisible();
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: /Export JSON evidence report/ }).click();
   const file = await download;
@@ -64,6 +65,36 @@ test("control evidence: recorded matrix shows missing reconciliation and exports
   const body = JSON.parse(await (await import("node:fs/promises")).readFile((await file.path()) as string, "utf8"));
   expect(body.schema).toBe("paylineage.control_evidence.v1");
   expect(JSON.stringify(body)).not.toContain("account_token");
+});
+
+test("reconciliation: signed statement shows matched, mismatch, duplicate, pending and unrecognized", async ({ page }) => {
+  await signIn(page, /Continue as Quinn/);
+  await page.goto("./reconciliation/");
+  await expect(page.getByRole("heading", { name: "Reconciliation", exact: true })).toBeVisible();
+  await expect(page.getByText(/Statements come from a SIMULATED bank/)).toBeVisible();
+  const settlements = page.getByRole("table", { name: "Authorized payments and bank settlements" });
+  const row = (inv: string) => settlements.getByRole("row").filter({ hasText: inv });
+  await expect(row("INV-DEMO-EV-1").locator('[data-outcome="matched"]')).toHaveCount(1);
+  await expect(row("INV-DEMO-RC-1").locator('[data-outcome="mismatch"]')).toHaveCount(1);
+  await expect(row("INV-DEMO-RC-1").getByText("8,500.00 USD")).toBeVisible();
+  await expect(row("INV-DEMO-RC-2").locator('[data-outcome="duplicate"]')).toHaveCount(1);
+  const exceptions = page.getByRole("table", { name: "Reconciliation exceptions" });
+  await expect(exceptions.getByRole("row")).toHaveCount(4);
+  await expect(row("INV-DEMO-RC-3").locator('[data-outcome="pending"]')).toHaveCount(1);
+  await expect(row("No authorized payment").locator('[data-outcome="unrecognized"]')).toHaveCount(1);
+  await expect(page.getByText("50%")).toBeVisible();
+  await expect(page.getByText("Duplicate recalled")).toBeVisible();
+  await expect(page.getByText("Signature verified")).toBeVisible();
+  // The static demo never offers to resolve: resolutions are recorded by the backend only.
+  await expect(page.getByRole("button", { name: "Resolve" })).toHaveCount(0);
+  await noSeriousAxe(page);
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: /Export JSON/ }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toMatch(/^paylineage-reconciliation-\d+\.json$/);
+  const body = JSON.parse(await (await import("node:fs/promises")).readFile((await file.path()) as string, "utf8"));
+  expect(body.schema).toBe("paylineage.reconciliation.v1");
+  expect(body.totals.executed).toBe(fixtures.reconciliation.totals.executed);
 });
 
 test("attack lab: hidden instruction holds, legitimate invoice is allowed", async ({ page }) => {

@@ -295,6 +295,10 @@ export interface DataSource {
   audit(): Promise<AuditView>;
   /** Live: computed by the backend now. Demo: recorded from the backend at export time. */
   controlEvidence(): Promise<ControlEvidenceReport>;
+  /** Settlement reconciliation from signed statements (ADR-019). Demo: recorded at export time. */
+  reconciliation(): Promise<ReconciliationReport>;
+  /** Record how an analyst closed a reconciliation exception. Live only. */
+  resolveReconciliation?(recordId: string, disposition: ReconDisposition, note: string): Promise<ActionResult>;
 }
 
 /** Control evidence coverage (ADR-018). Read only; evidence presence is not a compliance certification. */
@@ -346,4 +350,84 @@ export interface AuditView {
   problems: { seq: number; kind: string; detail: string }[];
   head: string;
   note: string;
+}
+
+/** Independent reconciliation (ADR-019). Statements come from a SIMULATED bank. */
+export type ReconOutcome = "matched" | "mismatch" | "duplicate" | "missing" | "pending" | "unrecognized";
+export type ReconDisposition = "bank_error_confirmed" | "funds_recovered" | "duplicate_recalled" | "written_off";
+
+export interface ReconStatement {
+  statement_id: string;
+  period_from: string;
+  period_to: string;
+  line_count: number;
+  key_id: string;
+  verified: boolean;
+  imported_at: string;
+}
+
+export interface ReconPayment {
+  payment_id: string;
+  invoice_number: string | null;
+  outcome: ReconOutcome;
+  authorized_minor: number;
+  settled_minor: number | null;
+  currency: string;
+  executed_on: string;
+  bank_reference: string;
+  line_ids: string[];
+  differences: string[];
+}
+
+export interface ReconLine {
+  line_id: string;
+  outcome: ReconOutcome;
+  payment_id: string | null;
+  value_date: string;
+  amount_minor: number;
+  currency: string;
+  bank_reference: string;
+  differences: string[];
+  note: string;
+}
+
+export interface ReconException {
+  record_id: string;
+  outcome: ReconOutcome;
+  payment_id: string | null;
+  line_ids: string[];
+  differences: string[];
+  amount_minor: number;
+  currency: string | null;
+  statement_id: string;
+  raised_at: string;
+  resolved_at: string | null;
+  disposition: ReconDisposition | null;
+  current: boolean;
+}
+
+export interface ReconciliationReport {
+  schema: "paylineage.reconciliation.v1";
+  generated_at_ms: number;
+  disclaimer: string;
+  settlement_days: number;
+  statements: ReconStatement[];
+  integrity: string[];
+  totals: {
+    executed: number;
+    matched: number;
+    mismatch: number;
+    duplicate: number;
+    missing: number;
+    pending: number;
+    unrecognized_lines: number;
+    coverage_pct: number;
+    unmatched_settlement_minor: Record<string, number>;
+    open_exceptions: number;
+    resolved_exceptions: number;
+    median_resolution_minutes: number | null;
+  };
+  payments: ReconPayment[];
+  lines: ReconLine[];
+  exceptions: ReconException[];
 }

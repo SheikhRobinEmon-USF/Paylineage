@@ -16,6 +16,7 @@ import {
   type AuditView,
   type ControlEvidenceReport,
   type DataSource,
+  type ReconciliationReport,
   type Decision,
   type DuplicateDisposition,
   type Me,
@@ -47,6 +48,7 @@ interface Fixtures {
   payments: { detail: PaymentDetail; input: Entry["input"]; replacement_replay?: ReplacementReplay }[];
   suppliers: SupplierView[];
   control_evidence: ControlEvidenceReport;
+  reconciliation: ReconciliationReport;
   agents: { id: string; mandates: { revoked_at: string | null }[] }[];
   personas: (Me & { handle: string })[];
 }
@@ -504,6 +506,9 @@ export class DemoEngine implements DataSource {
   }
   async controlEvidence(): Promise<ControlEvidenceReport> {
     return clone(F.control_evidence);
+  }
+  async reconciliation(): Promise<ReconciliationReport> {
+    return clone(F.reconciliation);
   }
   tamperChain(): void {
     this.chain.tamper();

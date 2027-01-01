@@ -4,6 +4,7 @@ import {
   Bot,
   Building2,
   FlaskConical,
+  Landmark,
   LayoutList,
   Moon,
   ScrollText,
@@ -70,6 +71,7 @@ const NAV = [
   { href: "/approvals", label: "Approval Center", icon: Stamp, q: "Am I approving exactly this?" },
   { href: "/suppliers", label: "Supplier Master", icon: Building2, q: "Is the supplier real?" },
   { href: "/agents", label: "Agent Authority", icon: Bot, q: "What can each agent do?" },
+  { href: "/reconciliation", label: "Reconciliation", icon: Landmark, q: "Did the bank settle what we authorized?" },
   { href: "/lab", label: "Attack Lab", icon: FlaskConical, q: "Does it hold up?" },
   { href: "/audit", label: "Audit Trail", icon: ScrollText, q: "Can I prove what happened?" },
 ];
@@ -133,7 +135,7 @@ export function ModeBanner() {
       <span className="font-medium text-ink">Public demo, no backend.</span>
       <Badge kind="live" /> policy.wasm, RFC 8785 digests, permits and hash chain run in your browser.
       <Badge kind="replayed" /> extraction outputs and agent runs were recorded from the Python system.
-      <Badge kind="simulated" /> rails, verification, the ownership source and passkeys.
+      <Badge kind="simulated" /> rails, bank statements, verification, the ownership source and passkeys.
     </div>
   );
 }
