@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import base64
 import binascii
+from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 from cryptography.exceptions import InvalidSignature
@@ -22,8 +24,10 @@ from paylineage.settings import get_settings
 
 
 class TrustStore:
-    def __init__(self, keys: list[Ed25519PublicKey]) -> None:
-        self._keys = {key_id(k): k for k in keys}
+    """Ed25519 public keys by key ID. `kid` names keys the way the signer does."""
+
+    def __init__(self, keys: list[Ed25519PublicKey], kid: Callable[[Ed25519PublicKey], str] = key_id) -> None:
+        self._keys = {kid(k): k for k in keys}
 
     @property
     def key_ids(self) -> list[str]:
@@ -44,15 +48,19 @@ class TrustStore:
         return True
 
 
-def load_trust_store() -> TrustStore:
-    path = get_settings().ownership_attestor_public_key_path
+def load_public_keys(path: Path) -> list[Ed25519PublicKey]:
+    """The Ed25519 key in a PEM file. Missing or unreadable means no trusted key."""
     if not path.exists():
-        return TrustStore([])
+        return []
     try:
         key = serialization.load_pem_public_key(path.read_bytes())
     except ValueError:
-        return TrustStore([])
-    return TrustStore([key] if isinstance(key, Ed25519PublicKey) else [])
+        return []
+    return [key] if isinstance(key, Ed25519PublicKey) else []
+
+
+def load_trust_store() -> TrustStore:
+    return TrustStore(load_public_keys(get_settings().ownership_attestor_public_key_path))
 
 
 _current: dict[str, TrustStore] = {}

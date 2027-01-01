@@ -4,6 +4,8 @@ var/keys/checkpoint_ed25519.pem  signs audit checkpoints (I11), held outside the
 var/keys/agent_ed25519.pem       the simulated AP agent's request signing key (RFC 9421)
 var/keys/ownership_attestor_ed25519.pem      the SIMULATED independent ownership source's key
 var/keys/ownership_attestor_ed25519.pub.pem  its public half, the server's trust anchor (ADR-017)
+var/keys/bank_statement_ed25519.pem          the SIMULATED bank's statement signing key
+var/keys/bank_statement_ed25519.pub.pem      its public half, the importer's trust anchor (ADR-019)
 
 Existing files are kept, so rerunning never rotates a key behind the database's back.
 """
@@ -17,8 +19,16 @@ from paylineage.audit.checkpoint import load_or_create_key
 from paylineage.ownership.attestor import write_public_key
 from paylineage.settings import REPO_ROOT
 
-KEYS = ("checkpoint_ed25519.pem", "agent_ed25519.pem", "ownership_attestor_ed25519.pem")
-PUBLIC = {"ownership_attestor_ed25519.pem": "ownership_attestor_ed25519.pub.pem"}
+KEYS = (
+    "checkpoint_ed25519.pem",
+    "agent_ed25519.pem",
+    "ownership_attestor_ed25519.pem",
+    "bank_statement_ed25519.pem",
+)
+PUBLIC = {
+    "ownership_attestor_ed25519.pem": "ownership_attestor_ed25519.pub.pem",
+    "bank_statement_ed25519.pem": "bank_statement_ed25519.pub.pem",
+}
 
 
 def ensure_keys(directory: Path) -> list[Path]:

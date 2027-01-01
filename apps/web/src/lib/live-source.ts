@@ -1,6 +1,6 @@
 import { startAuthentication, startRegistration } from "@simplewebauthn/browser";
 import { ApiError, type AuditView,
-  type ControlEvidenceReport, type DataSource, type Me } from "@paylineage/ui";
+  type ControlEvidenceReport, type DataSource, type Me, type ReconciliationReport } from "@paylineage/ui";
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(path, {
@@ -65,4 +65,6 @@ export const liveSource: DataSource = {
   },
   audit: () => call<AuditView>("/v1/audit/events"),
   controlEvidence: () => call<ControlEvidenceReport>("/v1/audit/control-evidence"),
+  reconciliation: () => call<ReconciliationReport>("/v1/reconciliation"),
+  resolveReconciliation: (recordId, disposition, note) => post(`/v1/reconciliation/exceptions/${encodeURIComponent(recordId)}/resolve`, { disposition, note }),
 };

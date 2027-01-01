@@ -4,6 +4,8 @@
 #   data   : api, executor <-> postgres
 #   rails  : executor <-> mockbank           (internal; nothing else joins it)
 # Only the executor holds MOCKBANK_TOKEN. The api never receives it.
+# Only the mock bank (and the one-shot seed) hold the bank statement signing key.
+# The api gets the public key alone, so it cannot sign a statement it would accept (ADR-019).
 # First run: `make stack` (creates the two key files below, builds, starts).
 # backend/tests/isolation/test_I6_network_isolation.py asserts this file.
 name: paylineage
@@ -35,7 +37,10 @@ services:
       # SIMULATED independent ownership source signs the seeded attestations (ADR-017).
       OWNERSHIP_ATTESTOR_KEY_PATH: /run/secrets/ownership_attestor_key
       OWNERSHIP_ATTESTOR_PUBLIC_KEY_PATH: /run/secrets/ownership_attestor_pub
-    secrets: [agent_key, ownership_attestor_key, ownership_attestor_pub]
+      # The SIMULATED bank signs the seeded demo statement (ADR-019).
+      BANK_STATEMENT_KEY_PATH: /run/secrets/bank_statement_key
+      BANK_STATEMENT_PUBLIC_KEY_PATH: /run/secrets/bank_statement_pub
+    secrets: [agent_key, ownership_attestor_key, ownership_attestor_pub, bank_statement_key, bank_statement_pub]
     group_add: ["${KEYS_GID:-1000}"]
     depends_on: { postgres: { condition: service_healthy } }
     networks: [data]
@@ -60,7 +65,8 @@ services:
       AUDIT_CHECKPOINT_DIR: /app/var/checkpoints
       OWNERSHIP_ATTESTOR_KEY_PATH: /run/secrets/ownership_attestor_key
       OWNERSHIP_ATTESTOR_PUBLIC_KEY_PATH: /run/secrets/ownership_attestor_pub
-    secrets: [checkpoint_key, ownership_attestor_key, ownership_attestor_pub]
+      BANK_STATEMENT_PUBLIC_KEY_PATH: /run/secrets/bank_statement_pub
+    secrets: [checkpoint_key, ownership_attestor_key, ownership_attestor_pub, bank_statement_pub]
     # File secrets are bind mounts (mode 0640): join the key files' group to read them.
     group_add: ["${KEYS_GID:-1000}"]
     volumes: ["checkpoints:/app/var/checkpoints"]
@@ -91,6 +97,12 @@ services:
     environment:
       BIND_HOST: 0.0.0.0
       MOCKBANK_TOKEN: ${MOCKBANK_TOKEN:-change-me-mockbank}
+      # Read only statement download, a separate credential from the transfer token.
+      MOCKBANK_STATEMENT_TOKEN: ${MOCKBANK_STATEMENT_TOKEN:-change-me-statements}
+      BANK_STATEMENT_KEY_PATH: /run/secrets/bank_statement_key
+      BANK_STATEMENT_PUBLIC_KEY_PATH: /run/secrets/bank_statement_pub
+    secrets: [bank_statement_key, bank_statement_pub]
+    group_add: ["${KEYS_GID:-1000}"]
     networks: [rails]
 
   ap-agent:
@@ -135,3 +147,7 @@ secrets:
     file: ./var/keys/ownership_attestor_ed25519.pem
   ownership_attestor_pub:
     file: ./var/keys/ownership_attestor_ed25519.pub.pem
+  bank_statement_key:
+    file: ./var/keys/bank_statement_ed25519.pem
+  bank_statement_pub:
+    file: ./var/keys/bank_statement_ed25519.pub.pem

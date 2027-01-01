@@ -1,0 +1,3 @@
+line_id,value_date,bank_reference,end_to_end_reference,amount_minor,currency,beneficiary_fingerprint
+SIM-F2109228DCC4-1,2026-11-10,SIM-F2109228DCC4,PL-01a2cfc9904a744d8f447efd7655a031,450000,USD,acct_1d75cd6521298d8ecb6e3db07da3c55b
+SIM-F2109228DCC4-2,2026-11-11,SIM-F2109228DCC4,PL-01a2cfc9904a744d8f447efd7655a031,450000,USD,acct_1d75cd6521298d8ecb6e3db07da3c55b

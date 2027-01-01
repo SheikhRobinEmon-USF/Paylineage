@@ -29,6 +29,7 @@ from paylineage.payments.service import lock_payment
 from paylineage.policy.engine import PolicyDecision, fail_closed
 from paylineage.policy.input_builder import build_payment_input
 from paylineage.policy.record import decide
+from paylineage.reconciliation.format import payment_reference
 
 EXECUTOR = Actor("executor", "system", frozenset({"system"}))
 
@@ -113,7 +114,7 @@ def execute(ctx: Ctx, permit_id: str, request_id: str, bank: BankClient) -> Exec
         amount_minor=p.amount_minor,
         currency=p.currency,
         beneficiary_token=acct.account_token,
-        reference=f"PL-{p.id[:8]}",
+        reference=payment_reference(p.id),
     )
     ctx.session.add(
         Execution(

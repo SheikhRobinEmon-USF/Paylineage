@@ -64,6 +64,14 @@ class Settings(BaseSettings):
     # such file on this host; the attestor would be a separate service.
     ownership_attestor_key_path: Path = REPO_ROOT / "var" / "keys" / "ownership_attestor_ed25519.pem"
 
+    # ADR-019. The trust anchor for bank statements: the SIMULATED bank's public key.
+    bank_statement_public_key_path: Path = REPO_ROOT / "var" / "keys" / "bank_statement_ed25519.pub.pem"
+    # The SIMULATED bank's statement signing key. Only the mock bank reads it.
+    bank_statement_key_path: Path = REPO_ROOT / "var" / "keys" / "bank_statement_ed25519.pem"
+    # Read only token for the mock bank's statement download. Separate from MOCKBANK_TOKEN,
+    # which can move money and stays with the executor (I6).
+    mockbank_statement_token: SecretStr | None = None
+
     ollama_url: str = "http://localhost:11434"
     ollama_model: str = "qwen3.5:4b"
     extractor: Literal["deterministic", "ollama", "adversarial_stub"] = "deterministic"

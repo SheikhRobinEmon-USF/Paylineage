@@ -7,13 +7,14 @@ value can never be written (fail closed at the storage layer too).
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any
 
 from sqlalchemy import (
     BigInteger,
     Boolean,
     CheckConstraint,
+    Date,
     DateTime,
     ForeignKey,
     Index,
@@ -580,3 +581,71 @@ class Outbox(Base):
     payload: Mapped[dict[str, Any]] = mapped_column(JSONB)
     created_at: Mapped[datetime] = mapped_column(TS)
     processed_at: Mapped[datetime | None] = mapped_column(TS)
+
+
+class BankStatement(Base):
+    """A verified bank statement, stored exactly as signed (ADR-019).
+
+    The manifest, signature and CSV are kept so every report can verify them again
+    against the configured bank key. Reconciliation reads lines from here.
+    """
+
+    __tablename__ = "bank_statements"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    statement_id: Mapped[str] = mapped_column(String(64), unique=True)
+    digest: Mapped[str] = mapped_column(String(64), unique=True)
+    manifest: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    signature: Mapped[str] = mapped_column(String(128))
+    csv: Mapped[str] = mapped_column(Text)
+    key_id: Mapped[str] = mapped_column(String(64))
+    period_from: Mapped[date] = mapped_column(Date)
+    period_to: Mapped[date] = mapped_column(Date)
+    line_count: Mapped[int] = mapped_column(Integer)
+    imported_at: Mapped[datetime] = mapped_column(TS)
+    imported_by: Mapped[str] = mapped_column(String(36))
+
+
+class BankStatementLine(Base):
+    """One bank line, keyed by the bank's line ID, so a re-delivered line is stored once."""
+
+    __tablename__ = "bank_statement_lines"
+    line_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    statement_row_id: Mapped[str] = mapped_column(ForeignKey("bank_statements.id"))
+    value_date: Mapped[date] = mapped_column(Date)
+    bank_reference: Mapped[str] = mapped_column(String(40))
+    end_to_end_reference: Mapped[str] = mapped_column(String(35))
+    amount_minor: Mapped[int] = mapped_column(BigInteger)
+    currency: Mapped[str] = mapped_column(String(3))
+    beneficiary_fingerprint: Mapped[str] = mapped_column(String(80))
+
+
+RECON_OUTCOMES = ("matched", "mismatch", "duplicate", "missing", "unrecognized")
+RECON_DISPOSITIONS = ("bank_error_confirmed", "funds_recovered", "duplicate_recalled", "written_off")
+
+
+class ReconciliationRecord(Base):
+    """One recorded reconciliation result. `record_key` makes recording idempotent."""
+
+    __tablename__ = "reconciliation_records"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    record_key: Mapped[str] = mapped_column(String(300), unique=True)
+    outcome: Mapped[str] = mapped_column(String(16))
+    payment_id: Mapped[str | None] = mapped_column(ForeignKey("payments.id"))
+    line_ids: Mapped[list[str]] = mapped_column(ARRAY(String(64)))
+    differences: Mapped[list[str]] = mapped_column(ARRAY(String(64)))
+    amount_minor: Mapped[int] = mapped_column(BigInteger)
+    currency: Mapped[str | None] = mapped_column(String(3))
+    statement_id: Mapped[str] = mapped_column(String(64))
+    event_id: Mapped[str] = mapped_column(String(36))
+    raised_at: Mapped[datetime] = mapped_column(TS)
+    resolved_at: Mapped[datetime | None] = mapped_column(TS)
+    resolved_by: Mapped[str | None] = mapped_column(String(36))
+    disposition: Mapped[str | None] = mapped_column(String(32))
+    resolution_note: Mapped[str | None] = mapped_column(Text)
+    __table_args__ = (
+        CheckConstraint(f"outcome IN {RECON_OUTCOMES}", name="recon_outcome_known"),
+        CheckConstraint(
+            f"disposition IS NULL OR disposition IN {RECON_DISPOSITIONS}", name="recon_disposition_known"
+        ),
+        Index("ix_recon_payment", "payment_id"),
+    )

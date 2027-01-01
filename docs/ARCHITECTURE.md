@@ -69,7 +69,8 @@ backend/
     approvals/      WebAuthn challenge and verification
     permits/        issue and consume
     executor/       protected executor (separate process entrypoint)
-    mockbank/       simulated rails (separate process)
+    mockbank/       simulated rails and signed statement issuer (separate process)
+    reconciliation/ statement parsing and signature check, matching engine, evidence recording (ADR-019)
     audit/          event log, hash chain, checkpoint signer and verifier
     agents/         agent registry, Ed25519 request verification, mandates
   tests/ unit/ property/ stateful/ concurrency/ regression/ adversarial/ isolation/

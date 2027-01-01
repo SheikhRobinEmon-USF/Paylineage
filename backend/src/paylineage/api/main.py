@@ -73,6 +73,7 @@ from paylineage.ownership import service as ownership
 from paylineage.payments import service as payments
 from paylineage.permits.service import issue_permit
 from paylineage.policy.engine import get_engine
+from paylineage.reconciliation import service as reconciliation
 from paylineage.settings import get_settings
 
 log = logging.getLogger("paylineage.api")
@@ -158,6 +159,19 @@ class DuplicateReviewIn(Strict):
 
 class ReasonIn(Strict):
     reason: str = Field(min_length=3, max_length=500)
+
+
+class StatementIn(Strict):
+    """A bank statement exactly as the bank issued it (ADR-019). Its signature decides trust."""
+
+    manifest: dict[str, Any]
+    signature: str = Field(min_length=16, max_length=128)
+    csv: str = Field(min_length=1, max_length=2_000_000)
+
+
+class ResolveIn(Strict):
+    disposition: Literal["bank_error_confirmed", "funds_recovered", "duplicate_recalled", "written_off"]
+    note: str = Field(min_length=3, max_length=500)
 
 
 class EditIn(Strict):
@@ -1052,6 +1066,37 @@ def create_app(executor: ExecutorClient | None = None) -> FastAPI:
             public_key=key.public_key() if key is not None else None,
             now=ctx.now(),
         )
+
+    # ---- reconciliation (ADR-019) ----
+
+    @r.post("/reconciliation/statements")
+    def import_statement(
+        body: StatementIn, m: Me = Depends(current_user), ctx: Ctx = Depends(get_ctx)
+    ) -> dict[str, Any]:
+        """Import a statement signed by the simulated bank. Verified before anything is stored."""
+        require_role(m, "ap_specialist", "analyst")
+        res = _act(
+            lambda: reconciliation.import_statement(ctx, m.actor, body.manifest, body.signature, body.csv)
+        )
+        return dict(res.as_dict())
+
+    @r.get("/reconciliation")
+    def reconciliation_report(m: Me = Depends(current_user), ctx: Ctx = Depends(get_ctx)) -> dict[str, Any]:
+        """Settlement reconciliation from verified statements. Read only: never an authorization input."""
+        require_role(m, "ap_specialist", "analyst", "steward", "admin", "platform_engineer")
+        return reconciliation.report(ctx.session, now=ctx.now())
+
+    @r.post("/reconciliation/exceptions/{rid}/resolve")
+    def resolve_reconciliation_exception(
+        rid: str, body: ResolveIn, m: Me = Depends(current_user), ctx: Ctx = Depends(get_ctx)
+    ) -> dict[str, Any]:
+        require_role(m, "analyst")
+        rec = _act(lambda: reconciliation.resolve_exception(ctx, m.actor, rid, body.disposition, body.note))
+        return {
+            "record_id": rec.id,
+            "disposition": rec.disposition,
+            "resolved_at": rec.resolved_at.isoformat(),
+        }
 
     @r.get("/audit/verify")
     def audit_verify(_m: Me = Depends(current_user), ctx: Ctx = Depends(get_ctx)) -> dict[str, Any]:

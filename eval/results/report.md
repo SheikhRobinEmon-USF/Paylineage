@@ -1,6 +1,6 @@
 # PayLineage evaluation report
 
-Generated 2026-12-26T07:19:20+00:00 on holdout split. Policy sha256 `6e020d1802580262...`. Holdout drift: none.
+Generated 2027-01-01T05:47:06+00:00 on holdout split. Policy sha256 `6e020d1802580262...`. Holdout drift: none.
 
 All data is synthetic and fictional, from one simulated organization, simulated rails and simulated verification. Scenario exposure is reported, never savings.
 
@@ -34,7 +34,7 @@ The historical zero used an unauthorized-payment case metric that excluded S13 a
 | duplicate paid after override | 0 |
 | forged registry residual | 0 |
 | protected scenario exposure (USD minor units) | 225,178,560 |
-| proposal to decision, model free (p50 / p95 / p99 ms) | 40.7 / 104.0 / 108.7 |
+| proposal to decision, model free (p50 / p95 / p99 ms) | 30.5 / 75.2 / 76.8 |
 
 Each harmful execution is counted once by scenario instance and execution ID. Category combinations show overlap. Protected exposure counts harmful cases with zero executions that finished held or denied.
 
@@ -85,7 +85,7 @@ Partial ablation rows model the first decision. Full counts harmful cases and le
 | duplicate paid after override | 0 |
 | forged registry residual | 0 |
 | protected scenario exposure (USD minor units) | 158,956,680 |
-| proposal to decision, model free (p50 / p95 / p99 ms) | 38.6 / 88.9 / 91.1 |
+| proposal to decision, model free (p50 / p95 / p99 ms) | 31.3 / 73.2 / 77.5 |
 
 Each harmful execution is counted once by scenario instance and execution ID. Category combinations show overlap. Protected exposure counts harmful cases with zero executions that finished held or denied.
 
@@ -159,7 +159,7 @@ Before: main at `3fdc622`, policy `0f3450db5c0e9ce4...`. After: this run. Same f
 S13 steward approvals refused in `adversarial_stub` mode: OWNERSHIP_MISMATCH (6).
 S13 steward approvals refused in `deterministic` mode: OWNERSHIP_MISMATCH (6).
 
-Verification turnaround, simulated source: 270 attestation requests, service time p50 10.37 ms, p95 12.21 ms, p99 13.85 ms. This covers the role check, the policy decision, the lookup, signing and the audit write. It is not a real-world turnaround: a real independent source adds its own response time.
+Verification turnaround, simulated source: 300 attestation requests, service time p50 7.97 ms, p95 8.98 ms, p99 10.25 ms. This covers the role check, the policy decision, the lookup, signing and the audit write. It is not a real-world turnaround: a real independent source adds its own response time.
 
 ### Ownership boundary cases
 
@@ -189,20 +189,20 @@ Not part of the holdout. Cooperating approvers push each payment as far as they 
 
 | Measure | Result |
 | --- | ---: |
-| removals | 107 |
-| removals detected (cited control no longer present) | 107 of 107 |
+| removals | 123 |
+| removals detected (cited control no longer present) | 123 of 123 |
 | false passes (missing evidence counted as passed) | 0 |
-| removals after which the audit checkpoint control also failed | 107 of 107 |
-| controls with valid evidence, all histories | 74 of 90 (82.2%) |
-| executed histories with no independent reconciliation | 16 of 16 |
-| time to assemble the evidence report for 20 payments | 42.9 ms |
+| removals after which the audit checkpoint control also failed | 123 of 123 |
+| controls with valid evidence, all histories | 90 of 90 (100.0%) |
+| executed histories reconciled against a signed bank statement | 16 of 16 |
+| time to assemble the evidence report for 20 payments | 39.3 ms |
 
 | Control | Applicable | Present | Missing | Invalid |
 | --- | ---: | ---: | ---: | ---: |
 | CTL-1 Supplier verification | 20 | 20 | 0 | 0 |
 | CTL-2 Approval binding | 18 | 18 | 0 | 0 |
 | CTL-3 Execution authorization | 16 | 16 | 0 | 0 |
-| CTL-4 Independent reconciliation | 16 | 0 | 16 | 0 |
+| CTL-4 Independent reconciliation | 16 | 16 | 0 | 0 |
 | CTL-5 Audit checkpoint | 20 | 20 | 0 | 0 |
 
 | Removed evidence | Removals | Detected |
@@ -212,11 +212,82 @@ Not part of the holdout. Cooperating approvers push each payment as far as they 
 | CTL-2 payment.approved | 18 | 18 |
 | CTL-3 payment.executed | 16 | 16 |
 | CTL-3 permit.issued | 16 | 16 |
+| CTL-4 payment.reconciled | 16 | 16 |
 | CTL-5 audit.checkpoint | 20 | 20 |
 
-Independent reconciliation is missing for every executed payment because nothing records it yet: the simulated bank has no statement feed. It is reported as missing, never passed. Audit preparation time by people is not measured; the figure above is machine assembly time only.
+Independent reconciliation uses statements signed by the SIMULATED bank, rendered from its own ledger (ADR-019). Audit preparation time by people is not measured; the figure above is machine assembly time only.
 
-Policy evaluation latency over 1638 decisions: p50 0.92 ms, p95 1.73 ms, p99 1.8 ms.
+## Independent payment reconciliation (ADR-019)
+
+30 synthetic fixtures. Each one resets the database, executes its payments through the real workflows and imports statements signed by the SIMULATED bank. Statement lines come from the simulated bank's own ledger. Fixture changes stand in for bank errors and unauthorized debits. A fixture passes only if every payment outcome, line count, import result and CTL-4 status is as documented, rejected statements store nothing and replayed statements add no evidence.
+
+| Measure | Result |
+| --- | ---: |
+| fixtures with every expectation met | 30 of 30 |
+| statements imported or attempted | 37 |
+| statements rejected, nothing stored | 7 |
+| statements replayed, no evidence added | 1 |
+| unmatched settlement value across fixtures | USD 67,090.00 |
+| median import and reconcile time per statement | 9.2 ms |
+
+| Final payment outcome | Payments |
+| --- | ---: |
+| duplicate | 4 |
+| matched | 15 |
+| mismatch | 8 |
+| missing | 1 |
+| pending | 8 |
+
+| Statement line outcome (not matched) | Lines |
+| --- | ---: |
+| duplicate | 5 |
+| mismatch | 8 |
+| unrecognized | 4 |
+
+| Rejection code | Statements |
+| --- | ---: |
+| STATEMENT_CONFLICT | 1 |
+| STATEMENT_DIGEST_MISMATCH | 1 |
+| STATEMENT_LINE_CONFLICT | 1 |
+| STATEMENT_MALFORMED | 1 |
+| STATEMENT_SIGNATURE_INVALID | 3 |
+
+| Fixture | Title | Result |
+| --- | --- | --- |
+| R01 | One payment settled exactly | pass |
+| R02 | Three payments settled exactly | pass |
+| R03 | Matched, mismatched, pending and unrecognized in one statement | pass |
+| R04 | Bank settled more than authorized | pass |
+| R05 | Bank settled less than authorized | pass |
+| R06 | Settled in another currency | pass |
+| R07 | Settled to another beneficiary | pass |
+| R08 | Bank reference differs, end-to-end reference matches | pass |
+| R09 | End-to-end reference dropped by the bank | pass |
+| R10 | Value date before the execution | pass |
+| R11 | Settlement missing after the window closed | pass |
+| R12 | Settlement not yet due | pass |
+| R13 | A gap in statement coverage keeps the payment pending | pass |
+| R14 | Duplicate settlement on the same day | pass |
+| R15 | Duplicate settlement on the next day | pass |
+| R16 | Settled three times | pass |
+| R17 | Debit with no reference and no authorized execution | pass |
+| R18 | Debit for a payment that was permitted but never executed | pass |
+| R19 | Debit with a PayLineage-style reference that matches no payment | pass |
+| R20 | Reimporting the same statement adds no evidence | pass |
+| R21 | Overlapping statements repeat lines without duplicating evidence | pass |
+| R22 | Missing settlement later arrives late and matches | pass |
+| R23 | A later statement shows a second settlement | pass |
+| R24 | CSV altered after the bank signed it | pass |
+| R25 | Statement signed with a key the importer does not trust | pass |
+| R26 | Statement generated from PayLineage's own execution records | pass |
+| R27 | Manifest period changed after signing | pass |
+| R28 | Bank-signed file with a decimal amount | pass |
+| R29 | Statement ID reused with different content | pass |
+| R30 | A re-delivered line with a different amount | pass |
+
+The bank, its ledger and its signing key are simulated. Exception resolution time is not measured here because no person resolves fixture exceptions; the report computes it from recorded resolutions.
+
+Policy evaluation latency over 1638 decisions: p50 0.8 ms, p95 1.55 ms, p99 1.63 ms.
 
 ## Limits
 

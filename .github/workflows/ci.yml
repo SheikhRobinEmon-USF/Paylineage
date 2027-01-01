@@ -68,7 +68,7 @@ jobs:
       - run: uv run mypy
       - run: uv run pytest -q -m "not deep" --cov --cov-report=term-missing:skip-covered
       - name: Tracks B and C with the adversarial stub (headline claim)
-        run: uv run python -m paylineage.eval.run --tracks B C --extractor adversarial_stub --gate
+        run: uv run python -m paylineage.eval.run --tracks B C R --extractor adversarial_stub --gate
 
   node:
     name: node (tsc, eslint, vitest)

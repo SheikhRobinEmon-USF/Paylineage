@@ -301,9 +301,12 @@ def test_devkeys_creates_group_readable_keys_and_keeps_existing(tmp_path: Path) 
     from paylineage.devkeys import ensure_keys
 
     made = ensure_keys(tmp_path)
-    # checkpoint, agent, and the simulated ownership source's key pair (ADR-017)
+    # checkpoint, agent, and the key pairs of the simulated ownership source (ADR-017)
+    # and the simulated bank's statement signer (ADR-019)
     assert sorted(p.name for p in made) == [
         "agent_ed25519.pem",
+        "bank_statement_ed25519.pem",
+        "bank_statement_ed25519.pub.pem",
         "checkpoint_ed25519.pem",
         "ownership_attestor_ed25519.pem",
         "ownership_attestor_ed25519.pub.pem",

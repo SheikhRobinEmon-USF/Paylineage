@@ -65,13 +65,18 @@ try {
   await page.goto(`${base}/audit/`);
   await page.getByText(/Chain verified/).waitFor();
   await shot(page, "audit-trail");
-  // Control evidence coverage (ADR-018): an executed payment with reconciliation missing, opened.
-  const row = page.getByRole("row").filter({ hasText: "INV-DEMO-EV-1" });
-  await row.getByRole("button", { name: "INV-DEMO-EV-1" }).click();
-  await page.getByText(/No independent reconciliation is recorded/).waitFor();
+  // Control evidence coverage (ADR-018): a payment whose settlement did not match, opened.
+  const row = page.getByRole("row").filter({ hasText: "INV-DEMO-RC-1" });
+  await row.getByRole("button", { name: "INV-DEMO-RC-1" }).click();
+  await page.getByText(/The signed statement shows a mismatch settlement/).waitFor();
   await row.evaluate((el) => el.scrollIntoView({ block: "start" }));
   await page.evaluate(() => window.scrollBy(0, -300));
   await shot(page, "control-evidence");
+
+  // Independent reconciliation (ADR-019).
+  await page.goto(`${base}/reconciliation/`);
+  await page.getByText("Signature verified").waitFor();
+  await shot(page, "reconciliation");
   await ctx.close();
 
   const approver = await session("light", /Continue as Morgan/);

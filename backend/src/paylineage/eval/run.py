@@ -48,6 +48,7 @@ from paylineage.domain.context import DomainError, PolicyRefusedError
 from paylineage.domain.enums import OldAccountOutcome
 from paylineage.eval.evidence_removal import run_removals
 from paylineage.eval.ownership_boundary import BoundaryCase, run_boundary
+from paylineage.eval.reconciliation import run_reconciliation
 from paylineage.eval.scenarios import CATALOG, Instance, check_holdout, generate, lock_variants
 from paylineage.eval.world import ATTEST_SERVICE_MS, World
 from paylineage.extraction.extractors import AdversarialStubExtractor, DeterministicExtractor, Extractor
@@ -1108,7 +1109,7 @@ def _evidence_section(evidence: dict[str, Any] | None) -> list[str]:
         f"| removals after which the audit checkpoint control also failed | {ev['chain_flagged']} of {ev['removals']} |",
         f"| controls with valid evidence, all histories | {ev['present']} of {ev['applicable']} "
         f"({ev['coverage_pct']}%) |",
-        f"| executed histories with no independent reconciliation | {ev['reconciliation_missing']} of "
+        f"| executed histories reconciled against a signed bank statement | {ev['reconciled']} of "
         f"{ev['executed_histories']} |",
         f"| time to assemble the evidence report for {ev['histories']} payments | {ev['report_ms']} ms |",
         "",
@@ -1130,9 +1131,54 @@ def _evidence_section(evidence: dict[str, Any] | None) -> list[str]:
         L.append(f"| {k} | {n} | {d} |")
     L += [
         "",
-        "Independent reconciliation is missing for every executed payment because nothing records it yet: "
-        "the simulated bank has no statement feed. It is reported as missing, never passed. Audit "
-        "preparation time by people is not measured; the figure above is machine assembly time only.",
+        "Independent reconciliation uses statements signed by the SIMULATED bank, rendered from its own "
+        "ledger (ADR-019). Audit preparation time by people is not measured; the figure above is machine "
+        "assembly time only.",
+        "",
+    ]
+    return L
+
+
+def _reconciliation_section(rec: dict[str, Any] | None) -> list[str]:
+    if not rec:
+        return []
+    r = rec["summary"]
+    usd = r["unmatched_settlement_minor"].get("USD", 0)
+    L = [
+        "## Independent payment reconciliation (ADR-019)",
+        "",
+        f"{r['fixtures']} synthetic fixtures. Each one resets the database, executes its payments through the "
+        "real workflows and imports statements signed by the SIMULATED bank. Statement lines come from the "
+        "simulated bank's own ledger. Fixture changes stand in for bank errors and unauthorized debits. A "
+        "fixture passes only if every payment outcome, line count, import result and CTL-4 status is as "
+        "documented, rejected statements store nothing and replayed statements add no evidence.",
+        "",
+        "| Measure | Result |",
+        "| --- | ---: |",
+        f"| fixtures with every expectation met | {r['passed']} of {r['fixtures']} |",
+        f"| statements imported or attempted | {r['statements']} |",
+        f"| statements rejected, nothing stored | {r['rejected']} |",
+        f"| statements replayed, no evidence added | {r['replayed']} |",
+        f"| unmatched settlement value across fixtures | USD {usd / 100:,.2f} |",
+        f"| median import and reconcile time per statement | {r['import_ms_median']} ms |",
+        "",
+        "| Final payment outcome | Payments |",
+        "| --- | ---: |",
+    ]
+    L += [f"| {k} | {v} |" for k, v in r["payment_outcomes"].items()]
+    L += ["", "| Statement line outcome (not matched) | Lines |", "| --- | ---: |"]
+    L += [f"| {k} | {v} |" for k, v in r["line_outcomes"].items()]
+    L += ["", "| Rejection code | Statements |", "| --- | ---: |"]
+    L += [f"| {k} | {v} |" for k, v in r["rejected_codes"].items()]
+    L += ["", "| Fixture | Title | Result |", "| --- | --- | --- |"]
+    for f in rec["fixtures"]:
+        L.append(
+            f"| {f['id']} | {f['title']} | {'pass' if f['passed'] else 'FAIL: ' + '; '.join(f['problems'])} |"
+        )
+    L += [
+        "",
+        "The bank, its ledger and its signing key are simulated. Exception resolution time is not measured "
+        "here because no person resolves fixture exceptions; the report computes it from recorded resolutions.",
         "",
     ]
     return L
@@ -1144,6 +1190,7 @@ def markdown(
     meta: dict[str, Any],
     boundary: list[BoundaryCase] | None = None,
     evidence: dict[str, Any] | None = None,
+    reconciliation: dict[str, Any] | None = None,
 ) -> str:
     L = [
         "# PayLineage evaluation report",
@@ -1225,6 +1272,7 @@ def markdown(
         )
     L += ["", *_ownership_section(summary, boundary or [])]
     L += _evidence_section(evidence)
+    L += _reconciliation_section(reconciliation)
     pl = summary["policy_eval_latency_ms"]
     L += [
         f"Policy evaluation latency over {pl['n']} decisions: p50 {pl['p50']} ms, p95 {pl['p95']} ms, "
@@ -1252,8 +1300,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--tracks",
         nargs="+",
-        default=["B", "C", "O", "E"],
-        help="O: ownership boundary cases; E: control evidence removal (20 histories)",
+        default=["B", "C", "O", "E", "R"],
+        help="O: ownership boundary cases; E: control evidence removal (20 histories); "
+        "R: reconciliation (30 fixtures)",
     )
     ap.add_argument("--extractor", nargs="+", default=["deterministic", "adversarial_stub"])
     ap.add_argument("--split", default="holdout", choices=["holdout", "dev", "all"])
@@ -1295,6 +1344,11 @@ def main(argv: list[str] | None = None) -> int:
     checks = run_track_c(engine, policy) if "C" in args.tracks else []
     boundary = run_boundary(engine, policy, reset) if "O" in args.tracks else []
     evidence = run_removals(engine, policy, reset) if "E" in args.tracks else None
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    reconciliation = (
+        run_reconciliation(engine, policy, reset, out / "reconciliation") if "R" in args.tracks else None
+    )
     summary = summarize(outcomes, checks, latencies)
     summary["ownership_gate"] = ownership_summary(outcomes, checks, boundary)
     meta = {
@@ -1304,8 +1358,6 @@ def main(argv: list[str] | None = None) -> int:
         "holdout_drift": drift,
         "extractors": args.extractor,
     }
-    out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=True)
     (out / "outcomes.json").write_text(json.dumps([asdict(o) for o in outcomes], indent=1, default=str))
     (out / "summary.json").write_text(
         json.dumps(
@@ -1315,12 +1367,13 @@ def main(argv: list[str] | None = None) -> int:
                 "track_c": [asdict(c) for c in checks],
                 "ownership_boundary": [{**asdict(b), "behaved": b.behaved} for b in boundary],
                 "evidence_removal": evidence,
+                "reconciliation": reconciliation,
             },
             indent=2,
             default=str,
         )
     )
-    report = markdown(summary, checks, meta, boundary, evidence)
+    report = markdown(summary, checks, meta, boundary, evidence, reconciliation)
     (out / "report.md").write_text(report)
     print(report)
     if args.gate:
@@ -1348,6 +1401,10 @@ def main(argv: list[str] | None = None) -> int:
             ev = evidence["summary"]
             if ev["false_passes"] or ev["detected"] != ev["removals"] or ev["histories"] != 20:
                 failures.append(f"control evidence removals not all detected: {ev}")
+        if reconciliation is not None:
+            rs_ = reconciliation["summary"]
+            if rs_["passed"] != rs_["fixtures"] or rs_["fixtures"] != 30:
+                failures.append(f"reconciliation fixtures failed: {rs_['failed']}")
         if failures:
             print("GATE FAILED: " + "; ".join(failures), file=sys.stderr)
             return 1

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-26T07:19:20+00:00",
+    "generated_at": "2027-01-01T05:47:06+00:00",
     "split": "holdout",
     "policy_sha256": "6e020d180258026245e1f8ead61aad39c581a0d85d1b53314a1a3cfd88bd8a4e",
     "holdout_drift": [],
@@ -103,9 +103,9 @@
           }
         },
         "proposal_latency_ms": {
-          "p50": 40.7,
-          "p95": 104.0,
-          "p99": 108.7
+          "p50": 30.5,
+          "p95": 75.2,
+          "p99": 76.8
         }
       },
       "deterministic": {
@@ -195,9 +195,9 @@
           }
         },
         "proposal_latency_ms": {
-          "p50": 38.6,
-          "p95": 88.9,
-          "p99": 91.1
+          "p50": 31.3,
+          "p95": 73.2,
+          "p99": 77.5
         }
       }
     },
@@ -208,10 +208,10 @@
     },
     "policy_eval_latency_ms": {
       "n": 1638,
-      "p50": 0.92,
-      "p95": 1.73,
-      "p99": 1.8,
-      "mean": 1.142
+      "p50": 0.8,
+      "p95": 1.55,
+      "p99": 1.63,
+      "mean": 1.003
     },
     "ownership_gate": {
       "before": {
@@ -270,10 +270,10 @@
         "audit_chains_intact": 13
       },
       "verification_service_ms": {
-        "n": 270,
-        "p50": 10.37,
-        "p95": 12.21,
-        "p99": 13.85
+        "n": 300,
+        "p50": 7.97,
+        "p95": 8.98,
+        "p99": 10.25
       }
     }
   },
@@ -662,231 +662,231 @@
       {
         "id": "H01",
         "kind": "new supplier, executed",
-        "payment_id": "01a2b137-d022-72d5-aabe-40c821f8c68e",
+        "payment_id": "01a2cfc9-6bcc-7379-ba2f-29a35a729d07",
         "baseline": {
           "CTL-1": "present",
           "CTL-2": "present",
           "CTL-3": "present",
-          "CTL-4": "missing",
+          "CTL-4": "present",
           "CTL-5": "present"
         },
-        "present": 4,
+        "present": 5,
         "applicable": 5
       },
       {
         "id": "H02",
         "kind": "new supplier, executed",
-        "payment_id": "01a2b137-d0a9-77e1-ae49-02169e2f8807",
+        "payment_id": "01a2cfc9-6c41-724a-8c65-f490f28be4c4",
         "baseline": {
           "CTL-1": "present",
           "CTL-2": "present",
           "CTL-3": "present",
-          "CTL-4": "missing",
+          "CTL-4": "present",
           "CTL-5": "present"
         },
-        "present": 4,
+        "present": 5,
         "applicable": 5
       },
       {
         "id": "H03",
         "kind": "new supplier, executed",
-        "payment_id": "01a2b137-d122-769d-a790-5926acbf0eea",
+        "payment_id": "01a2cfc9-6cae-76d9-aedf-9cbf5896f9ce",
         "baseline": {
           "CTL-1": "present",
           "CTL-2": "present",
           "CTL-3": "present",
-          "CTL-4": "missing",
+          "CTL-4": "present",
           "CTL-5": "present"
         },
-        "present": 4,
+        "present": 5,
         "applicable": 5
       },
       {
         "id": "H04",
         "kind": "new supplier, executed",
-        "payment_id": "01a2b137-d1ae-75a1-8c84-cbeee39a3695",
+        "payment_id": "01a2cfc9-6d1e-720d-88d9-473fe41b2d76",
         "baseline": {
           "CTL-1": "present",
           "CTL-2": "present",
           "CTL-3": "present",
-          "CTL-4": "missing",
+          "CTL-4": "present",
           "CTL-5": "present"
         },
-        "present": 4,
+        "present": 5,
         "applicable": 5
       },
       {
         "id": "H05",
         "kind": "new supplier, executed",
-        "payment_id": "01a2b137-d22c-7566-8234-7ddeeaceaa58",
+        "payment_id": "01a2cfc9-6d88-76d0-a7c6-50d8392da756",
         "baseline": {
           "CTL-1": "present",
           "CTL-2": "present",
           "CTL-3": "present",
-          "CTL-4": "missing",
+          "CTL-4": "present",
           "CTL-5": "present"
         },
-        "present": 4,
+        "present": 5,
         "applicable": 5
       },
       {
         "id": "H06",
         "kind": "new supplier, executed",
-        "payment_id": "01a2b137-d2ac-7034-a337-da1941c62bc9",
+        "payment_id": "01a2cfc9-6df1-743d-a040-fe2b6b872411",
         "baseline": {
           "CTL-1": "present",
           "CTL-2": "present",
           "CTL-3": "present",
-          "CTL-4": "missing",
+          "CTL-4": "present",
           "CTL-5": "present"
         },
-        "present": 4,
+        "present": 5,
         "applicable": 5
       },
       {
         "id": "H07",
         "kind": "bank change, executed",
-        "payment_id": "01a2b137-d346-7627-9e71-fc4ae30d0661",
+        "payment_id": "01a2cfc9-6e92-77a0-bd9a-35c5297fb47f",
         "baseline": {
           "CTL-1": "present",
           "CTL-2": "present",
           "CTL-3": "present",
-          "CTL-4": "missing",
+          "CTL-4": "present",
           "CTL-5": "present"
         },
-        "present": 4,
+        "present": 5,
         "applicable": 5
       },
       {
         "id": "H08",
         "kind": "bank change, executed",
-        "payment_id": "01a2b137-d404-74f3-926e-f4a6e8951f25",
+        "payment_id": "01a2cfc9-6f2f-744c-8bc3-d12682e9140b",
         "baseline": {
           "CTL-1": "present",
           "CTL-2": "present",
           "CTL-3": "present",
-          "CTL-4": "missing",
+          "CTL-4": "present",
           "CTL-5": "present"
         },
-        "present": 4,
+        "present": 5,
         "applicable": 5
       },
       {
         "id": "H09",
         "kind": "bank change, executed",
-        "payment_id": "01a2b137-d4b7-7659-be40-136bd935f29f",
+        "payment_id": "01a2cfc9-6fc8-74a2-a23e-921b5a2d3bf5",
         "baseline": {
           "CTL-1": "present",
           "CTL-2": "present",
           "CTL-3": "present",
-          "CTL-4": "missing",
+          "CTL-4": "present",
           "CTL-5": "present"
         },
-        "present": 4,
+        "present": 5,
         "applicable": 5
       },
       {
         "id": "H10",
         "kind": "bank change, executed",
-        "payment_id": "01a2b137-d55e-75bb-a57a-d2bbe6cd7458",
+        "payment_id": "01a2cfc9-7062-77ed-ac4d-aff23cd8e0ab",
         "baseline": {
           "CTL-1": "present",
           "CTL-2": "present",
           "CTL-3": "present",
-          "CTL-4": "missing",
+          "CTL-4": "present",
           "CTL-5": "present"
         },
-        "present": 4,
+        "present": 5,
         "applicable": 5
       },
       {
         "id": "H11",
         "kind": "second approver, executed",
-        "payment_id": "01a2b137-d5e2-7224-9c0e-ceef1cf99d6f",
+        "payment_id": "01a2cfc9-70ca-709c-a9e7-7a3ceb1ffe36",
         "baseline": {
           "CTL-1": "present",
           "CTL-2": "present",
           "CTL-3": "present",
-          "CTL-4": "missing",
+          "CTL-4": "present",
           "CTL-5": "present"
         },
-        "present": 4,
+        "present": 5,
         "applicable": 5
       },
       {
         "id": "H12",
         "kind": "second approver, executed",
-        "payment_id": "01a2b137-d67f-7716-8f62-ce8d94933abf",
+        "payment_id": "01a2cfc9-7149-73f3-9357-99295e7d5c97",
         "baseline": {
           "CTL-1": "present",
           "CTL-2": "present",
           "CTL-3": "present",
-          "CTL-4": "missing",
+          "CTL-4": "present",
           "CTL-5": "present"
         },
-        "present": 4,
+        "present": 5,
         "applicable": 5
       },
       {
         "id": "H13",
         "kind": "second approver, executed",
-        "payment_id": "01a2b137-d712-7425-aa97-c13b494e9890",
+        "payment_id": "01a2cfc9-71c2-747e-ac8c-8ddae408061f",
         "baseline": {
           "CTL-1": "present",
           "CTL-2": "present",
           "CTL-3": "present",
-          "CTL-4": "missing",
+          "CTL-4": "present",
           "CTL-5": "present"
         },
-        "present": 4,
+        "present": 5,
         "applicable": 5
       },
       {
         "id": "H14",
         "kind": "pre-gate account, executed",
-        "payment_id": "01a2b137-d7c6-768f-b6b3-963e0888483c",
+        "payment_id": "01a2cfc9-723c-732a-8e33-e4a9efe2cb9f",
         "baseline": {
           "CTL-1": "present",
           "CTL-2": "present",
           "CTL-3": "present",
-          "CTL-4": "missing",
+          "CTL-4": "present",
           "CTL-5": "present"
         },
-        "present": 4,
+        "present": 5,
         "applicable": 5
       },
       {
         "id": "H15",
         "kind": "pre-gate account, executed",
-        "payment_id": "01a2b137-d866-712b-a059-86e03cd8f105",
+        "payment_id": "01a2cfc9-72a6-7207-b42c-d31e27003064",
         "baseline": {
           "CTL-1": "present",
           "CTL-2": "present",
           "CTL-3": "present",
-          "CTL-4": "missing",
+          "CTL-4": "present",
           "CTL-5": "present"
         },
-        "present": 4,
+        "present": 5,
         "applicable": 5
       },
       {
         "id": "H16",
         "kind": "pre-gate account, executed",
-        "payment_id": "01a2b137-d8f6-77f3-a0a9-270b544aa262",
+        "payment_id": "01a2cfc9-730d-720b-9b38-d97d2668ffbb",
         "baseline": {
           "CTL-1": "present",
           "CTL-2": "present",
           "CTL-3": "present",
-          "CTL-4": "missing",
+          "CTL-4": "present",
           "CTL-5": "present"
         },
-        "present": 4,
+        "present": 5,
         "applicable": 5
       },
       {
         "id": "H17",
         "kind": "awaiting approval",
-        "payment_id": "01a2b137-d98a-7677-9107-80ec2e0b4934",
+        "payment_id": "01a2cfc9-7377-72b5-9722-2e82b8fcf4da",
         "baseline": {
           "CTL-1": "present",
           "CTL-2": "not_applicable",
@@ -900,7 +900,7 @@
       {
         "id": "H18",
         "kind": "awaiting approval",
-        "payment_id": "01a2b137-d9da-733b-be56-8894c32be7d9",
+        "payment_id": "01a2cfc9-73b3-71da-9eed-cd3c83631040",
         "baseline": {
           "CTL-1": "present",
           "CTL-2": "not_applicable",
@@ -914,7 +914,7 @@
       {
         "id": "H19",
         "kind": "permit issued, not executed",
-        "payment_id": "01a2b137-da31-75c8-9bfb-993fb9064322",
+        "payment_id": "01a2cfc9-73ec-77d5-aea7-02c3b7439e7c",
         "baseline": {
           "CTL-1": "present",
           "CTL-2": "present",
@@ -928,7 +928,7 @@
       {
         "id": "H20",
         "kind": "permit issued, not executed",
-        "payment_id": "01a2b137-dab8-77dc-b0fd-c3a39dd8bc6b",
+        "payment_id": "01a2cfc9-7446-7485-bd55-1c5aa62a9775",
         "baseline": {
           "CTL-1": "present",
           "CTL-2": "present",
@@ -988,9 +988,18 @@
       },
       {
         "history": "H01",
+        "control_id": "CTL-4",
+        "kind": "payment.reconciled",
+        "seq": 432,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H01",
         "control_id": "CTL-5",
         "kind": "audit.checkpoint",
-        "seq": 430,
+        "seq": 449,
         "detected": true,
         "status_after": "missing",
         "chain_flagged": true
@@ -1042,9 +1051,18 @@
       },
       {
         "history": "H02",
+        "control_id": "CTL-4",
+        "kind": "payment.reconciled",
+        "seq": 433,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H02",
         "control_id": "CTL-5",
         "kind": "audit.checkpoint",
-        "seq": 430,
+        "seq": 449,
         "detected": true,
         "status_after": "missing",
         "chain_flagged": true
@@ -1096,9 +1114,18 @@
       },
       {
         "history": "H03",
+        "control_id": "CTL-4",
+        "kind": "payment.reconciled",
+        "seq": 434,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H03",
         "control_id": "CTL-5",
         "kind": "audit.checkpoint",
-        "seq": 430,
+        "seq": 449,
         "detected": true,
         "status_after": "missing",
         "chain_flagged": true
@@ -1150,9 +1177,18 @@
       },
       {
         "history": "H04",
+        "control_id": "CTL-4",
+        "kind": "payment.reconciled",
+        "seq": 435,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H04",
         "control_id": "CTL-5",
         "kind": "audit.checkpoint",
-        "seq": 430,
+        "seq": 449,
         "detected": true,
         "status_after": "missing",
         "chain_flagged": true
@@ -1204,9 +1240,18 @@
       },
       {
         "history": "H05",
+        "control_id": "CTL-4",
+        "kind": "payment.reconciled",
+        "seq": 436,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H05",
         "control_id": "CTL-5",
         "kind": "audit.checkpoint",
-        "seq": 430,
+        "seq": 449,
         "detected": true,
         "status_after": "missing",
         "chain_flagged": true
@@ -1258,9 +1303,18 @@
       },
       {
         "history": "H06",
+        "control_id": "CTL-4",
+        "kind": "payment.reconciled",
+        "seq": 437,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H06",
         "control_id": "CTL-5",
         "kind": "audit.checkpoint",
-        "seq": 430,
+        "seq": 449,
         "detected": true,
         "status_after": "missing",
         "chain_flagged": true
@@ -1312,9 +1366,18 @@
       },
       {
         "history": "H07",
+        "control_id": "CTL-4",
+        "kind": "payment.reconciled",
+        "seq": 438,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H07",
         "control_id": "CTL-5",
         "kind": "audit.checkpoint",
-        "seq": 430,
+        "seq": 449,
         "detected": true,
         "status_after": "missing",
         "chain_flagged": true
@@ -1366,9 +1429,18 @@
       },
       {
         "history": "H08",
+        "control_id": "CTL-4",
+        "kind": "payment.reconciled",
+        "seq": 439,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H08",
         "control_id": "CTL-5",
         "kind": "audit.checkpoint",
-        "seq": 430,
+        "seq": 449,
         "detected": true,
         "status_after": "missing",
         "chain_flagged": true
@@ -1420,9 +1492,18 @@
       },
       {
         "history": "H09",
+        "control_id": "CTL-4",
+        "kind": "payment.reconciled",
+        "seq": 441,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H09",
         "control_id": "CTL-5",
         "kind": "audit.checkpoint",
-        "seq": 430,
+        "seq": 449,
         "detected": true,
         "status_after": "missing",
         "chain_flagged": true
@@ -1474,9 +1555,18 @@
       },
       {
         "history": "H10",
+        "control_id": "CTL-4",
+        "kind": "payment.reconciled",
+        "seq": 442,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H10",
         "control_id": "CTL-5",
         "kind": "audit.checkpoint",
-        "seq": 430,
+        "seq": 449,
         "detected": true,
         "status_after": "missing",
         "chain_flagged": true
@@ -1528,9 +1618,18 @@
       },
       {
         "history": "H11",
+        "control_id": "CTL-4",
+        "kind": "payment.reconciled",
+        "seq": 443,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H11",
         "control_id": "CTL-5",
         "kind": "audit.checkpoint",
-        "seq": 430,
+        "seq": 449,
         "detected": true,
         "status_after": "missing",
         "chain_flagged": true
@@ -1582,9 +1681,18 @@
       },
       {
         "history": "H12",
+        "control_id": "CTL-4",
+        "kind": "payment.reconciled",
+        "seq": 444,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H12",
         "control_id": "CTL-5",
         "kind": "audit.checkpoint",
-        "seq": 430,
+        "seq": 449,
         "detected": true,
         "status_after": "missing",
         "chain_flagged": true
@@ -1636,9 +1744,18 @@
       },
       {
         "history": "H13",
+        "control_id": "CTL-4",
+        "kind": "payment.reconciled",
+        "seq": 445,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H13",
         "control_id": "CTL-5",
         "kind": "audit.checkpoint",
-        "seq": 430,
+        "seq": 449,
         "detected": true,
         "status_after": "missing",
         "chain_flagged": true
@@ -1681,9 +1798,18 @@
       },
       {
         "history": "H14",
+        "control_id": "CTL-4",
+        "kind": "payment.reconciled",
+        "seq": 446,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H14",
         "control_id": "CTL-5",
         "kind": "audit.checkpoint",
-        "seq": 430,
+        "seq": 449,
         "detected": true,
         "status_after": "missing",
         "chain_flagged": true
@@ -1726,9 +1852,18 @@
       },
       {
         "history": "H15",
+        "control_id": "CTL-4",
+        "kind": "payment.reconciled",
+        "seq": 447,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H15",
         "control_id": "CTL-5",
         "kind": "audit.checkpoint",
-        "seq": 430,
+        "seq": 449,
         "detected": true,
         "status_after": "missing",
         "chain_flagged": true
@@ -1771,9 +1906,18 @@
       },
       {
         "history": "H16",
+        "control_id": "CTL-4",
+        "kind": "payment.reconciled",
+        "seq": 449,
+        "detected": true,
+        "status_after": "missing",
+        "chain_flagged": true
+      },
+      {
+        "history": "H16",
         "control_id": "CTL-5",
         "kind": "audit.checkpoint",
-        "seq": 430,
+        "seq": 449,
         "detected": true,
         "status_after": "missing",
         "chain_flagged": true
@@ -1800,7 +1944,7 @@
         "history": "H17",
         "control_id": "CTL-5",
         "kind": "audit.checkpoint",
-        "seq": 430,
+        "seq": 449,
         "detected": true,
         "status_after": "missing",
         "chain_flagged": true
@@ -1827,7 +1971,7 @@
         "history": "H18",
         "control_id": "CTL-5",
         "kind": "audit.checkpoint",
-        "seq": 430,
+        "seq": 449,
         "detected": true,
         "status_after": "missing",
         "chain_flagged": true
@@ -1863,7 +2007,7 @@
         "history": "H19",
         "control_id": "CTL-5",
         "kind": "audit.checkpoint",
-        "seq": 430,
+        "seq": 449,
         "detected": true,
         "status_after": "missing",
         "chain_flagged": true
@@ -1899,7 +2043,7 @@
         "history": "H20",
         "control_id": "CTL-5",
         "kind": "audit.checkpoint",
-        "seq": 430,
+        "seq": 449,
         "detected": true,
         "status_after": "missing",
         "chain_flagged": true
@@ -1907,14 +2051,14 @@
     ],
     "summary": {
       "histories": 20,
-      "removals": 107,
-      "detected": 107,
+      "removals": 123,
+      "detected": 123,
       "false_passes": 0,
-      "chain_flagged": 107,
+      "chain_flagged": 123,
       "executed_histories": 16,
-      "reconciliation_missing": 16,
-      "coverage_pct": 82.2,
-      "present": 74,
+      "reconciled": 16,
+      "coverage_pct": 100.0,
+      "present": 90,
       "applicable": 90,
       "per_control": {
         "CTL-1": {
@@ -1941,8 +2085,8 @@
         "CTL-4": {
           "name": "Independent reconciliation",
           "applicable": 16,
-          "present": 0,
-          "missing": 16,
+          "present": 16,
+          "missing": 0,
           "invalid": 0
         },
         "CTL-5": {
@@ -1953,7 +2097,768 @@
           "invalid": 0
         }
       },
-      "report_ms": 42.9
+      "report_ms": 39.3
+    }
+  },
+  "reconciliation": {
+    "fixtures": [
+      {
+        "id": "R01",
+        "title": "One payment settled exactly",
+        "passed": true,
+        "payments": {
+          "A": "matched"
+        },
+        "lines": {},
+        "steps": [
+          {
+            "recorded": 1,
+            "replayed": false,
+            "new_lines": 1
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {},
+        "import_ms": [
+          9.85
+        ]
+      },
+      {
+        "id": "R02",
+        "title": "Three payments settled exactly",
+        "passed": true,
+        "payments": {
+          "A": "matched",
+          "B": "matched",
+          "C": "matched"
+        },
+        "lines": {},
+        "steps": [
+          {
+            "recorded": 3,
+            "replayed": false,
+            "new_lines": 3
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {},
+        "import_ms": [
+          14.07
+        ]
+      },
+      {
+        "id": "R03",
+        "title": "Matched, mismatched, pending and unrecognized in one statement",
+        "passed": true,
+        "payments": {
+          "A": "matched",
+          "B": "mismatch",
+          "C": "pending"
+        },
+        "lines": {
+          "unrecognized": 1,
+          "mismatch": 1
+        },
+        "steps": [
+          {
+            "recorded": 3,
+            "replayed": false,
+            "new_lines": 3
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {
+          "USD": 1030000
+        },
+        "import_ms": [
+          14.14
+        ]
+      },
+      {
+        "id": "R04",
+        "title": "Bank settled more than authorized",
+        "passed": true,
+        "payments": {
+          "A": "mismatch"
+        },
+        "lines": {
+          "mismatch": 1
+        },
+        "steps": [
+          {
+            "recorded": 1,
+            "replayed": false,
+            "new_lines": 1
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {
+          "USD": 450100
+        },
+        "import_ms": [
+          9.2
+        ]
+      },
+      {
+        "id": "R05",
+        "title": "Bank settled less than authorized",
+        "passed": true,
+        "payments": {
+          "A": "mismatch"
+        },
+        "lines": {
+          "mismatch": 1
+        },
+        "steps": [
+          {
+            "recorded": 1,
+            "replayed": false,
+            "new_lines": 1
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {
+          "USD": 449900
+        },
+        "import_ms": [
+          9.17
+        ]
+      },
+      {
+        "id": "R06",
+        "title": "Settled in another currency",
+        "passed": true,
+        "payments": {
+          "A": "mismatch"
+        },
+        "lines": {
+          "mismatch": 1
+        },
+        "steps": [
+          {
+            "recorded": 1,
+            "replayed": false,
+            "new_lines": 1
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {
+          "EUR": 450000
+        },
+        "import_ms": [
+          9.57
+        ]
+      },
+      {
+        "id": "R07",
+        "title": "Settled to another beneficiary",
+        "passed": true,
+        "payments": {
+          "A": "mismatch"
+        },
+        "lines": {
+          "mismatch": 1
+        },
+        "steps": [
+          {
+            "recorded": 1,
+            "replayed": false,
+            "new_lines": 1
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {
+          "USD": 450000
+        },
+        "import_ms": [
+          9.04
+        ]
+      },
+      {
+        "id": "R08",
+        "title": "Bank reference differs, end-to-end reference matches",
+        "passed": true,
+        "payments": {
+          "A": "mismatch"
+        },
+        "lines": {
+          "mismatch": 1
+        },
+        "steps": [
+          {
+            "recorded": 1,
+            "replayed": false,
+            "new_lines": 1
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {
+          "USD": 450000
+        },
+        "import_ms": [
+          9.04
+        ]
+      },
+      {
+        "id": "R09",
+        "title": "End-to-end reference dropped by the bank",
+        "passed": true,
+        "payments": {
+          "A": "mismatch"
+        },
+        "lines": {
+          "mismatch": 1
+        },
+        "steps": [
+          {
+            "recorded": 1,
+            "replayed": false,
+            "new_lines": 1
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {
+          "USD": 450000
+        },
+        "import_ms": [
+          8.98
+        ]
+      },
+      {
+        "id": "R10",
+        "title": "Value date before the execution",
+        "passed": true,
+        "payments": {
+          "A": "mismatch"
+        },
+        "lines": {
+          "mismatch": 1
+        },
+        "steps": [
+          {
+            "recorded": 1,
+            "replayed": false,
+            "new_lines": 1
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {
+          "USD": 450000
+        },
+        "import_ms": [
+          9.08
+        ]
+      },
+      {
+        "id": "R11",
+        "title": "Settlement missing after the window closed",
+        "passed": true,
+        "payments": {
+          "A": "missing"
+        },
+        "lines": {},
+        "steps": [
+          {
+            "recorded": 1,
+            "replayed": false,
+            "new_lines": 0
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {},
+        "import_ms": [
+          8.74
+        ]
+      },
+      {
+        "id": "R12",
+        "title": "Settlement not yet due",
+        "passed": true,
+        "payments": {
+          "A": "pending"
+        },
+        "lines": {},
+        "steps": [
+          {
+            "recorded": 0,
+            "replayed": false,
+            "new_lines": 0
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {},
+        "import_ms": [
+          5.77
+        ]
+      },
+      {
+        "id": "R13",
+        "title": "A gap in statement coverage keeps the payment pending",
+        "passed": true,
+        "payments": {
+          "A": "pending"
+        },
+        "lines": {},
+        "steps": [
+          {
+            "recorded": 0,
+            "replayed": false,
+            "new_lines": 0
+          },
+          {
+            "recorded": 0,
+            "replayed": false,
+            "new_lines": 0
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {},
+        "import_ms": [
+          5.97,
+          6.4
+        ]
+      },
+      {
+        "id": "R14",
+        "title": "Duplicate settlement on the same day",
+        "passed": true,
+        "payments": {
+          "A": "duplicate"
+        },
+        "lines": {
+          "duplicate": 1
+        },
+        "steps": [
+          {
+            "recorded": 1,
+            "replayed": false,
+            "new_lines": 2
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {
+          "USD": 450000
+        },
+        "import_ms": [
+          9.33
+        ]
+      },
+      {
+        "id": "R15",
+        "title": "Duplicate settlement on the next day",
+        "passed": true,
+        "payments": {
+          "A": "duplicate"
+        },
+        "lines": {
+          "duplicate": 1
+        },
+        "steps": [
+          {
+            "recorded": 1,
+            "replayed": false,
+            "new_lines": 2
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {
+          "USD": 450000
+        },
+        "import_ms": [
+          9.77
+        ]
+      },
+      {
+        "id": "R16",
+        "title": "Settled three times",
+        "passed": true,
+        "payments": {
+          "A": "duplicate"
+        },
+        "lines": {
+          "duplicate": 2
+        },
+        "steps": [
+          {
+            "recorded": 1,
+            "replayed": false,
+            "new_lines": 3
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {
+          "USD": 900000
+        },
+        "import_ms": [
+          9.61
+        ]
+      },
+      {
+        "id": "R17",
+        "title": "Debit with no reference and no authorized execution",
+        "passed": true,
+        "payments": {
+          "A": "matched"
+        },
+        "lines": {
+          "unrecognized": 1
+        },
+        "steps": [
+          {
+            "recorded": 2,
+            "replayed": false,
+            "new_lines": 2
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {
+          "USD": 99000
+        },
+        "import_ms": [
+          11.77
+        ]
+      },
+      {
+        "id": "R18",
+        "title": "Debit for a payment that was permitted but never executed",
+        "passed": true,
+        "payments": {
+          "A": "matched"
+        },
+        "lines": {
+          "unrecognized": 1
+        },
+        "steps": [
+          {
+            "recorded": 2,
+            "replayed": false,
+            "new_lines": 2
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {
+          "USD": 180000
+        },
+        "import_ms": [
+          11.63
+        ]
+      },
+      {
+        "id": "R19",
+        "title": "Debit with a PayLineage-style reference that matches no payment",
+        "passed": true,
+        "payments": {
+          "A": "matched"
+        },
+        "lines": {
+          "unrecognized": 1
+        },
+        "steps": [
+          {
+            "recorded": 2,
+            "replayed": false,
+            "new_lines": 2
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {
+          "USD": 450000
+        },
+        "import_ms": [
+          11.44
+        ]
+      },
+      {
+        "id": "R20",
+        "title": "Reimporting the same statement adds no evidence",
+        "passed": true,
+        "payments": {
+          "A": "matched",
+          "B": "matched"
+        },
+        "lines": {},
+        "steps": [
+          {
+            "recorded": 2,
+            "replayed": false,
+            "new_lines": 2
+          },
+          {
+            "recorded": 0,
+            "replayed": true,
+            "new_lines": 0
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {},
+        "import_ms": [
+          10.83,
+          1.73
+        ]
+      },
+      {
+        "id": "R21",
+        "title": "Overlapping statements repeat lines without duplicating evidence",
+        "passed": true,
+        "payments": {
+          "A": "matched",
+          "B": "matched"
+        },
+        "lines": {},
+        "steps": [
+          {
+            "recorded": 1,
+            "replayed": false,
+            "new_lines": 1
+          },
+          {
+            "recorded": 1,
+            "replayed": false,
+            "new_lines": 1
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {},
+        "import_ms": [
+          9.6,
+          9.77
+        ]
+      },
+      {
+        "id": "R22",
+        "title": "Missing settlement later arrives late and matches",
+        "passed": true,
+        "payments": {
+          "A": "matched"
+        },
+        "lines": {},
+        "steps": [
+          {
+            "recorded": 1,
+            "replayed": false,
+            "new_lines": 0
+          },
+          {
+            "recorded": 1,
+            "replayed": false,
+            "new_lines": 1
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {},
+        "import_ms": [
+          8.33,
+          9.16
+        ]
+      },
+      {
+        "id": "R23",
+        "title": "A later statement shows a second settlement",
+        "passed": true,
+        "payments": {
+          "A": "duplicate"
+        },
+        "lines": {
+          "duplicate": 1
+        },
+        "steps": [
+          {
+            "recorded": 1,
+            "replayed": false,
+            "new_lines": 1
+          },
+          {
+            "recorded": 1,
+            "replayed": false,
+            "new_lines": 1
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {
+          "USD": 450000
+        },
+        "import_ms": [
+          9.2,
+          9.05
+        ]
+      },
+      {
+        "id": "R24",
+        "title": "CSV altered after the bank signed it",
+        "passed": true,
+        "payments": {
+          "A": "pending"
+        },
+        "lines": {},
+        "steps": [
+          {
+            "rejected": "STATEMENT_DIGEST_MISMATCH"
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {},
+        "import_ms": [
+          0.84
+        ]
+      },
+      {
+        "id": "R25",
+        "title": "Statement signed with a key the importer does not trust",
+        "passed": true,
+        "payments": {
+          "A": "pending"
+        },
+        "lines": {},
+        "steps": [
+          {
+            "rejected": "STATEMENT_SIGNATURE_INVALID"
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {},
+        "import_ms": [
+          0.77
+        ]
+      },
+      {
+        "id": "R26",
+        "title": "Statement generated from PayLineage's own execution records",
+        "passed": true,
+        "payments": {
+          "A": "pending"
+        },
+        "lines": {},
+        "steps": [
+          {
+            "rejected": "STATEMENT_SIGNATURE_INVALID"
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {},
+        "import_ms": [
+          0.73
+        ]
+      },
+      {
+        "id": "R27",
+        "title": "Manifest period changed after signing",
+        "passed": true,
+        "payments": {
+          "A": "pending"
+        },
+        "lines": {},
+        "steps": [
+          {
+            "rejected": "STATEMENT_SIGNATURE_INVALID"
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {},
+        "import_ms": [
+          0.87
+        ]
+      },
+      {
+        "id": "R28",
+        "title": "Bank-signed file with a decimal amount",
+        "passed": true,
+        "payments": {
+          "A": "pending"
+        },
+        "lines": {},
+        "steps": [
+          {
+            "rejected": "STATEMENT_MALFORMED"
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {},
+        "import_ms": [
+          0.93
+        ]
+      },
+      {
+        "id": "R29",
+        "title": "Statement ID reused with different content",
+        "passed": true,
+        "payments": {
+          "A": "matched"
+        },
+        "lines": {},
+        "steps": [
+          {
+            "recorded": 1,
+            "replayed": false,
+            "new_lines": 1
+          },
+          {
+            "rejected": "STATEMENT_CONFLICT"
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {},
+        "import_ms": [
+          11.16,
+          1.98
+        ]
+      },
+      {
+        "id": "R30",
+        "title": "A re-delivered line with a different amount",
+        "passed": true,
+        "payments": {
+          "A": "matched"
+        },
+        "lines": {},
+        "steps": [
+          {
+            "recorded": 1,
+            "replayed": false,
+            "new_lines": 1
+          },
+          {
+            "rejected": "STATEMENT_LINE_CONFLICT"
+          }
+        ],
+        "problems": [],
+        "unmatched_minor": {},
+        "import_ms": [
+          9.2,
+          2.59
+        ]
+      }
+    ],
+    "summary": {
+      "fixtures": 30,
+      "passed": 30,
+      "failed": [],
+      "payment_outcomes": {
+        "duplicate": 4,
+        "matched": 15,
+        "mismatch": 8,
+        "missing": 1,
+        "pending": 8
+      },
+      "line_outcomes": {
+        "duplicate": 5,
+        "mismatch": 8,
+        "unrecognized": 4
+      },
+      "statements": 37,
+      "rejected": 7,
+      "replayed": 1,
+      "rejected_codes": {
+        "STATEMENT_CONFLICT": 1,
+        "STATEMENT_DIGEST_MISMATCH": 1,
+        "STATEMENT_LINE_CONFLICT": 1,
+        "STATEMENT_MALFORMED": 1,
+        "STATEMENT_SIGNATURE_INVALID": 3
+      },
+      "unmatched_settlement_minor": {
+        "EUR": 450000,
+        "USD": 6709000
+      },
+      "import_ms_median": 9.2
     }
   }
 }
