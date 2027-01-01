@@ -4,6 +4,10 @@ import { mkdirSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
+import fixtures from "../src/fixtures/demo.json" with { type: "json" };
+
+// The held case with hidden text, found by its recorded reasons rather than by row text.
+const hidden = fixtures.payments.find((p) => (p.detail.reasons ?? []).includes("SIGNAL_HIDDEN_TEXT"));
 
 const out = fileURLToPath(new URL("../../../docs/images/", import.meta.url));
 const port = 3011;
@@ -40,7 +44,7 @@ try {
   await shot(page, "payment-control");
 
   await page.getByRole("tab", { name: /^Held/ }).click();
-  await page.locator("tbody tr", { hasText: /hidden/i }).first().click();
+  await page.locator("tbody tr", { hasText: hidden?.detail.invoice_number ?? /hidden/i }).first().click();
   await page.getByRole("heading", { name: "Why" }).waitFor();
   await shot(page, "evidence-investigation");
 
@@ -54,9 +58,20 @@ try {
   await page.getByText("SIGNAL_HIDDEN_TEXT").first().waitFor();
   await shot(page, "attack-lab");
 
+  await page.getByRole("option", { name: /S13 Forged registry/ }).click();
+  await page.getByText("OWNERSHIP_MISMATCH").first().waitFor();
+  await shot(page, "ownership-gate");
+
   await page.goto(`${base}/audit/`);
   await page.getByText(/Chain verified/).waitFor();
   await shot(page, "audit-trail");
+  // Control evidence coverage (ADR-018): an executed payment with reconciliation missing, opened.
+  const row = page.getByRole("row").filter({ hasText: "INV-DEMO-EV-1" });
+  await row.getByRole("button", { name: "INV-DEMO-EV-1" }).click();
+  await page.getByText(/No independent reconciliation is recorded/).waitFor();
+  await row.evaluate((el) => el.scrollIntoView({ block: "start" }));
+  await page.evaluate(() => window.scrollBy(0, -300));
+  await shot(page, "control-evidence");
   await ctx.close();
 
   const approver = await session("light", /Continue as Morgan/);

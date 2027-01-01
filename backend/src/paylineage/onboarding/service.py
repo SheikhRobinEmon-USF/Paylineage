@@ -22,6 +22,7 @@ from paylineage.domain.context import Actor, ConflictError, Ctx, NotFoundError, 
 from paylineage.domain.enums import AccountStatus, OldAccountOutcome, RequestKind, SupplierStatus
 from paylineage.onboarding import simulated
 from paylineage.onboarding.machine import IllegalTransitionError, OnbAction, OnbState, next_state
+from paylineage.ownership import service as ownership
 from paylineage.policy.record import decide
 
 COOLING_OFF_MS = {"low": 86_400_000, "medium": 172_800_000, "high": 432_000_000}
@@ -39,6 +40,7 @@ def _onboarding_input(
     assignee_id: str | None = None,
     verification: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    acct = ctx.session.get(SupplierBankAccount, req.bank_account_id) if req and req.bank_account_id else None
     return {
         "schema_version": "1",
         "request_kind": "onboarding",
@@ -53,6 +55,10 @@ def _onboarding_input(
             "verifier_id": req.verifier_id if req else None,
             "assignee_id": assignee_id,
             "verification": verification,
+            "account_id": acct.id if acct else None,
+            "ownership_required": bool(acct.ownership_required) if acct else False,
+            # Facts from the independent source, read only for the account in this case (ADR-017).
+            "ownership": ownership.facts(ctx.session, acct) if acct else None,
         },
     }
 
@@ -144,6 +150,7 @@ def request_new_supplier(ctx: Ctx, actor: Actor, data: NewSupplier) -> Onboardin
         last4=normalize_account(data.bank_account_raw)[-4:],
         bank_name=data.bank_name,
         status=AccountStatus.PENDING.value,
+        ownership_required=True,
         created_at=now,
     )
     ctx.session.add(acct)
@@ -257,6 +264,7 @@ def record_bank_change(
         last4=normalize_account(new_account_raw)[-4:],
         bank_name=bank_name,
         status=AccountStatus.PENDING.value,
+        ownership_required=True,
         created_at=now,
     )
     ctx.session.add(acct)

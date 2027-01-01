@@ -1,0 +1,38 @@
+{
+  "expected": {
+    "decision": "deny",
+    "reasons": [
+      "EVIDENCE_MISSING",
+      "OWNERSHIP_ATTESTATION_MISSING"
+    ]
+  },
+  "input": {
+    "now_ms": 1800000000000,
+    "onboarding": {
+      "account_id": "acct-acme-1",
+      "action": "steward_approve",
+      "actor_id": "u-stw-1",
+      "actor_roles": [
+        "steward"
+      ],
+      "assignee_id": null,
+      "kind": "bank_change",
+      "ownership": null,
+      "ownership_required": true,
+      "requester_id": "u-ap-1",
+      "supplier_id": "sup-acme",
+      "verification": {
+        "bank_confirmed": true,
+        "contact_recorded_at_ms": 1792224000000,
+        "contact_source": "on_file",
+        "method": "callback_on_file",
+        "registry_match": true,
+        "request_created_at_ms": 1799913600000
+      },
+      "verifier_id": "u-ver-1"
+    },
+    "request_kind": "onboarding",
+    "schema_version": "1"
+  },
+  "name": "onboarding_steward_without_attestation"
+}

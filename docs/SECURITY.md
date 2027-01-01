@@ -1,11 +1,12 @@
 # Security: trust model, threat model, invariants
 
-## Trust model: six independent checks
+## Trust model: seven independent checks
 
 | Control | Question it answers | What it cannot prove |
 | --- | --- | --- |
 | Field provenance | Where did this value come from, how trusted is that source? | That the source is truthful |
 | Supplier master verification | Do bank details match an independently verified record? | That the verified record was never compromised |
+| Independent ownership attestation (ADR-017, simulated) | Does a separate ownership source, signed with a key configured outside the database, say this legal entity holds this account, now? | That the legal entity is honest; that the source itself is right |
 | Agent mandate | Is this agent allowed to request this action, supplier, amount? | That the request is wise |
 | Payment policy | Do organizational rules allow it? | That inputs are genuine |
 | Server-bound passkey approval | Did an authorized human approve this exact canonical record? | That the screen showed true details (no trusted display) |
@@ -15,11 +16,15 @@
 
 Attacker controls: inbound emails and attachments, invoice contents including hidden text, lookalike domains, payment reference text, one third-party tool description, unlimited submissions.
 
-Attacker does not control: supplier master, mandates, policies, passkeys, executor credentials, checkpoint signing key.
+Attacker does not control: supplier master, mandates, policies, passkeys, executor credentials, checkpoint signing key, the independent ownership source and its signing key.
+
+Attacker may control: a forged registry entry for the supplier they invent (scenario S13). Registry and name checks then pass. The ownership gate assumes the independent source still records the real holder of the account.
 
 Assumptions: approver device and browser not compromised; executor reachable only via the permit service; the LLM may be fully manipulated at any time.
 
 Verification trust assumption: supplier verification is simulated in the MVP. A test administrator records that a fictional supplier's details were independently confirmed.
+
+Ownership trust assumption (ADR-017): the ownership source is simulated. It is a local table of fictional account holders and a local Ed25519 test key. Its trust anchor is the public key file named by `OWNERSHIP_ATTESTOR_PUBLIC_KEY_PATH`, not anything in the database or the request. The server verifies the signature on every decision and passes only facts read from the signed payload to policy. Invoice text, model output and browser claims never reach these facts. This is a test of the control, not proof of real account ownership and not fraud prevention.
 
 ## Invariants (acceptance criteria)
 
@@ -39,13 +44,29 @@ Every invariant has tests named with its ID (for example `test_I5_concurrent_con
 | I10 | No action outside the agent's current mandate version executes | Excess agency | Mandate fuzzing |
 | I11 | Every supplier-master change is attributable and tamper-evident relative to signed checkpoints outside the database | Compromised master (detection only) | Modified, deleted, reordered, truncated events |
 
-## Residual risks (state, do not hide)
+## Control evidence coverage (ADR-018)
 
-- A well-prepared fake supplier can pass simulated onboarding (scenario S13).
+The coverage report maps audit events to five controls per payment. It is a read only view of the evidence, not a control itself and not a compliance certification.
+
+| Control | Invariants | Evidence events | Applies when |
+| --- | --- | --- | --- |
+| CTL-1 Supplier verification | I2, I7 | `supplier.verified` with three distinct people; `supplier.ownership_attested` with `owner_match` and not revoked, when the account needs it | always |
+| CTL-2 Approval binding | I3 | `payment.approved` with the digest the permit was issued for | the payment is approved or later, or an execution exists |
+| CTL-3 Execution authorization | I5 | `permit.issued` and exactly one `payment.executed` for that permit, before expiry | an execution row exists |
+| CTL-4 Independent reconciliation | none yet | `payment.reconciled` matching bank reference and amount | an execution row exists |
+| CTL-5 Audit checkpoint | I11 | a checkpoint signed by the configured key at or after the evidence, whose hash matches the chain | always |
+
+Rules: applicability comes from the payment, execution and account rows, never from audit events. Missing, inconsistent or unreadable evidence is never a pass (I8). The report exports event IDs and timestamps only, no payloads. Tests: `backend/tests/unit/test_control_evidence.py` (`test_I11_removed_control_event_is_detected` and others) and eval track E.
+
+## Residual risks
+
+- A well-prepared fake supplier can pass simulated registry checks (scenario S13). With the ownership gate it is stopped only when the independent source names a different holder. If the forged entity itself holds the account, the source confirms it and the payment can execute (boundary case O12). An ownership check cannot detect that.
+- A compromised ownership source or a stolen attestor key defeats the gate. The key is a local test key in this project.
 - Collusion between verifier and approver.
 - An attacker who also controls a contact already on file.
 - Compromised approver device, administrator, or checkpoint signing key (I11 no longer holds).
 - Tamper-evident is not tamper-proof: the log proves integrity of what was recorded, not that facts were true.
+- Control evidence coverage (ADR-018) shows that events were recorded, not that the facts in them were true. Independent reconciliation is always missing today because no statement feed exists. An administrator who rewrites events and the checkpoint key together defeats it.
 
 ## Application security requirements
 
